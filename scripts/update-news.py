@@ -7,6 +7,7 @@ import concurrent.futures
 import email.utils
 import hashlib
 import html
+import ipaddress
 import json
 import os
 import re
@@ -28,6 +29,10 @@ MAX_ARTICLES = 300
 MAX_PER_CATEGORY = 30
 TIMEOUT_SECONDS = 20
 USER_AGENT = "TechBite-News-Bot/1.0 (+https://github.com/MageshChen/techbite)"
+CUSTOM_SOURCE_HOSTS = {
+    "api.github.com",
+    # Add an exact HTTPS hostname here only after reviewing a source in the repository.
+}
 TRACKING_PARAMETERS = {
     "fbclid",
     "gclid",
@@ -35,6 +40,15 @@ TRACKING_PARAMETERS = {
     "mc_eid",
     "ref_src",
     "ref_url",
+}
+APPROVED_SOURCE_TYPES = {
+    "Official product website",
+    "Official announcements",
+    "Official documentation",
+    "RSS/Atom feed",
+    "GitHub releases",
+    "GitHub repository",
+    "Other official source",
 }
 
 
@@ -107,8 +121,8 @@ def canonical_url(value: Any) -> str:
         raise ValueError("sourceUrl must be a valid absolute URL")
     try:
         parsed = urllib.parse.urlsplit(value)
-        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname:
-            raise ValueError("sourceUrl must use HTTP or HTTPS")
+        if parsed.scheme.lower() != "https" or not parsed.hostname:
+            raise ValueError("sourceUrl must use HTTPS")
         if parsed.username is not None or parsed.password is not None:
             raise ValueError("sourceUrl cannot contain credentials")
         port = parsed.port
@@ -122,7 +136,7 @@ def canonical_url(value: Any) -> str:
     if ":" in host and not host.startswith("["):
         host = f"[{host}]"
     netloc = host
-    if port and not ((parsed.scheme.lower() == "http" and port == 80) or (parsed.scheme.lower() == "https" and port == 443)):
+    if port and port != 443:
         netloc = f"{netloc}:{port}"
 
     query = []
@@ -136,6 +150,18 @@ def canonical_url(value: Any) -> str:
     return urllib.parse.urlunsplit(
         (parsed.scheme.lower(), netloc, path, urllib.parse.urlencode(query, doseq=True), "")
     )
+
+
+def _is_public_hostname(host: str) -> bool:
+    if not host or "." not in host or host.endswith(
+        (".localhost", ".local", ".internal", ".test", ".example", ".invalid")
+    ):
+        return False
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return True
+    return False
 
 
 def validate_article(record: dict[str, Any]) -> dict[str, str]:
@@ -298,6 +324,21 @@ def parse_cisa_kev(payload: bytes, source: Source, fetched_at: str) -> list[dict
     return parsed
 
 
+class _SameHostHTTPSRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request: urllib.request.Request, response: Any, code: int, message: str, headers: Any, new_url: str):
+        old = urllib.parse.urlsplit(request.full_url)
+        new = urllib.parse.urlsplit(new_url)
+        if (
+            new.scheme != "https"
+            or new.hostname != old.hostname
+            or new.username is not None
+            or new.password is not None
+            or new.port is not None
+        ):
+            raise urllib.error.HTTPError(new_url, code, "Cross-host or insecure redirect rejected", headers, None)
+        return super().redirect_request(request, response, code, message, headers, new_url)
+
+
 def fetch_source(source: Source, fetched_at: str) -> list[dict[str, str]]:
     request = urllib.request.Request(
         source.url,
@@ -306,7 +347,8 @@ def fetch_source(source: Source, fetched_at: str) -> list[dict[str, str]]:
             "User-Agent": USER_AGENT,
         },
     )
-    with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+    opener = urllib.request.build_opener(_SameHostHTTPSRedirect())
+    with opener.open(request, timeout=TIMEOUT_SECONDS) as response:
         payload = response.read(4_000_000)
     if source.kind == "github":
         return parse_github_releases(payload, source, fetched_at)
@@ -315,6 +357,86 @@ def fetch_source(source: Source, fetched_at: str) -> list[dict[str, str]]:
     if source.kind == "cisa-kev":
         return parse_cisa_kev(payload, source, fetched_at)
     return parse_feed(payload, source, fetched_at)
+
+
+def load_approved_sources(path: Path = ROOT / "data" / "approved-technologies.json") -> list[Source]:
+    with path.open(encoding="utf-8") as file:
+        config = json.load(file)
+    if not isinstance(config, dict) or config.get("schemaVersion") != 1:
+        raise ValueError("approved technology configuration has an unsupported schema")
+    technologies = config.get("technologies")
+    if not isinstance(technologies, list) or len(technologies) > 50:
+        raise ValueError("approved technology configuration has an invalid technologies list")
+
+    approved_sources: list[Source] = []
+    seen_urls: set[str] = set()
+    seen_technologies: set[str] = set()
+    for technology in technologies:
+        if not isinstance(technology, dict):
+            raise ValueError("technology configuration entries must be objects")
+        name = technology.get("name")
+        category = technology.get("category")
+        sources = technology.get("sources")
+        if not isinstance(name, str) or not name.strip() or len(name) > 80:
+            raise ValueError("technology configuration includes an invalid name")
+        normalized_name = re.sub(r"\s+", " ", name).strip().casefold()
+        if normalized_name in seen_technologies:
+            raise ValueError(f"{name}: duplicate technology")
+        seen_technologies.add(normalized_name)
+        if not isinstance(category, str) or not category.strip() or len(category) > 60:
+            raise ValueError(f"{name}: category must be a non-empty string")
+        try:
+            _utc_datetime(technology.get("approvedAt"))
+        except ValueError as exc:
+            raise ValueError(f"{name}: approval timestamp is missing or invalid") from exc
+        if not isinstance(sources, list) or not 1 <= len(sources) <= 20:
+            raise ValueError(f"{name}: sources must be a list of 1–20 entries")
+
+        technology_urls: set[str] = set()
+        for source in sources:
+            if not isinstance(source, dict):
+                raise ValueError(f"{name}: source entries must be objects")
+            source_type = source.get("type")
+            if source_type not in APPROVED_SOURCE_TYPES:
+                raise ValueError(f"{name}: unsupported approved source type {source_type!r}")
+            url = canonical_url(source.get("url"))
+            parsed_url = urllib.parse.urlsplit(url)
+            host = parsed_url.hostname or ""
+            if not _is_public_hostname(host):
+                raise ValueError(f"{name}: source must use a public DNS hostname")
+            if url in technology_urls:
+                raise ValueError(f"{name}: duplicate source URL")
+            technology_urls.add(url)
+            try:
+                _utc_datetime(source.get("approvedAt"))
+            except ValueError as exc:
+                raise ValueError(f"{name}: source approval timestamp is missing or invalid") from exc
+            if source_type not in ("RSS/Atom feed", "GitHub releases"):
+                print(f"Skipping non-feed source for scheduled collection: {name} ({source_type})")
+                continue
+            parsed = parsed_url
+            if parsed.scheme != "https" or parsed.port or host not in CUSTOM_SOURCE_HOSTS:
+                raise ValueError(f"{name}: source host {host!r} is not repository-approved")
+            if host.endswith((".localhost", ".local", ".internal")):
+                raise ValueError(f"{name}: local source hosts are not allowed")
+            if source_type == "GitHub releases":
+                if host != "api.github.com" or not re.fullmatch(
+                    r"/repos/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/releases", parsed.path
+                ):
+                    raise ValueError(f"{name}: GitHub releases must use the official releases API")
+                kind = "github"
+            else:
+                kind = "rss"
+            if url in seen_urls:
+                continue
+            seen_urls.add(url)
+            approved_sources.append(Source(
+                name=f"{name.strip()} — {source_type}",
+                category=category.strip(),
+                url=url,
+                kind=kind,
+            ))
+    return approved_sources
 
 
 def _load_existing(path: Path) -> tuple[str | None, list[dict[str, str]]]:
@@ -348,8 +470,9 @@ def update_news(
 
     successes = 0
     collected: list[dict[str, str]] = []
+    sources = SOURCES + tuple(load_approved_sources())
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
-        futures = {executor.submit(fetcher, source, fetched_at): source for source in SOURCES}
+        futures = {executor.submit(fetcher, source, fetched_at): source for source in sources}
         for future in concurrent.futures.as_completed(futures):
             try:
                 collected.extend(future.result())
@@ -402,7 +525,7 @@ def update_news(
         finally:
             if temporary_path and os.path.exists(temporary_path):
                 os.unlink(temporary_path)
-    print(f"Updated {len(articles)} articles from {successes}/{len(SOURCES)} successful sources")
+    print(f"Updated {len(articles)} articles from {successes}/{len(sources)} successful sources")
     return successes
 
 

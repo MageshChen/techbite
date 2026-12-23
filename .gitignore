@@ -1,0 +1,6 @@
+worker/wrangler.toml
+__pycache__/
+*.py[cod]
+node_modules/
+test-results/
+playwright-report/

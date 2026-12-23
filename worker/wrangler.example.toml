@@ -1,0 +1,9 @@
+name = "techbite-discovery"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Set this to the origin only, e.g. https://mageshchen.github.io
+ALLOWED_ORIGIN = "https://YOUR-GITHUB-PAGES-ORIGIN"
+
+# Optional. Store the key with `wrangler secret put GEMINI_API_KEY`, never here.

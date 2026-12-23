@@ -60,6 +60,7 @@ class NewsParsingTests(unittest.TestCase):
         for key, value in (
             ("sourceUrl", "javascript:alert(1)"),
             ("sourceUrl", "https:///missing-host"),
+            ("sourceUrl", "http://example.test/story"),
             ("publishedAt", "not-a-date"),
             ("summary", ""),
         ):
@@ -100,6 +101,42 @@ class NewsParsingTests(unittest.TestCase):
 
 
 class NewsPersistenceTests(unittest.TestCase):
+    def test_loads_only_explicitly_supported_and_repository_approved_sources(self):
+        config = {
+            "schemaVersion": 1,
+            "technologies": [{
+                "name": "Example AI",
+                "category": "AI Development Tools",
+                "approvedAt": "2026-12-23T12:00:00Z",
+                "sources": [{
+                    "type": "GitHub releases",
+                    "url": "https://api.github.com/repos/example/project/releases?per_page=10",
+                    "approvedAt": "2026-12-23T12:00:00Z",
+                }, {
+                    "type": "Official product website",
+                    "url": "https://example.org/",
+                    "approvedAt": "2026-12-23T12:00:00Z",
+                }],
+            }],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "approved-technologies.json"
+            path.write_text(json.dumps(config), encoding="utf-8")
+            sources = update_news.load_approved_sources(path)
+            self.assertEqual(len(sources), 1)
+            self.assertEqual(sources[0].kind, "github")
+            self.assertEqual(sources[0].category, "AI Development Tools")
+
+            config["technologies"][0]["sources"][0]["url"] = "https://127.0.0.1/repos/example/project/releases"
+            path.write_text(json.dumps(config), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                update_news.load_approved_sources(path)
+
+            config["schemaVersion"] = 99
+            path.write_text(json.dumps(config), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                update_news.load_approved_sources(path)
+
     def test_all_failed_sources_preserve_existing_news(self):
         now = datetime(2024, 1, 2, tzinfo=timezone.utc)
         existing = {

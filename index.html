@@ -5,6 +5,7 @@
 <title>TechBite</title>
 <meta name="claude:search" content="TechBite is a tabbed tech learning and news page for interview preparation. Tabs cover Java, Spring, Python, Angular, React, Android, Linux, data, cloud (AWS, Azure, Google Cloud), DevOps, CI/CD, Terraform, a security watch and an end-of-life countdown, each with releases, interview questions and sources. Learn any concept with an AI tutor, interactive demos and revision; practise with mock interviews; read Market Pulse news. A searchable digest keeps older days.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="technology-discovery-endpoint" content="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f2f4f3;--fg:#17211d;--mu:#56635d;--cd:#fff;--bd:#d3dad6;--ac:#0a6b5d;--ac2:#dcefe9;color-scheme:light}
@@ -106,6 +107,9 @@ main{padding:12px 12px 40px}
 .star{min-height:38px}
 #nav button{padding:8px 12px}
 }
+#technology-review label{display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+#technology-review label input{flex:none;margin-top:5px}
+#technology-review a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -115,6 +119,7 @@ main{padding:12px 12px 40px}
 <div class="nw"><button class="arr" id="sl" aria-label="Scroll tabs left">‹</button><nav id="sub" role="tablist"></nav><button class="arr" id="sr" aria-label="Scroll tabs right">›</button></div></div>
 <section id="view"></section>
 </main>
+<script src="scripts/technology-discovery.js"></script>
 <script>
 const T=[
 {k:"java",n:"Java",v:"JDK 27",x:[["HashMap vs ConcurrentHashMap, and how ConcurrentHashMap works inside","Glassdoor: backend Java questions","https://www.glassdoor.com/Interview/backend-java-developer-interview-questions-SRCH_KO0,22_SDRD.htm"],["Why is String immutable? How does HashMap work internally?","LinkedIn: Java backend interview, Pune","https://in.linkedin.com/in/anu-tomy"],["Java 8 features and functional interfaces","Glassdoor: HCLTech, Bengaluru","https://static.glassdoor.nl/Interview/HCLTech-Interview-E553909-RVW86043720.htm"],["final vs finally vs finalize; serialization and externalization; method overloading","Glassdoor: CGI, Bengaluru","https://www.glassdoor.co.uk/Interview/CGI-Interview-E8452-RVW48670757.htm"]],s:[["dev.java","https://dev.java"],["inside.java","https://inside.java"],["OpenJDK","https://openjdk.org"]],i:[
@@ -414,6 +419,163 @@ async function findNew(t,btn){
   }catch(e){const c=e&&e.code;done(c==='not_granted'?'Permission was declined':c==='rate_limited'?'Limit reached, try later':'Could not fetch, try again')}
 }
 const CORET=[{k:'interviews',n:'Interviews'},{k:'mock',n:'Mock interview'},{k:'learn',n:'Learn'},{k:'explore',n:'Explore'},{k:'demos',n:'Demos'},{k:'revise',n:'Revise'},{k:'market',n:'Market Pulse'},{k:'saved',n:'Saved'}];
+let DISCOVERY_CANDIDATE=null,DISCOVERY_EDITOR=null,DISCOVERY_NOTICE='';
+function discoveryBuiltins(){return T.concat(MORE,AIT).map(t=>({k:t.k,name:t.n,n:t.n,category:t.tp?'AI Development Tools':'',sources:t.s||[]}))}
+function discoveryGroup(category){
+  if(category==='AI Development Tools')return 'AI';
+  if(category==='Cloud')return 'Cloud';
+  if(['DevOps','Data','Security'].includes(category))return 'Platform';
+  if(['Frontend','Backend','Languages'].includes(category))return 'Code';
+  return 'More';
+}
+function relevantNewsFor(technology){
+  const terms=[technology.name].concat(technology.keywords||[]).map(TechDiscovery.normalizeName).filter(x=>x.length>2);
+  return NEWS.filter(article=>{
+    const text=TechDiscovery.normalizeName([article.title,article.summary,article.category].join(' '));
+    return terms.some(term=>text.includes(term));
+  }).slice(0,12);
+}
+function renderTechnologyMatches(query,target,status){
+  target.replaceChildren();
+  if(!query)return;
+  const matches=TechDiscovery.search(query,{builtins:discoveryBuiltins(),approved:P.custom,articles:NEWS});
+  const exact=discoveryBuiltins().concat(P.custom).filter(item=>TechDiscovery.normalizeName(item.name||item.n)===TechDiscovery.normalizeName(query));
+  if(matches.technologies.length){
+    const list=el('ul','qs');
+    matches.technologies.forEach(item=>{
+      const li=el('li'),known=discoveryBuiltins().some(t=>t.k===item.k);
+      li.append(el('strong','',item.name||item.n),el('span','empty',known?' · Built-in technology':' · Previously approved'));
+      if(item.category)li.append(el('p','empty',item.category));
+      list.append(li);
+    });
+    target.append(list);
+  }
+  if(matches.articles.length){
+    const list=el('ul','qs');matches.articles.forEach(article=>{
+      const li=el('li'),link=A(article.title,article.sourceUrl);
+      li.append(link,el('span','empty',' · '+article.category+' · '+article.source));
+      list.append(li);
+    });
+    target.append(el('p','lbl','Matching news'),list);
+  }
+  if(matches.empty)target.append(el('p','empty','No technology or news matches this search. It may be new, or it may not be a technology.'));
+  const actions=el('div','row');actions.style.justifyContent='flex-start';
+  const discover=el('button','star','Discover online');discover.onclick=()=>discoverTechnology(query,status,target);
+  const manual=el('button','star',exact.length?'Review another technology':'Review manual suggestion');
+  manual.onclick=()=>openManualReview(query);
+  actions.append(discover,manual);target.append(actions);
+}
+function discoveryEndpoint(){
+  const meta=document.querySelector('meta[name="technology-discovery-endpoint"]'),value=meta&&meta.content.trim();
+  if(!value)return '';
+  try{const endpoint=new URL(value);return endpoint.protocol==='https:'?endpoint.toString().replace(/\/$/,''):''}catch(e){return ''}
+}
+function openManualReview(name){
+  DISCOVERY_EDITOR=null;
+  DISCOVERY_CANDIDATE={
+    technology:name.trim(),vendor:'Not verified',description:'',
+    category:TechDiscovery.classifyTechnology(name,'',[]),keywords:[],
+    verificationStatus:'Manual suggestion; not independently verified',
+    discoveredAt:new Date().toISOString(),sources:[]
+  };
+  draw();
+  setTimeout(()=>{const box=document.getElementById('technology-review');if(box)box.scrollIntoView({block:'start',behavior:'smooth'})},0);
+}
+async function discoverTechnology(name,status,target){
+  const endpoint=discoveryEndpoint();
+  if(!endpoint){status.textContent='Online discovery is not configured. Local search and manual source approval are available.';return}
+  status.textContent='Searching public GitHub results…';
+  try{
+    const response=await fetch(endpoint+'/discover',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({technology:name})});
+    if(!response.ok)throw new Error(response.status===429||response.status===503?'Free discovery quota reached or rate limited.':'Discovery service unavailable.');
+    const candidate=TechDiscovery.validateDiscoveryResponse(await response.json());
+    if(TechDiscovery.isDuplicate(candidate.technology,discoveryBuiltins().concat(P.custom))){
+      status.textContent='This technology is already built in or tracked. Review the existing match above.';
+      return;
+    }
+    DISCOVERY_EDITOR=null;
+    DISCOVERY_CANDIDATE={
+      technology:candidate.technology,vendor:candidate.vendor,description:candidate.description,
+      category:candidate.category,keywords:candidate.keywords,verificationStatus:candidate.verificationStatus,
+      classificationStatus:candidate.classificationStatus,discoveredAt:candidate.discoveredAt,sources:candidate.sources
+    };
+    status.textContent='Results are suggestions. Repository existence does not verify vendor ownership.';
+    renderDiscoveryReview(document.getElementById('technology-review'));
+  }catch(error){
+    status.textContent=error.message==='Free discovery quota reached or rate limited.'
+      ?error.message:'Online discovery unavailable or returned invalid data. Continue with local search or manual review.';
+  }
+}
+function renderDiscoveryReview(target){
+  if(!target||!DISCOVERY_CANDIDATE)return;
+  target.replaceChildren();target.id='technology-review';
+  const card=el('div','card');card.append(el('h3','',DISCOVERY_EDITOR?'Review source changes':'Review technology suggestion'));
+  card.append(el('p','', 'Technology: '+DISCOVERY_CANDIDATE.technology));
+  card.append(el('p','', 'Vendor: '+(DISCOVERY_CANDIDATE.vendor||'Not verified')));
+  card.append(el('p','', 'Category: '+DISCOVERY_CANDIDATE.category));
+  if(DISCOVERY_CANDIDATE.description)card.append(el('p','',DISCOVERY_CANDIDATE.description));
+  card.append(el('p','empty',DISCOVERY_CANDIDATE.verificationStatus||'Manual suggestion; not independently verified'));
+  if(DISCOVERY_CANDIDATE.classificationStatus)card.append(el('p','empty','Classification: '+DISCOVERY_CANDIDATE.classificationStatus));
+  if(DISCOVERY_CANDIDATE.discoveredAt)card.append(el('p','empty','Discovered: '+new Date(DISCOVERY_CANDIDATE.discoveredAt).toLocaleString()));
+  const sources=el('ul','qs');
+  DISCOVERY_CANDIDATE.sources.forEach((source,index)=>{
+    const li=el('li'),label=el('label'),checkbox=el('input');checkbox.type='checkbox';checkbox.checked=!!source.selected;
+    checkbox.setAttribute('aria-label','Approve source '+source.url);
+    checkbox.onchange=()=>{source.selected=checkbox.checked};
+    label.append(checkbox,' ',A(source.url,source.url),' · '+source.type+' · '+(source.verificationStatus||'User supplied; unverified'));
+    li.append(label);sources.append(li);
+  });
+  if(DISCOVERY_CANDIDATE.sources.length)card.append(el('p','lbl','Proposed sources'),sources);
+  const sourceUrl=el('input');sourceUrl.type='url';sourceUrl.placeholder='https://official.example/feed.xml';sourceUrl.setAttribute('aria-label','Source URL');sourceUrl.style.cssText='font:inherit;width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--fg);margin-bottom:8px';
+  const sourceType=el('select');sourceType.setAttribute('aria-label','Source type');sourceType.style.cssText='font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--fg);margin-bottom:8px';
+  TechDiscovery.ALLOWED_SOURCE_TYPES.forEach(type=>{const option=el('option','',type);option.value=type;sourceType.append(option)});
+  const addSource=el('button','star','Add source for review');
+  const sourceError=el('p','empty','Source ownership is not verified automatically.');
+  addSource.onclick=()=>{
+    try{
+      const safeUrl=TechDiscovery.validateSourceUrl(sourceUrl.value.trim());
+      if(DISCOVERY_CANDIDATE.sources.some(source=>source.url===safeUrl))throw new Error('That source is already listed.');
+      DISCOVERY_CANDIDATE.sources.push({url:safeUrl,type:sourceType.value,verificationStatus:'User supplied; unverified',verified:false,selected:false});
+      sourceUrl.value='';renderDiscoveryReview(target);
+    }catch(error){sourceError.textContent=error.message}
+  };
+  card.append(el('p','lbl','Propose a public source'),sourceUrl,sourceType,addSource,sourceError);
+  const buttons=el('div','row');buttons.style.justifyContent='flex-start';
+  const approve=el('button','add','Approve Selected Sources');
+  approve.onclick=approveTechnology;
+  const reject=el('button','star','Reject');reject.onclick=()=>{DISCOVERY_CANDIDATE=null;DISCOVERY_EDITOR=null;draw()};
+  const again=el('button','star','Search Again');again.onclick=()=>{
+    const name=DISCOVERY_CANDIDATE.technology;DISCOVERY_CANDIDATE=null;draw();
+    const input=document.getElementById('technology-search'),result=document.getElementById('technology-matches'),status=document.getElementById('technology-search-status');
+    if(input&&result&&status)discoverTechnology(name,status,result);
+  };
+  const cancel=el('button','star','Cancel');cancel.onclick=()=>{DISCOVERY_CANDIDATE=null;DISCOVERY_EDITOR=null;draw()};
+  buttons.append(approve,reject,again,cancel);card.append(buttons);target.append(card);
+}
+function approveTechnology(){
+  const candidate=DISCOVERY_CANDIDATE;if(!candidate)return;
+  const current=DISCOVERY_EDITOR?P.custom.find(item=>item.k===DISCOVERY_EDITOR):null;
+  const existing=discoveryBuiltins().concat(P.custom.filter(item=>!current||item.k!==current.k));
+  if(!current&&TechDiscovery.isDuplicate(candidate.technology,existing)){
+    const status=document.getElementById('technology-search-status');if(status)status.textContent='That technology is already available or tracked.';
+    return;
+  }
+  let technology;
+  try{
+    technology=TechDiscovery.approveCandidate(
+      candidate,candidate.sources.filter(source=>source.selected).map(source=>source.url),existing,new Date().toISOString()
+    );
+  }catch(error){
+    const target=document.getElementById('technology-review');
+    if(target)target.prepend(el('p','empty',error.message));
+    return;
+  }
+  const key=current?current.k:TechDiscovery.technologyKey(technology.name);
+  const definition={...current,...technology,k:key,n:technology.name,s:technology.sources.map(source=>[source.type,source.url]),custom:true,group:discoveryGroup(technology.category)};
+  if(current)P.custom=P.custom.map(item=>item.k===current.k?definition:item);
+  else P.custom.push(definition);
+  P.hidden=P.hidden.filter(item=>item!==key);sp();DISCOVERY_CANDIDATE=null;DISCOVERY_EDITOR=null;cur=key;draw();
+}
 function manage(){
   const a=el('div','card');a.append(el('h3','','Show or hide tabs'));
   const ul=el('ul','qs');
@@ -423,11 +585,55 @@ function manage(){
     if(t.custom){const x=el('button','star','Remove');x.onclick=()=>{P.custom=P.custom.filter(c=>c.k!==t.k);P.hidden=P.hidden.filter(k=>k!==t.k);sp();draw()};r.append(x)}
     li.append(r);ul.append(li)});
   a.append(ul);view.append(a);
-  const c=el('div','card');c.append(el('h3','','Add a technology'));
-  const i=el('input');i.type='text';i.placeholder='For example Rust, Kubernetes, Kafka';
-  const g=el('button','add','Add tab');
-  g.onclick=()=>{const n=i.value.trim();if(!n)return;const k='c-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-');if(!all().some(t=>t.k===k||t.n.toLowerCase()===n.toLowerCase())){P.custom.push({k:k,n:n,custom:true});sp()}cur=k;draw()};
-  c.append(i,g);view.append(c);
+  const c=el('div','card');c.append(el('h3','','Search or discover a technology'));
+  c.append(el('p','empty','Search built-in definitions, approved technologies, and the existing news feed. Online results are suggestions and require your approval.'));
+  const i=el('input');i.type='text';i.maxLength=80;i.id='technology-search';i.placeholder='Google Antigravity, Spring AI, LangChain…';i.setAttribute('aria-label','Search technology');i.setAttribute('inputmode','search');i.autocomplete='off';
+  const status=el('p','empty','Enter a name to search local technology and news data.');status.id='technology-search-status';
+  const results=el('div');results.id='technology-matches';c.append(i,status,results);view.append(c);
+  i.oninput=()=>renderTechnologyMatches(i.value.trim(),results,status);
+  ensureNewsCatalog().then(()=>{if(i.isConnected)renderTechnologyMatches(i.value.trim(),results,status)}).catch(()=>{if(i.isConnected){status.textContent='News search is currently offline; technology and approved-source search remains available.';renderTechnologyMatches(i.value.trim(),results,status)}});
+  const review=el('div');review.id='technology-review';view.append(review);
+  if(DISCOVERY_CANDIDATE)renderDiscoveryReview(review);
+  const tracked=el('div','card');tracked.append(el('h3','','My tracked technologies'));
+  const custom=P.custom.filter(item=>item.approvedAt&&Array.isArray(item.sources));
+  if(!custom.length)tracked.append(el('p','empty','No approved technologies yet. Review a suggestion and approve selected sources to start tracking locally.'));
+  custom.forEach(technology=>{
+    const section=el('div','card');section.append(el('h3','',technology.name),el('p','empty',(technology.vendor||'Vendor not verified')+' · '+(technology.category||'Unclassified')));
+    const sourceList=el('ul','qs');(technology.sources||[]).forEach(source=>{
+      const li=el('li');li.append(A(source.url,source.url),' · '+source.type+' · '+source.verificationStatus);sourceList.append(li);
+    });
+    section.append(sourceList);
+    const actions=el('div','row');actions.style.justifyContent='flex-start';
+    const edit=el('button','star','Edit sources');edit.onclick=()=>{
+      DISCOVERY_EDITOR=technology.k;
+      DISCOVERY_CANDIDATE={technology:technology.name,vendor:technology.vendor,description:technology.description,category:technology.category,keywords:technology.keywords||[],verificationStatus:'Editing approved source selection',discoveredAt:technology.approvedAt,sources:(technology.sources||[]).map(source=>({...source,selected:true}))};
+      draw();
+    };
+    const remove=el('button','star','Remove technology');remove.onclick=()=>{
+      P.custom=P.custom.filter(item=>item.k!==technology.k);P.hidden=P.hidden.filter(item=>item!==technology.k);sp();draw();
+    };
+    actions.append(edit,remove);section.append(actions);tracked.append(section);
+    const news=relevantNewsFor(technology);
+    if(news.length){section.append(el('p','lbl','Matching existing news'));const list=el('ul','qs');news.forEach(article=>{const li=el('li');li.append(A(article.title,article.sourceUrl));list.append(li)});section.append(list)}
+  });
+  view.append(tracked);
+  const syncSources=el('div','card');syncSources.append(el('h3','','Scheduled news collection'));
+  syncSources.append(el('p','empty','Browser approvals stay in this device. GitHub Actions cannot read localStorage; export the approved JSON and place the reviewed entries in data/approved-technologies.json. The updater only fetches RSS/Atom feeds and GitHub Releases API endpoints on repository-approved hosts. Add reviewed RSS hostnames to CUSTOM_SOURCE_HOSTS in scripts/update-news.py before enabling scheduled collection.'));
+  const configText=el('textarea');configText.rows=6;configText.setAttribute('aria-label','Approved technology configuration JSON');configText.placeholder='Exported JSON appears here; paste a configuration to import it.';
+  configText.style.cssText='font:inherit;font-size:.85rem;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--fg);margin:8px 0';
+  const configStatus=el('p','empty',DISCOVERY_NOTICE||'Import validates the complete file before changing local approvals. It never writes to GitHub.');DISCOVERY_NOTICE='';
+  const exportConfig=el('button','star','Export approved configuration');
+  exportConfig.onclick=()=>{try{configText.value=JSON.stringify({...TechDiscovery.makeConfig(custom),exportedAt:new Date().toISOString()},null,2);configStatus.textContent='Export ready. Copy or save this JSON; no repository changes were made.'}catch(error){configStatus.textContent='Could not export: '+error.message}};
+  const importConfig=el('button','add','Import configuration');
+  importConfig.onclick=()=>{
+    try{
+      const imported=TechDiscovery.normalizeImportedConfig(JSON.parse(configText.value),discoveryBuiltins());
+      if(imported.technologies.some(item=>TechDiscovery.isDuplicate(item.name,discoveryBuiltins().concat(P.custom))))throw new Error('An imported technology is already built in or tracked.');
+      const additions=imported.technologies.map(item=>({...item,k:TechDiscovery.technologyKey(item.name),n:item.name,s:item.sources.map(source=>[source.type,source.url]),custom:true,group:discoveryGroup(item.category)}));
+      P.custom=P.custom.concat(additions);sp();DISCOVERY_NOTICE='Imported '+additions.length+' approved technology configuration(s) locally.';draw();
+    }catch(error){configStatus.textContent='Import rejected; no changes made. '+error.message}
+  };
+  syncSources.append(exportConfig,' ',configText,importConfig,configStatus);view.append(syncSources);
   const sy=el('div','card');sy.append(el('h3','','Sync and backup'));
   sy.append(el('p','empty',SYNC==='on'?'Synced across your devices.':SYNC==='paused'?'Sync paused this visit because the store did not answer fully. Reload to retry.':'Sync is not active here, so your marks stay in this browser.'));
   const ta=el('textarea');ta.rows=5;ta.setAttribute('aria-label','Backup text');ta.style.cssText='font:inherit;font-size:.8rem;width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin-bottom:8px';
@@ -439,7 +645,7 @@ function manage(){
 function ld(){try{return JSON.parse(localStorage.getItem("tt-saved")||"[]")}catch(e){return[]}}
 function sv(){try{localStorage.setItem("tt-saved",JSON.stringify(S))}catch(e){}}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function A(l,u){const a=el("a","",l);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a}
+function A(l,u){const a=el("a","",l);try{const url=new URL(String(u),document.baseURI);if((url.protocol!=="https:"&&url.protocol!=="http:")||!url.hostname||url.username||url.password)throw new Error("unsafe link");a.href=url.href;a.target="_blank";a.rel="noopener noreferrer"}catch(e){a.setAttribute("aria-disabled","true");a.removeAttribute("href")}return a}
 function has(u){return S.some(s=>s.u===u)}
 function tog(h,u){S=has(u)?S.filter(s=>s.u!==u):S.concat([{h:h,u:u}]);sv();draw()}
 function go(k){cur=k;draw();window.scrollTo(0,0)}
@@ -465,7 +671,16 @@ function draw(){clearInterval(window.__dt);
     s.onclick=()=>tog(it.l[0],it.l[1]);const rb3=el("button","star",isRead(rk(t,it))?"Mark unread":"Mark read");rb3.onclick=()=>{toggleRead(rk(t,it));rd()};r.append(s,rb3);c.append(r);view.append(c)});
   {view.append(el('p','lbl','Interview questions, with short answers'));const ul=el('ul','qs');const L=qlist(t),vs=L.filter(z=>!P.seen.includes(z[0][0]));
   (SS?L:vs).forEach(z=>{const li=el('li');li.append(qa(z[0],z[1]));ul.append(li)});if(!vs.length&&!SS)ul.append(el('li','empty',L.length?'All caught up. Tap Find new questions for more.':'No questions here yet. Tap Find new questions.'));view.append(ul);const ac=el('div','row');ac.style.margin='12px 0';const fb=el('button','add','Find new questions');fb.onclick=()=>findNew(t,fb);ac.append(fb);const n=L.length-vs.length;if(n){const tb=el('button','star',SS?'Hide seen':'Show seen ('+n+')');tb.onclick=()=>{SS=!SS;draw()};ac.append(tb)}view.append(ac)}
-  if(t.custom){const c=el('div','card');c.append(el('p','','Nothing saved here yet. Ask Claude for the latest on '+t.n+' and it will be added as a full tab. Until then, search the news:'));const r=el('div','src');r.append(A('Google News','https://news.google.com/search?q='+encodeURIComponent(t.n)),A('Hacker News','https://hn.algolia.com/?q='+encodeURIComponent(t.n)));c.append(r);view.append(c)}
+  if(t.custom){
+    const c=el('div','card');c.append(el('h3','',t.name||t.n));
+    if(t.description)c.append(el('p','',t.description));
+    if(t.approvedAt)c.append(el('p','empty','Approved locally '+new Date(t.approvedAt).toLocaleDateString()+' · '+(t.category||'Unclassified')));
+    const r=el('div','src');(t.sources||[]).forEach(source=>r.append(A(source.type,source.url)));c.append(r);
+    const articles=relevantNewsFor(t);
+    if(articles.length){c.append(el('p','lbl','Relevant existing news'));const list=el('ul','qs');articles.forEach(article=>{const li=el('li');li.append(A(article.title,article.sourceUrl),el('p','empty',article.summary));list.append(li)});c.append(list)}
+    if(!t.approvedAt)c.append(el('p','empty','This is a legacy local tab; it is not included in scheduled news tracking.'));
+    view.append(c);
+  }
   if(!t.custom)view.append(el('p','lbl','Free sources to follow'));
   const sr=el("div","src");(t.s||[]).forEach(x=>sr.append(A(x[0],x[1])));view.append(sr);
 }
@@ -494,7 +709,7 @@ async function refresh(btn,st,auto){
   }catch(e){const c=e&&e.code;say(c==='not_granted'?'Permission was declined':c==='rate_limited'?'Limit reached, try later':'Could not check, try again')}
 }
 const GR=[['Home',['digest','saved','manage']],['Prep',['interviews','mock']],['TechBite',['learn','explore','demos','revise']],['Market',['market']],['Code',['java','spring','python','angular','react','android','struts','jpa']],['Platform',['linux','data','secwatch','eol']],['Cloud',['aws','azure','gcp','devops','iac','cicd']],['AI',['techpulse','claude','openai','gemini','grok']]];
-function grOf(k){const g=GR.find(x=>x[1].includes(k));return g?g[0]:'More'}
+function grOf(k){const g=GR.find(x=>x[1].includes(k));if(g)return g[0];const custom=P.custom.find(x=>x.k===k);return custom?(custom.group||discoveryGroup(custom.category||'')):'More'}
 const OFF=['openjdk.org','oracle.com','spring.io','python.org','react.dev','angular.dev','android.com','googleblog.com','aws.amazon.com','aboutamazon.com','kernel.org','apache.org','openai.com','anthropic.com','claude.com','postgresql.org','kubernetes.io','docker.com','blog.google','x.ai','github.com','cisa.gov','dev.java','inside.java','valkey.io','redis.io','google.com','hibernate.org'];
 const PRS=['securityweek.com','techcrunch.com','phoronix.com','infoworld.com','fortune.com','venturebeat.com','helpnetsecurity.com','bleepingcomputer.com','gulftoday.ae','analyticsindiamag.com','hackernoon.com','macrumors.com','business-standard.com','deeplearning.ai','linuxsecurity.com','thehackernews.com','theregister.com','arynews.tv','herodevs.com','eweek.com','claudelog.com','javainspires.blogspot.com','developer.mescius.com','angular.love','tecadmin.net'];
 function trust(u){try{const h=new URL(u).hostname.replace('www.','');if(OFF.some(d=>h===d||h.endsWith('.'+d)))return 'Official';if(PRS.some(d=>h===d||h.endsWith('.'+d)))return 'Press';return 'Other'}catch(e){return ''}}
@@ -1011,7 +1226,20 @@ function tpPills(x){
   const b=el('button','star',r2?'Mark unread':'Mark read');b.onclick=()=>{toggleRead(k);rd()};d.append(b);return d}
 function today(){const n=new Date();return n.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]+' '+n.getFullYear()}
 function addMine(o){P.mine.push({d:today(),t:o.t,x:o.x,u:o.u||''});sp()}
-let NEWS=[],NEWS_FETCHED_AT=null;
+let NEWS=[],NEWS_FETCHED_AT=null,NEWS_PROMISE=null;
+function ensureNewsCatalog(){
+  if(NEWS_PROMISE)return NEWS_PROMISE;
+  NEWS_PROMISE=(async()=>{
+    const response=await fetch(new URL('data/news.json',document.baseURI),{cache:'no-store'});
+    if(!response.ok)throw new Error('News feed request failed: '+response.status);
+    const data=await response.json();
+    if(!data||!Array.isArray(data.articles))throw new Error('News feed has an invalid format');
+    NEWS=data.articles.filter(article=>article&&typeof article.title==='string'&&typeof article.summary==='string'&&typeof article.category==='string'&&typeof article.source==='string'&&typeof article.sourceUrl==='string'&&/^https:\/\//i.test(article.sourceUrl)&&!Number.isNaN(Date.parse(article.publishedAt))&&!Number.isNaN(Date.parse(article.fetchedAt)));
+    NEWS_FETCHED_AT=typeof data.fetchedAt==='string'&&!Number.isNaN(Date.parse(data.fetchedAt))?data.fetchedAt:null;
+    return NEWS;
+  })().catch(error=>{NEWS_PROMISE=null;throw error});
+  return NEWS_PROMISE;
+}
 function dmerged(q){
   const days=D.map(x=>({d:x.d,e:x.e.slice()}));
   const dynamicDays=new Map(),categoryKeys={Java:'java',Spring:'spring',Python:'python',Angular:'angular',React:'react',Cloud:'news',DevOps:'devops',AI:'techpulse',Security:'secwatch'};
@@ -1063,12 +1291,7 @@ function digest(){
 }
 async function loadDynamicNews(box,status,input){
   try{
-    const response=await fetch(new URL('data/news.json',document.baseURI),{cache:'no-store'});
-    if(!response.ok)throw new Error('News feed request failed: '+response.status);
-    const data=await response.json();
-    if(!data||!Array.isArray(data.articles))throw new Error('News feed has an invalid format');
-    NEWS=data.articles.filter(article=>article&&typeof article.title==='string'&&typeof article.summary==='string'&&typeof article.category==='string'&&typeof article.source==='string'&&typeof article.sourceUrl==='string'&&/^https?:\/\//i.test(article.sourceUrl)&&!Number.isNaN(Date.parse(article.publishedAt))&&!Number.isNaN(Date.parse(article.fetchedAt)));
-    NEWS_FETCHED_AT=typeof data.fetchedAt==='string'&&!Number.isNaN(Date.parse(data.fetchedAt))?data.fetchedAt:null;
+    await ensureNewsCatalog();
     status.textContent=NEWS_FETCHED_AT?'News feed last successfully updated '+new Date(NEWS_FETCHED_AT).toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'News feed has not completed a successful update yet.';
   }catch(e){
     status.textContent='Dynamic news feed unavailable; showing the historical digest.';
@@ -1076,8 +1299,8 @@ async function loadDynamicNews(box,status,input){
   dlist(box,input.value.trim());
 }
 function dlist(view,q){view.replaceChildren();
-  let mk='',holder=view;dmerged(q).forEach((day,di)=>{const m=day.d.split(' ').slice(-2).join(' ');if(m!==mk){mk=m;const mo=el('details','mo');if(q||!view.querySelector('details.mo'))mo.open=true;mo.append(el('summary','',m));view.append(mo);holder=mo}
-    const w=el('details','day dd');if(q||di<3)w.open=true;w.append(el('summary','',day.d+' ('+day.e.length+')'));const ul=el("ul");
+  let mk='',holder=view;dmerged(q).forEach(day=>{const m=day.d.split(' ').slice(-2).join(' ');if(m!==mk){mk=m;const mo=el('details','mo');if(q)mo.open=true;mo.append(el('summary','',m));view.append(mo);holder=mo}
+    const w=el('details','day dd');if(q)w.open=true;w.append(el('summary','',day.d+' ('+day.e.length+')'));const ul=el("ul");
     day.e.forEach(e=>{
       const li=el("li"),tg=all().find(x=>x.k===e[0]);
       li.append(el("span","t",e[6]||(tg?tg.n:(e[0]==='note'?'Note':e[0]==='news'?'News':'Security'))));
@@ -1094,8 +1317,8 @@ function interviews(){
   const a=el("div","card");a.append(el("h3","","More places candidates post questions"));
   const u1=el("ul","qs");IV.forEach(x=>{const li=el("li");li.append(A(x[0],x[1]));u1.append(li)});a.append(u1);view.append(a);
   const b=el("div","card");b.append(el("h3","","Patterns that repeat"));
-  const P=["Java: collections internals (HashMap vs ConcurrentHashMap), why String is immutable, Java 8, serialization.","Spring: stereotype annotations, autowiring, @Transactional, microservices with Kafka.","Scenario questions: handling a 10,000-row table (Angular), designing a shared cache (AWS).","Project questions: a performance optimisation you made, and root-causing a production incident.","Newer topics: AI agents and Bedrock AgentCore on AWS, Compose and coroutines on Android."];
-  const u2=el("ul","qs");P.forEach(x=>u2.append(el("li","",x)));b.append(u2);view.append(b);
+  const patterns=["Java: collections internals (HashMap vs ConcurrentHashMap), why String is immutable, Java 8, serialization.","Spring: stereotype annotations, autowiring, @Transactional, microservices with Kafka.","Scenario questions: handling a 10,000-row table (Angular), designing a shared cache (AWS).","Project questions: a performance optimisation you made, and root-causing a production incident.","Newer topics: AI agents and Bedrock AgentCore on AWS, Compose and coroutines on Android."];
+  const u2=el("ul","qs");patterns.forEach(x=>u2.append(el("li","",x)));b.append(u2);view.append(b);
   view.append(el("p","empty","These are anonymous posts. Glassdoor and LinkedIn often show only part of a post without signing in, so treat them as patterns, not an answer key."));
 }
 function saved(){

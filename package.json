@@ -1,0 +1,11 @@
+{
+  "name": "techbite",
+  "private": true,
+  "scripts": {
+    "test:ui": "playwright test",
+    "test:unit": "node --test tests/technology-discovery.test.cjs tests/technology-discovery-worker.test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}
