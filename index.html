@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TechBite</title>
+<meta name="claude:search" content="TechBite is a tabbed tech learning and news page for interview preparation. Tabs cover Java, Spring, Python, Angular, React, Android, Linux, data, cloud (AWS, Azure, Google Cloud), DevOps, CI/CD, Terraform, a security watch and an end-of-life countdown, each with releases, interview questions and sources. Learn any concept with an AI tutor, interactive demos and revision; practise with mock interviews; read Market Pulse news. A searchable digest keeps older days.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f2f4f3;--fg:#17211d;--mu:#56635d;--cd:#fff;--bd:#d3dad6;--ac:#0a6b5d;--ac2:#dcefe9;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101513;--fg:#e6ece9;--mu:#9aa8a1;--cd:#18201d;--bd:#2a3531;--ac:#4fd1b5;--ac2:#1d3a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101513;--fg:#e6ece9;--mu:#9aa8a1;--cd:#18201d;--bd:#2a3531;--ac:#4fd1b5;--ac2:#1d3a33;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.45rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:.9rem;margin:0 0 16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin:0 -16px 12px;padding-left:16px;padding-right:16px;scrollbar-width:thin}
+nav button{flex:none;font:inherit;font-size:.9rem;padding:7px 14px;border:1px solid var(--bd);background:var(--cd);color:var(--fg);border-radius:6px;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+:root[data-theme="dark"] nav button[aria-selected="true"]{color:#06201a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button[aria-selected="true"]{color:#06201a}}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.hd h2{font-size:1.15rem;margin:0}
+.ver{font:500 .8rem "IBM Plex Mono",ui-monospace,monospace;background:var(--ac2);color:var(--ac);padding:3px 8px;border-radius:4px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:1rem;margin:0 0 6px}
+.card p{margin:0 0 8px}
+.q{color:var(--mu);font-size:.92rem;border-left:3px solid var(--ac);padding-left:10px;margin:10px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:var(--ac)}
+.star{font:inherit;font-size:.85rem;border:1px solid var(--bd);background:none;color:var(--fg);border-radius:6px;padding:4px 10px;cursor:pointer}
+.star[aria-pressed="true"]{background:var(--ac2);border-color:var(--ac);color:var(--ac)}
+.src{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:.9rem}
+.lbl{color:var(--mu);font-size:.85rem;margin:18px 0 4px}
+.day{margin:0 0 20px}
+.day h2{font-size:1.05rem;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.day ul{list-style:none;margin:0;padding:0}
+.day li{padding:6px 0;display:flex;gap:10px}
+.day .t{flex:none;width:76px;color:var(--mu);font-size:.85rem}
+.lk{font:inherit;color:var(--ac);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline}
+input[type=text]{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin-bottom:8px}
+.add{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+:root[data-theme="dark"] .add{color:#06201a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .add{color:#06201a}}
+.empty{color:var(--mu)}
+.qs{list-style:none;margin:0;padding:0}.qs li{padding:8px 0;border-bottom:1px solid var(--bd)}.qs li:last-child{border:0}.qs .w{display:block;font-size:.85rem;margin-top:2px}.qa summary{cursor:pointer;font-weight:600}.qa p{margin:8px 0 4px}.mo{margin-bottom:14px}.bub{padding:10px 12px;border-radius:8px;margin:8px 0}.bub.u{background:var(--ac2);white-space:pre-wrap}.bub.t{background:var(--cd);border:1px solid var(--bd)}.bub p{margin:0 0 8px;white-space:pre-wrap}.opt{display:block;width:100%;text-align:left;font:inherit;padding:8px 10px;margin:6px 0;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);cursor:pointer}.opt.ok{border-color:#1a7f37;background:rgba(26,127,55,.18)}.opt.no{border-color:#b42318;background:rgba(180,35,24,.18)}ol li{margin:4px 0}.tpl{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:14px 0 4px}.tpf{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tpf span{border:1px solid var(--bd);border-radius:6px;padding:4px 8px;font-size:.85rem;background:var(--ac2)}.tpf i{color:var(--ac);font-style:normal}pre.k{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;overflow-x:auto;font:.8rem/1.5 ui-monospace,monospace;margin:0}.mo summary{cursor:pointer;font-weight:600;font-size:1.05rem;padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+
+main{padding-top:16px}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand h1{font-size:1.45rem;font-weight:700;margin:0;line-height:1.1}
+.brand .sub{margin:2px 0 0;font-size:.85rem}
+.logo{flex:none;width:40px;height:40px;border-radius:11px;background:var(--ac);color:#fff;display:grid;place-items:center;font:700 1.25rem "IBM Plex Mono",ui-monospace,monospace}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 -16px 14px;padding:6px 16px 0;background:var(--bg);border-bottom:1px solid var(--bd)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+#nav button{border:0;background:transparent;color:var(--mu);font-weight:600;padding:8px 14px;border-radius:999px}
+#nav button[aria-selected="true"]{background:var(--ac);color:#fff}
+#sub{padding-top:0;padding-bottom:0;gap:14px}
+#sub button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--mu);padding:8px 2px;font-size:.92rem}
+#sub button[aria-selected="true"]{background:transparent;color:var(--fg);border-bottom-color:var(--ac);font-weight:600}
+.card{border-radius:12px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hd{margin:6px 0 14px}
+.hd h2{font-size:1.3rem;line-height:1.25}
+.tpl{color:var(--ac);font-weight:600}
+.add{border-radius:10px;padding:10px 18px;font-weight:600;min-height:40px}
+.star{border-radius:8px;padding:6px 12px;min-height:34px}
+input[type=text],textarea,select{border-radius:10px}
+input[type=text]{padding:12px 14px;font-size:1rem}
+.opt{border-radius:10px;padding:10px 12px}
+.day .t{width:96px}
+button{transition:background .15s,border-color .15s}
+:root[data-theme="dark"] .logo,:root[data-theme="dark"] #nav button[aria-selected="true"]{color:#06201a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo,:root:not([data-theme="light"]) #nav button[aria-selected="true"]{color:#06201a}}
+
+.jt{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 10px}
+.jt th,.jt td{border:1px solid var(--bd);padding:5px 8px;text-align:left}
+.jt th{color:var(--mu);font-weight:600}
+.jt tr.m td{background:rgba(26,127,55,.18)}
+.jt tr.u td{opacity:.55}
+.jt td.n{color:var(--mu);font-style:italic}
+.bk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--bd)}
+.bk b{flex:none;width:72px;font-size:.82rem;color:var(--mu)}
+.bk span.ch{display:inline-block;border:1px solid var(--bd);border-radius:6px;padding:2px 8px;margin:0 6px 4px 0;background:var(--ac2)}
+.bk span.hl{border-color:var(--ac);font-weight:600}
+
+nav{position:relative;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.nw{display:flex;align-items:center;gap:4px}
+.nw nav{flex:1;min-width:0;margin:0;padding:2px 2px 6px}
+.arr{flex:none;width:30px;height:36px;border:0;border-radius:8px;background:var(--cd);color:var(--ac);font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 0 0 1px var(--bd) inset}
+.dd>summary{cursor:pointer;font-weight:600;font-size:1.02rem;padding:8px 0;border-bottom:1px solid var(--bd)}
+.dd>ul{margin-top:6px}
+.day{margin-bottom:10px}
+@media (max-width:520px){
+main{padding:12px 12px 40px}
+.top{margin:0 -12px 12px;padding:4px 12px 0}
+.card{padding:14px;margin-bottom:12px}
+.brand h1{font-size:1.25rem}
+.brand .sub{font-size:.8rem}
+.hd h2{font-size:1.15rem}
+.day li{flex-wrap:wrap;gap:4px 8px}
+.day .t{width:auto}
+.star{min-height:38px}
+#nav button{padding:8px 12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><span class="logo" aria-hidden="true">T</span><div><h1>TechBite</h1><p class="sub">Learn technology. One concept at a time.</p></div></header>
+<div class="top"><div class="nw"><button class="arr" id="gl" aria-label="Scroll groups left">‹</button><nav id="nav" role="tablist"></nav><button class="arr" id="gr" aria-label="Scroll groups right">›</button></div>
+<div class="nw"><button class="arr" id="sl" aria-label="Scroll tabs left">‹</button><nav id="sub" role="tablist"></nav><button class="arr" id="sr" aria-label="Scroll tabs right">›</button></div></div>
+<section id="view"></section>
+</main>
+<script>
+const T=[
+{k:"java",n:"Java",v:"JDK 27",x:[["HashMap vs ConcurrentHashMap, and how ConcurrentHashMap works inside","Glassdoor: backend Java questions","https://www.glassdoor.com/Interview/backend-java-developer-interview-questions-SRCH_KO0,22_SDRD.htm"],["Why is String immutable? How does HashMap work internally?","LinkedIn: Java backend interview, Pune","https://in.linkedin.com/in/anu-tomy"],["Java 8 features and functional interfaces","Glassdoor: HCLTech, Bengaluru","https://static.glassdoor.nl/Interview/HCLTech-Interview-E553909-RVW86043720.htm"],["final vs finally vs finalize; serialization and externalization; method overloading","Glassdoor: CGI, Bengaluru","https://www.glassdoor.co.uk/Interview/CGI-Interview-E8452-RVW48670757.htm"]],s:[["dev.java","https://dev.java"],["inside.java","https://inside.java"],["OpenJDK","https://openjdk.org"]],i:[
+{h:"JDK 27 is GA (15 Sep 2026)",d:"G1 is now the default collector in every environment, compact object headers are on by default, and TLS 1.3 gains post-quantum hybrid key exchange. Lazy constants and primitive-type patterns remain preview features.",q:"Why does making G1 the default matter for containers and small heaps?",l:["Oracle: the arrival of Java 27","https://blogs.oracle.com/java/post/the-arrival-of-java-27"]},
+{h:"Deep reflection on final fields now warns",d:"JDK 27 warns when code uses deep reflection to change final fields, a step toward making final really mean final.",q:"Why is mutating final fields through reflection being phased out?",l:["Oracle migration guide","https://docs.oracle.com/en/java/javase/27/migrate/significant-changes-jdk-27-release.html"]}]},
+{k:"spring",n:"Spring",v:"Boot 4.2",x:[["What is @SpringBootApplication? Component vs Service vs Repository vs Controller? How does @Autowired work?","LinkedIn: questions from 10 Java interviews","https://mx.linkedin.com/in/cesarmoralesmis"],["Spring, Spring Boot, microservices, Kafka and Kafka Streams","Glassdoor: CGI, Pune","https://www.glassdoor.co.uk/Interview/CGI-Interview-E8452-RVW48670757.htm"],["Why does a @Transactional method sometimes run without a transaction?","Prep guide: HowToDoInJava","https://howtodoinjava.com/interview-questions/java-interview-questions-5-years-experience/"],["What changed in Boot 4 (Framework 7, Jackson 3, @MockBean removed)?","Prep guide: Second Talent","https://www.secondtalent.com/interview-guide/spring-boot/"]],s:[["spring.io/blog","https://spring.io/blog"],["Baeldung","https://www.baeldung.com"]],i:[
+{h:"Spring Boot 4.0 open-source support ends 31 Dec 2026",d:"Move to 4.1 (supported to 31 Jul 2027) or 4.2 (supported to 31 Dec 2027), or buy extended support.",q:"How do you plan an upgrade around support windows?",l:["HeroDevs: Boot 4.0 end of life","https://www.herodevs.com/blog-posts/spring-boot-4-0-end-of-life"]},
+{h:"Spring AI 2.1 is GA",d:"Adds tool-call confirmation and a DecisionModel API for typed yes/no, choice and score answers. It builds on Boot 4.2.",q:"How do you keep a human in the loop when an LLM calls tools?",l:["Java Inspires: Spring AI 2.1","https://javainspires.blogspot.com/2026/12/spring-ai-2-1-whats-new-java-developers.html"]},
+{h:"Follow This Week in Spring",d:"The free weekly roundup of Spring releases and posts, and the quickest way to stay current.",q:"Which Spring projects have you upgraded recently, and what broke?",l:["This Week in Spring, 1 Dec","https://spring.io/blog/2026/12/01/this-week-in-spring-december-1st-2026/"]}]},
+{k:"python",n:"Python",v:"3.15",x:[["After aliasing and copying a list, what prints once you change the first element?","Glassdoor: Python backend questions","https://www.glassdoor.co.uk/Interview/python-backend-engineer-interview-questions-SRCH_KO0,23.htm"],["Sync vs async, SQL vs NoSQL, what a REST API is","Glassdoor: Python backend developer","https://static-pc.glassdoor.fr/Interview/python-backend-developer-interview-questions-SRCH_KO0,24_IP14.htm"],["Multithreading vs multiprocessing vs concurrency (an older report)","Glassdoor: Revolut","https://www.glassdoor.ca/Interview/python-backend-engineer-interview-questions-SRCH_KO0,23.htm"],["When asyncio beats threads, and how Django ORM queries scale","Prep guide: GoLinuxCloud","https://www.golinuxcloud.com/python-developer-interview-questions/"]],s:[["What’s New","https://docs.python.org/3/whatsnew/"],["PEP index","https://peps.python.org"],["Real Python","https://realpython.com"]],i:[
+{h:"Python 3.15 released (9 Oct 2026)",d:"Highlights: explicit lazy imports (PEP 810), a frozendict builtin (PEP 814), a sentinel builtin, UTF-8 as the default encoding and a stable ABI for free-threaded builds.",q:"What does a lazy import do, and when would you avoid it?",l:["Python docs: What’s new in 3.15","https://docs.python.org/3/whatsnew/3.15.html"]},
+{h:"Tachyon sampling profiler",d:"A new profiling package adds Tachyon, a statistical sampler that attaches to a running process with very low overhead. The old profile module is deprecated and goes in 3.17.",q:"Tracing versus sampling profilers: what are the trade-offs?",l:["Python docs: profiling","https://docs.python.org/3/whatsnew/3.15.html"]}]},
+{k:"angular",n:"Angular",v:"22.x",x:[["Lifecycle hooks, directives and their types, building blocks of a component, closure and hoisting, performance optimisation","Glassdoor: Genpact","https://static.glassdoor.de/Interview/angular-developer-interview-questions-SRCH_KO0,17_IP127.htm"],["Purpose of the @Input and @Output decorators","Glassdoor: EY","https://www.glassdoor.ca/Interview/EY-Interview-E2784-RVW98214601.htm"],["Directives, lazy loading, decorators, then a scenario: handling a table with 10,000 rows","Glassdoor: Capgemini, Chennai","https://fr.glassdoor.ca/Entretien/Capgemini-Entretien-E3803-RVW76973771.htm"],["Signals, OnPush, zoneless and testing for senior rounds","Prep guide: GreatFrontEnd (Angular 22)","https://www.greatfrontend.com/blog/angular-experienced-interview-questions"]],s:[["Angular blog","https://blog.angular.dev"],["angular.dev","https://angular.dev"]],i:[
+{h:"Angular 23 moves to June 2027",d:"Majors now ship once a year and each is supported for two years. New features still arrive in minors about every eight weeks (22.3 in Nov 2026, 22.4 in Jan 2027).",q:"What changes in upgrade planning with annual majors?",l:["Angular.love: release schedule change","https://angular.love/angular-new-release-cycle-release-schedule-change-explained"]},
+{h:"Direction: signals, zoneless, SSR",d:"Commentators expect v23 to build on signal-based reactivity, zoneless change detection and finer SSR hydration. That is a trend, not a confirmed feature list.",q:"Explain signals versus RxJS, and what zoneless change detection removes.",l:["MESCIUS: what to expect in v23","https://developer.mescius.com/blogs/what-to-expect-in-angular-23"]}]},
+{k:"react",n:"React",v:"19.2",x:[["React Router v6 vs v5; navigate vs useNavigate","Glassdoor: Capgemini","https://www.glassdoor.co.uk/Interview/Capgemini-Interview-E3803-RVW104397810.htm"],["Which hooks have you used? Describe a performance optimisation you made","Glassdoor: Infosys","https://www.glassdoor.ie/Interview/Infosys-Interview-E7927-RVW93545881.htm"],["React Fiber, Redux architecture, lifecycle and the types of hooks","Glassdoor: DynPro, Mumbai","https://www.glassdoor.co.in/Interview/DynPro-Interview-E262389-RVW104943589.htm"],["Code an error boundary and a simple to-do; what changed in the latest React?","Glassdoor: Capgemini","https://fr.glassdoor.ca/Entretien/Capgemini-Entretien-E3803-RVW82065567.htm"],["Flatten an array without built-ins; write a bind polyfill","Glassdoor: EY","https://www.glassdoor.com/Interview/EY-Interview-E2784-RVW76957007.htm"]],s:[["react.dev/blog","https://react.dev/blog"]],i:[
+{h:"React 19.2 is the latest release I could confirm",d:"Adds Activity (visible and hidden modes), useEffectEvent, Chrome DevTools performance tracks and partial pre-rendering. Check the blog for anything newer.",q:"When is useEffectEvent better than adding values to an Effect’s dependencies?",l:["React 19.2 post","https://react.dev/blog/2025/10/01/react-19-2"]},
+{h:"React Compiler 1.0 and the React Foundation",d:"The compiler reached its first stable release in Oct 2025, and React now sits in the React Foundation under the Linux Foundation (announced Feb 2026).",q:"What does the compiler memoize for you, and what still needs useMemo?",l:["React blog","https://react.dev/blog"]}]},
+{k:"android",n:"Android",v:"17 / API 37",x:[["What is a coroutine and why use it? launch vs async","Glassdoor: Android questions","https://www.glassdoor.com/Interview/android-software-engineer-interview-questions-SRCH_KO0,25_SDRD.htm"],["Scope functions, coroutines, MVVM vs MVI, Compose; then scalable design, repository pattern, Hilt","Glassdoor: senior Android","https://static.glassdoor.es/Interview/senior-android-engineer-interview-questions-SRCH_KO0,23_IP200.htm"],["State management and effects in Compose, plus Kotlin collections coding","Glassdoor: HCLTech","https://fr.glassdoor.ca/Entretien/HCLTech-Entretien-E553909-RVW79983901.htm"],["Encrypted networking and MITM, detecting memory leaks, a performance bottleneck you fixed","Glassdoor: senior Android","https://www.glassdoor.ca/Interview/senior-android-developer-interview-questions-SRCH_KO0,24_SDRD.htm"]],s:[["Android Developers Blog","https://android-developers.googleblog.com"],["developer.android.com","https://developer.android.com"]],i:[
+{h:"Android 17 (API 37) is out, 16 Jun 2026",d:"On large screens, apps targeting API 37 can no longer opt out of resizing and orientation rules. The system also enforces memory limits by device RAM, and activities no longer restart by default for some configuration changes.",q:"How should an app handle configuration changes now?",l:["Android 17 is here","https://developer.android.com/blog/posts/android-17-is-here"]},
+{h:"Compose-first; View libraries in maintenance",d:"Google says new Android UI work targets Compose. Fragments, RecyclerView and ViewPager get critical fixes only. AppFunctions lets AI agents call features inside your app.",q:"Compose versus Views: how would you migrate a large app?",l:["Android 17 is here","https://developer.android.com/blog/posts/android-17-is-here"]}]},
+{k:"aws",n:"AWS",v:"re:Invent 2026",x:[["Your agentic-AI project experience and familiarity with Bedrock AgentCore; design a shared cache","Glassdoor: AWS, Oct 2026","https://static-pc.glassdoor.fr/Interview/Amazon-Web-Services-Interview-E7470741-RVW99784358.htm"],["Map a pipeline to AWS: EC2 load balancing, S3 throughput, DynamoDB metadata; containers vs VMs","Glassdoor: AWS, Bangkok","https://static.glassdoor.es/Interview/Amazon-Web-Services-Interview-E7470741-RVW72440783.htm"],["Behavioural: an ambiguous situation, going beyond your role","Glassdoor: Amazon AWS developer","https://www.glassdoor.co.uk/Interview/Amazon-Interview-E6036-RVW68247852.htm"],["How do you find the root cause of a production incident and stop it recurring?","Glassdoor: Capgemini AWS/DevOps","https://static.glassdoor.de/Interview/Capgemini-Interview-E3803-RVW38456982.htm"]],s:[["What’s New","https://aws.amazon.com/new/"],["AWS Blogs","https://aws.amazon.com/blogs/"],["AWS Builder","https://builder.aws.com"]],i:[
+{h:"re:Invent (30 Nov to 4 Dec): AI agents at scale",d:"Launches include Amazon Ergo (an open-weight model for coding and agent work), Bedrock Gateway (central governance and smart model routing) and IAM for Agents (limits what agents can reach).",q:"How would you give an AI agent least-privilege access on AWS?",l:["Amazon: re:Invent news briefing","https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"]},
+{h:"Check GA versus preview before relying on it",d:"Several re:Invent launches are still in preview. Athena was also announced as up to twice as fast.",q:"How does preview status change a production decision?",l:["eWEEK: shipped versus preview","https://www.eweek.com/news/aws-reinvent-2026-launches-availability/"]}]},
+{k:"linux",n:"Linux",v:"7.4",x:[["Cron jobs and pipes","Glassdoor: Nokia","https://www.glassdoor.sg/Interview/Nokia-Interview-E3494-RVW104415494.htm"],["Linux and internet basics in a phone screen","Glassdoor: Amazon AWS developer","https://www.glassdoor.sg/Interview/Amazon-Interview-E6036-RVW11485517.htm"],["Kubernetes architecture, Docker and Linux-based questions","Glassdoor: Accenture DevOps","https://static.glassdoor.com.br/Interview/Accenture-Interview-E4138-RVW92047730.htm"],["Ten questions for Linux system administrators","Linux Foundation","https://www.linuxfoundation.org/blog/10-job-interview-questions-for-linux-system-administrators/"]],s:[["LWN","https://lwn.net"],["KernelNewbies","https://kernelnewbies.org"],["Phoronix","https://www.phoronix.com"]],i:[
+{h:"Linux 7.4 targeted for 20 Dec, likely the 2026 LTS",d:"7.4-rc7 landed on 13 Dec. It is a very large cycle, driven by AI-assisted bug reports and fixes, and is expected to be this year’s long-term-support kernel.",q:"What does an LTS kernel mean for distros and your servers?",l:["Phoronix: 7.4-rc7","https://www.phoronix.com/news/Linux-7.4-rc7-Released"]},
+{h:"Linux 7.1 recap (14 Jun 2026)",d:"A rewritten NTFS driver, Intel FRED enabled by default on supported hardware, and wider Landlock sandboxing controls.",q:"What is Landlock, and how does it differ from seccomp?",l:["Phoronix: Linux 7.1","https://www.phoronix.com/news/linux-7.1-released"]}]},
+{k:"struts",n:"Struts",v:"7.5.1",x:[["Struts 1 vs Struts 2, what an Ajax call is, GET vs POST, lazy vs eager loading, find duplicate characters in a string","Glassdoor: Verisk","https://clear.glassdoor.nl/Interview/Verisk-Java-Developer-Consultant-Interview-Questions-EI_IE140233.0,6_KO7,32.htm"],["Basic Core Java, JDBC, Spring and Struts (2017)","Glassdoor: Vakrangee","https://www.glassdoor.sg/Interview/Interview-question-comprises-of-basic-question-on-Core-java-JDBC-and-frameworks-like-Spring-and-Struts-QTN_2099420.htm"],["Can you use more than one struts-config.xml? (an older report)","Glassdoor: Java developer questions","https://clear.glassdoor.nl/Interview/software-engineer-java-interview-questions-SRCH_KO0,22_IP248.htm"]],s:[["struts.apache.org","https://struts.apache.org"],["2026 announcements","https://struts.apache.org/announce-2026.html"]],i:[
+{h:"Struts 7.5.1 (25 Nov) and 6.13.0 (8 Nov) are current",d:"Bulletins S2-079 to S2-088 are fixed in 7.5.0 and 6.13.0 (S2-088 in 7.5.0 only). The 7.x series needs Java 17 and Jakarta EE.",q:"What does the Java 17 and Jakarta EE baseline mean when migrating from 6.x?",l:["Apache Struts","https://struts.apache.org"]},
+{h:"OGNL injection is the recurring Struts risk",d:"CVE-2026-104711 is OGNL injection through the legacy RESTful action mapper. Struts 7 is affected only if the OGNL allowlist is disabled (it is on by default). A later RCE advisory, CVE-2026-133637, covers versions up to 7.4.0, so upgrade to 7.5.0 or later.",q:"What is OGNL injection, and how does the allowlist reduce it?",l:["LinuxSecurity: Struts flaws","https://linuxsecurity.com/news/security-vulnerabilities/apache-struts-four-security-flaws"]}]}
+];
+function qa(r,a){
+  const k=r[0],box=el('div'),d=el('details','qa');d.append(el('summary','',k));if(a)d.append(el('p','',a));box.append(d);
+  const w=el('div','row'),l=el('span','w');if(String(r[2]||'').startsWith('https://'))l.append(A('Source: '+r[1],r[2]));else if(r[1])l.append(document.createTextNode('Source: '+r[1]));w.append(l);
+  const b=el('span'),sd=P.qs.includes(k),sn=P.seen.includes(k);
+  const s1=el('button','star',sd?'★ Saved':'☆ Save');s1.setAttribute('aria-pressed',String(sd));s1.onclick=()=>{P.qs=sd?P.qs.filter(x=>x!==k):P.qs.concat([k]);sp();draw()};
+  const s2=el('button','star',sn?'Undo seen':'✓ Seen');s2.onclick=()=>{P.seen=sn?P.seen.filter(x=>x!==k):P.seen.concat([k]);sp();draw()};
+  b.append(s1,' ',s2);w.append(b);box.append(w);return box}
+const AN={
+iac:['Read the error and the plan, then check for a state lock or drift. Fix the configuration or the real resource and re-run. After a failed apply, resources already created stay in state, so re-apply or import them rather than deleting state. Back up state before any manual change, and use remote state with locking.'],
+cicd:['Create a pipeline that triggers on each push: restore dependencies, build and test, build a Docker image, scan it, push it to a registry, deploy to a test environment and promote to production after approval. Keep secrets in the pipeline secret store, cache dependencies, and keep the pipeline definition in the repository.','Continuous integration merges and verifies every change with an automated build and tests. Continuous delivery or deployment then releases the verified build to environments, often with approvals, rollbacks and monitoring.'],
+data:['If a producer fails, retry with backoff and idempotence enabled (enable.idempotence and acks=all), keep failed messages in an outbox table or a dead-letter topic, and alert when retries run out. For consumer retries that cause duplicates, make processing idempotent: store a message ID or business key in Redis (SET with NX and a TTL) or in the database, and skip IDs you have already handled.','Know the data types (strings, hashes, lists, sets, sorted sets, streams), caching strategies (cache-aside, write-through, write-behind) with TTLs and eviction such as LRU, persistence (RDB snapshots versus AOF logging), and scaling through replication, Sentinel and Cluster sharding. Speed comes from in-memory data, pipelining, and avoiding big keys and slow commands.','Read committed stops dirty reads; repeatable read also keeps rows stable within a transaction; serializable behaves as if transactions ran one at a time. Sharding spreads data by a key to scale writes but makes cross-shard joins, transactions and rebalancing harder. CQRS separates the write model from read models, often fed by events, which scales reads but adds eventual consistency.','REST: resources, HTTP verbs, status codes, statelessness, and idempotent PUT and DELETE. A message queue decouples producers from consumers, buffers load and enables retries; be ready to compare at-least-once and exactly-once delivery and to explain ordering, dead-letter queues and back-pressure.'],
+devops:['Stages: commit, build and unit test, security scan, build and push an image, deploy to a test namespace, run integration tests, then promote with a rolling or canary rollout. Roll back with kubectl rollout undo or by redeploying the last good image tag, guarded by readiness probes and an automatic abort on failed health checks. For Terraform failures: read the plan and the error, check state locks and drift, fix and re-run, and never edit state by hand without a backup.','Run kubectl describe pod and kubectl logs --previous to see why the container exits. Typical causes: an application error or bad config, a missing secret or ConfigMap, a failing liveness probe, an out-of-memory kill (OOMKilled) or a wrong command. Fix the cause, then roll out again.','A Dockerfile lists the base image (FROM), build steps (RUN, COPY), the working directory, the exposed port, environment settings and the start command (CMD or ENTRYPOINT); multi-stage builds keep images small. A CI/CD pipeline automatically builds, tests and deploys every change: CI merges and verifies code, CD releases it to environments.','The control plane (API server, etcd, scheduler, controller manager) holds the desired state; worker nodes run the kubelet, a container runtime and kube-proxy. A pod is the smallest deployable unit, one or more containers sharing network and storage. A Service gives pods a stable address and DNS name and load-balances across them.'],
+secwatch:['Spring Security is the framework for authentication and authorisation in Spring apps, built on a chain of filters. With JWT, the client logs in once and receives a signed token; it sends the token on each request, a filter checks the signature and expiry and builds the security context. Keep tokens short-lived, protect the signing secret, and never put sensitive data in the payload.'],
+jpa:['persist() makes a new entity managed and returns nothing; save() is Hibernate-specific and returns the generated identifier. get() hits the database immediately and returns null if the row is missing; load() returns a lazy proxy and throws when you touch it if the row does not exist. Cascade types (PERSIST, MERGE, REMOVE, ALL and others) pass operations from parent to child. The first-level cache is the per-session persistence context, which keeps one instance per row inside a session.','Lazy loading fetches related data on first access; eager loads it with the parent. Eager everywhere causes wasted joins, and lazy access outside a session throws LazyInitializationException. The N+1 problem is one query for the parents plus one per child; fix it with a join fetch, an entity graph, batch fetching or a projection.','JPA standardises ORM: entities and mappings, the EntityManager, JPQL, the Criteria API, transactions and caching. To avoid repeated database hits: fix N+1 with fetch joins or entity graphs, use pagination and projections, enable batch fetching, and use the second-level or query cache where data rarely changes.','URL shortener: generate a short ID (base62 of a counter or a hash), store the mapping in a database with a cache in front, redirect with 301 or 302, and plan for collisions, expiry and analytics. Notification service: accept events through a queue, fan out to channels (email, SMS, push), retry with backoff and de-duplicate.','Wrap the remote call and count failures. After a threshold in a time window the breaker opens and calls fail fast, or use a fallback, instead of waiting on a broken service. After a timeout it goes half-open and lets a few trial calls through: success closes it, failure opens it again. In Spring this is commonly done with Resilience4j.'],
+java:['HashMap is not thread-safe and permits one null key. ConcurrentHashMap is thread-safe without locking the whole map: writes use CAS and per-bucket locks, reads rarely block, and null keys and values are not allowed.','Strings are immutable so they can be shared in the string pool, their cached hash code stays valid, they are thread-safe and they are safe as map keys. HashMap keeps an array of buckets; the index comes from the key’s hash, collisions chain in a list that turns into a tree at 8 entries, and the table doubles when it passes a 0.75 load factor.','Java 8 added lambdas, streams, Optional, default and static interface methods, method references and the java.time API. A functional interface has exactly one abstract method (Runnable, Comparator, Function), so a lambda can implement it; @FunctionalInterface makes the compiler check that.','final means a constant, a method that cannot be overridden or a class that cannot be extended. finally is a block that runs after try and catch. finalize is a deprecated Object method the GC called before reclaiming an object; use try-with-resources or Cleaner instead. Serializable turns an object into bytes automatically; Externalizable lets you write and read the fields yourself. Overloading is the same method name with different parameters, resolved at compile time.'],
+spring:['@SpringBootApplication combines @Configuration, @EnableAutoConfiguration and @ComponentScan. @Component, @Service, @Repository and @Controller all register beans through scanning; the names signal the layer, and @Repository also translates persistence exceptions. @Autowired makes the container inject a bean by type; prefer constructor injection, and use @Qualifier or @Primary when several beans match.','There is no single answer, so prepare your own. Know Kafka’s basics: topics, partitions, consumer groups and offsets. Say how you handle retries and duplicates (idempotent consumers), and that Kafka Streams is for stateful stream processing inside your service.','Spring applies @Transactional through a proxy. A call from one method to another in the same class bypasses the proxy, so no transaction starts. The same happens with private methods, with objects Spring does not manage, and when the class cannot be proxied.','The guide says Boot 4 moved to Spring Framework 7, Jackson 3 and modular starters, still on a Java 17 baseline, and that @MockBean is gone (use @MockitoBean). Be ready to explain your own migration steps.'],
+python:['It prints [[5], 2, 3, 4] [[5], 2, 3, 4] [1, 2, 3, 4]. L2 = L1 only adds a second name for the same list, so changing L2 changes L1. L3 is a separate shallow copy made earlier, so it keeps the old first element.','Synchronous code waits for each step; asynchronous code lets other work run while waiting for I/O. SQL means relational tables, joins and ACID transactions; NoSQL trades some of that for flexible schemas and easier horizontal scaling. A REST API exposes resources over HTTP with verbs such as GET, POST, PUT and DELETE, and keeps no client state on the server.','Concurrency is handling several tasks in overlapping time. Threads share memory and suit I/O-bound work; in classic CPython the GIL stops them speeding up CPU-bound code. Processes have separate memory and use several cores. Python 3.14 made the free-threaded build officially supported.','Use asyncio for many concurrent I/O tasks with low overhead, threads when a library blocks, and processes for CPU-bound work. For Django ORM scale: avoid N+1 queries with select_related and prefetch_related, add indexes, paginate, and fetch only the fields you need.'],
+angular:['Hooks run in this order: ngOnChanges, ngOnInit, ngDoCheck, the content and view hooks, then ngOnDestroy. Directives are components, structural (change the DOM) or attribute (change appearance). A component is a class, a template, styles and metadata. Speed it up with OnPush, track in loops, lazy loading, @defer and signals. A closure is a function that keeps its outer scope; hoisting moves declarations to the top of their scope.','@Input passes data from parent to child; @Output emits events from child to parent through an EventEmitter. Newer code can use the input() and output() functions instead.','Lazy loading loads routes or components only when needed, which shrinks the first bundle. For a 10,000-row table: virtual scrolling, server-side paging, sorting and filtering, track by id, OnPush, and a debounced search box.','Signals are reactive values that update only what depends on them. OnPush re-checks a component only when its inputs change, an event fires or a signal it reads changes. Zoneless removes Zone.js, so change detection is triggered by signals and events instead.'],
+react:['v6 uses Routes with an element prop instead of Switch with component, supports relative links and replaces useHistory with useNavigate. Navigate is a component that redirects when it renders; useNavigate gives you a function to navigate from event handlers or effects.','Name hooks you really used: useState, useEffect, useRef, useContext, useMemo, useCallback. For optimisation, give one measured example: React.memo, code splitting with lazy and Suspense, list virtualisation, or removing needless re-renders found with the Profiler.','Fiber is React’s reconciler, which lets rendering be split into units and paused. Redux keeps one store; actions describe changes and reducers return new state in one direction. Lifecycle means mount, update and unmount, handled with useEffect and its cleanup. Hooks include state, effect, context, ref and memo hooks.','An error boundary must be a class component using static getDerivedStateFromError and componentDidCatch to show a fallback UI. On recent releases: 19.2 added Activity and useEffectEvent, and React Compiler reached 1.0.','Flatten: walk the array and recurse into nested arrays, or use an explicit stack, pushing non-array items to the result. A bind polyfill: Function.prototype.myBind = function (ctx, ...a) { const f = this; return (...b) => f.apply(ctx, [...a, ...b]); }'],
+android:['A coroutine is a lightweight, suspendable unit of work, so async code reads sequentially without blocking a thread. launch starts work and returns a Job (fire and forget); async returns a Deferred whose result you get with await.','Scope functions (let, run, with, apply, also) differ in whether the object is this or it and whether they return the object or the lambda result. MVVM exposes state from a ViewModel; MVI keeps one immutable state and handles user intents in one direction. A repository hides data sources (network, database) behind one API, and Hilt supplies dependencies with Android lifecycle scopes.','Hold state in a ViewModel (for example a StateFlow) and hoist it so composables stay stateless; remember and rememberSaveable keep local state. Effects such as LaunchedEffect, DisposableEffect and SideEffect run side work tied to the composition lifecycle.','Use TLS with certificate pinning and a network security config to resist man-in-the-middle attacks. Find memory leaks with LeakCanary and avoid holding an Activity in long-lived objects. For bottlenecks, profile with Android Studio and fix the measured cause. Android 17 also enforces memory limits by device RAM.'],
+aws:['Describe your agent’s tools, memory, guardrails and permissions, and know that AgentCore is AWS’s service for running agents. A shared cache: cache-aside with ElastiCache (Redis), TTLs, an eviction policy such as LRU, invalidation on writes, sharding by consistent hashing, replicas for availability, and protection against stampedes.','A load balancer spreads traffic across EC2 instances. S3 scales by request rate per prefix, so spread keys and use multipart upload for big objects. DynamoDB holds metadata; choose partition keys to avoid hot partitions. Containers share the host kernel and start fast; VMs carry a full guest OS and isolate more strongly.','Use the STAR shape: situation, task, action, result, with numbers. Map your stories to Amazon’s leadership principles, such as ownership and bias for action.','Stabilise first (roll back or mitigate), then collect logs, metrics and a timeline, find the cause with five whys, fix it, add tests and alerts, and write a blameless postmortem.'],
+linux:['cron runs jobs on a schedule from a crontab with five time fields (minute, hour, day of month, month, day of week). A pipe (|) feeds one command’s output into the next, for example ps aux | grep java.','Be able to explain what happens when you open a URL: DNS lookup, TCP and TLS, then HTTP. Know the tools: ss -tulpn for ports, curl -v for requests, ps and top for processes, journalctl for logs.','Kubernetes has a control plane (API server, etcd, scheduler, controllers) and worker nodes (kubelet, container runtime, kube-proxy). Docker isolates processes with Linux namespaces and limits them with cgroups.','Practise the basics sysadmin interviews lean on: permissions (chmod, chown), processes, disk and memory (df -h, free -m), networking and package management.'],
+struts:['Struts 2 (from WebWork) uses interceptors, POJO actions, OGNL and a value stack; Struts 1 used ActionForm beans and Action classes behind an ActionServlet, and is end of life. An Ajax call is an HTTP request made from the browser without reloading the page. GET reads data with parameters in the URL; POST sends changes in the body. Lazy loading fetches related data on first use; eager loads it up front. Duplicate characters: count them with a HashMap or HashSet in one pass.','JDBC flow: get a Connection, create a PreparedStatement, execute, read the ResultSet and close everything (try-with-resources). Struts 2 request flow: filter, interceptors, action, result, view.','Struts 1: list several config files, comma separated, in the config init-param of the ActionServlet in web.xml. Struts 2: split struts.xml with include elements.']
+};
+const MORE=[
+{k:'data',n:'Data & messaging',v:'PostgreSQL 19',x:[['Kafka scenarios: what to do when a producer fails, and handling duplicates and retries when consumers fail, with Redis for idempotency','Glassdoor: Oracle, Mumbai','https://www.glassdoor.co.in/Interview/Oracle-Interview-E1737-RVW97922437.htm'],['Redis concepts: data types, caching strategies, clustering, persistence, and optimising for speed and scalability','Glassdoor: Redis','https://www.glassdoor.co.in/Interview/Redis-Interview-E928722-RVW10898785.htm'],['Isolation levels (read committed, repeatable read, serializable), sharding trade-offs, CQRS and event sourcing','Glassdoor: Java backend questions','https://static.glassdoor.it/Interview/java-backend-engineer-interview-questions-SRCH_KO0,21_IP34.htm'],['General questions about REST APIs and message queues','Glassdoor: Redis, senior engineer','https://www.glassdoor.co.in/Interview/Redis-Interview-E928722-RVW43676857.htm']],s:[['PostgreSQL news','https://www.postgresql.org/about/news/'],['Kafka release blog','https://kafka.apache.org/blog/releases/'],['Valkey','https://valkey.io']],i:[
+{h:'PostgreSQL 19 released (19 Nov 2026)',d:'New pg_plan_advice extension to steer query plans, REPACK (including CONCURRENTLY) to reclaim space without blocking, WAIT FOR LSN for read-your-writes on standbys, parallel index autovacuum with prioritisation, and logical replication of sequence values. JIT is now off by default and io_workers is replaced by io_min_workers and io_max_workers, so read the upgrade notes.',q:'How do you get read-your-writes consistency when reads go to replicas?',l:['PostgreSQL 19 announcement','https://postgresql.org/about/news/postgresql-19-released-3449']},
+{h:'Kafka 4.4.0 (22 Oct) and 4.3.2 (23 Oct)',d:'4.4.0 is the newest feature release. The 4.3.2 bugfix covers around 60 issues, notably two potential data-loss bugs in tiered storage retention and time index truncation. Earlier, 4.3.1 fixed a Kafka Streams memory leak found in 4.3.0.',q:'How do partitions, consumer groups and offsets give Kafka ordering and scale?',l:['Kafka 4.3.2 announcement','https://kafka.apache.org/blog/2026/10/23/apache-kafka-4.3.2-release-announcement/']},
+{h:'Redis 8.10 and Valkey 9.2',d:'Redis 8.10 shipped on 29 Jul (8.10.3 on 26 Oct), and Redis 8 added AGPLv3 as a licence option. Valkey 9.2 (19 Nov) adds B+ tree sorted sets to cut memory, Zstd compression for RDB and replication, forkless snapshotting and a DELEX command.',q:'Redis or Valkey: what drives the choice besides licence?',l:['Phoronix: Valkey 9.2','https://www.phoronix.com/news/Valkey-9.2']}]},
+{k:'devops',n:'DevOps & cloud',v:'Kubernetes 1.38',x:[['Design a CI/CD pipeline that deploys to Kubernetes, handle Terraform deployment failures, and roll back a bad deployment safely','Glassdoor: DevOps engineer, Oct 2026','https://www.glassdoor.co.uk/Interview/Anonymous-Interview-E5182641-RVW105840598.htm'],['How would you troubleshoot a Kubernetes pod stuck in CrashLoopBackOff?','Glassdoor: DevOps engineer, Oct 2026','https://www.glassdoor.co.uk/Interview/Anonymous-Interview-E5182641-RVW105840598.htm'],['Describe the contents of a Dockerfile; how does a CI/CD pipeline work?','Glassdoor: Capgemini','https://www.glassdoor.sg/Interview/Capgemini-Interview-E3803-RVW65735259.htm'],['Kubernetes architecture, pods, the components involved, and the purpose of a Service','Glassdoor: IBM','https://www.glassdoor.com.br/Entrevista/IBM-Entrevista-E354-RVW98492135.htm']],s:[['Kubernetes blog','https://kubernetes.io/blog/'],['Docker Engine release notes','https://docs.docker.com/engine/release-notes/'],['Docker Desktop release notes','https://docs.docker.com/desktop/release-notes/']],i:[
+{h:'Kubernetes 1.38 released (16 Dec 2026)',d:'69 enhancements: pod-level resources and in-place pod-level resize are now stable, kubectl WebSocket streaming is stable, and workload-aware scheduling stays in beta and opt-in. Breaking change: container runtimes must report their cgroup driver, so check older runtimes before upgrading. Support runs to 28 Feb 2028.',q:'How do requests, limits and in-place resize interact with scheduling?',l:['Kubernetes 1.38 release post','https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/']},
+{h:'Docker Engine 29 and Desktop changes',d:'Engine 29.10.1 arrived on 24 Nov. A 16 Nov Engine release changed behaviour: if you list insecure-registries explicitly, loopback addresses are no longer treated as insecure automatically. Desktop 4.97 (26 Oct) fixed API keys and OAuth tokens being written to logs in cleartext.',q:'What does insecure-registries change at runtime, and why avoid it?',l:['Docker Engine release notes','https://docs.docker.com/engine/release-notes/']}]},
+{k:'secwatch',n:'Security watch',v:'Nov to Dec 2026',x:[['What is Spring Security, and how does JWT authentication work?','Glassdoor: backend Java questions','https://static.glassdoor.com.mx/Interview/backend-java-developer-interview-questions-SRCH_KO0,22_IP21.htm']],s:[['Spring security advisories','https://spring.io/security'],['CISA known exploited vulnerabilities','https://www.cisa.gov/known-exploited-vulnerabilities-catalog'],['GitHub Advisory Database','https://github.com/advisories']],i:[
+{h:'Spring: 90 advisories on 19 Nov, 5 critical',d:'The critical ones cover Spring Boot (CVE-2026-59414, versions 2.7 to 4.1, where endpoint protection can silently disappear under specific conditions; CVE-2026-59411 for Cloud Foundry apps using Actuator), Spring Security (CVE-2026-59273, remote code execution through the legacy ELRequestMatcher) and Spring LDAP (CVE-2026-59367, hard-coded credentials). Open-source fixes: Boot 3.5.18, 4.0.10 and 4.1.3.',q:'How would you find which Spring versions your services run and roll out a patch?',l:['HeroDevs: November Spring CVE round-up','https://www.herodevs.com/blog-posts/spring-security-advisories-november-2026-cve-roundup']},
+{h:'Struts: upgrade to 7.5.0 or later',d:'CVE-2026-133637 is a remote code execution flaw in versions up to 7.4.0, and bulletins S2-079 to S2-088 are fixed in 7.5.0 and 6.13.0.',q:'What is OGNL injection, and how does the allowlist limit it?',l:['LinuxSecurity: Struts flaws','https://linuxsecurity.com/news/security-vulnerabilities/apache-struts-four-security-flaws']},
+{h:'Vite dev servers: credential theft',d:'CVE-2026-140097 is being exploited against reachable Vite dev servers to steal cloud and AI credentials. Update Vite, never expose a dev server publicly, and rotate keys if you did.',q:'Why should dev servers never be reachable from the internet?',l:['Help Net Security: Vite flaw','https://helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited']},
+{h:'npm supply chain: worm-style attacks continue',d:'Waves of the Mini Shai-Hulud worm hit hundreds of packages in 2026, for example 639 versions of 323 packages published in one hour on 19 May. The MALFEX campaign put eight malicious packages near 41,000 downloads by October. Pin versions, review install scripts, and consider npm config set ignore-scripts true.',q:'How do you defend a CI pipeline against a poisoned dependency?',l:['SecurityWeek: npm coverage','https://www.securityweek.com/topics/npm/']},
+{h:'Docker: Desktop and Engine security fixes',d:'Desktop 4.97.0 (26 Oct) fixed CVE-2026-114409, where API keys and OAuth tokens could land in logs and diagnostics bundles. Desktop 4.96.1 removed trust for certificates from a compromised eMudhra intermediate CA. A 3 Nov Engine release fixed an RSA key parsing CPU issue and a zstd decompression panic.',q:'What secrets could end up in container or desktop logs, and how do you check?',l:['Docker Desktop release notes','https://docs.docker.com/desktop/release-notes/']}]},
+{k:'iac',n:'Terraform & IaC',v:'Terraform 1.17',s:[['Terraform releases','https://github.com/hashicorp/terraform/releases'],['OpenTofu blog','https://opentofu.org/blog/']],i:[
+{h:'HCP Terraform was suspended 9 to 15 Dec',d:'HashiCorp suspended HCP Terraform for about five and a half days while it investigated unauthorized access to the service. One team that moved to OpenTofu wrote up what it learned.',q:'How would you keep deployments possible if your IaC control plane is down?',l:['DNSimple: migrating from HCP Terraform','https://blog.dnsimple.com/2026/12/hcp-terraform-to-opentofu-migration/']},
+{h:'Terraform 1.17.3 and OpenTofu 1.13.11',d:'Terraform 1.17.3 arrived on 2 Dec and OpenTofu 1.13.11 on 30 Nov. The version numbers diverged after the fork, so a required_version constraint written for Terraform can block OpenTofu. Terraform has been under the Business Source License since 1.6.',q:'What practical differences exist between Terraform and OpenTofu?',l:['DEV: OpenTofu vs Terraform','https://dev.to/meteorops/opentofu-vs-terraform-differences-and-how-to-pick-3ehf']},
+{h:'OpenTofu 1.12 and 1.13 features',d:'OpenTofu 1.12 (14 May) added prevent_destroy that accepts variables, so production stays protected while test environments can be destroyed. State and plan encryption remains a clear OpenTofu advantage, and 1.13 (30 Sep) added official Windows ARM64 support.',q:'Why encrypt Terraform state, and what does it contain?',l:['InfoQ: OpenTofu 1.12','https://infoq.com/news/2026/05/opentofu-release-terraform']}],x:[['Handle Terraform deployment failures','Glassdoor: DevOps engineer, Oct 2026','https://www.glassdoor.co.uk/Interview/Anonymous-Interview-E5182641-RVW105840598.htm']]},
+{k:'cicd',n:'CI/CD',v:'GitHub Actions',s:[['GitHub changelog','https://github.blog/changelog/'],['Jenkins','https://www.jenkins.io/'],['GitLab releases','https://about.gitlab.com/releases/']],i:[
+{h:'pull_request_target blocked by default from 2 Dec',d:'GitHub is blocking the pull_request_target trigger by default from 2 December 2026. The trigger runs in the base repository context with access to secrets, which makes it risky when it handles code from forks, so check any workflow that relies on it.',q:'Why is pull_request_target dangerous, and how do you handle fork pull requests safely?',l:['GitHub changelog','https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2']},
+{h:'Workflow lockfiles are GA; ARM32 runners retired',d:'GitHub Actions workflow lockfiles became generally available on 28 Oct. Hosted runners also ended ARM32 job support on Linux and Windows by 8 Dec.',q:'Why pin third-party actions to a commit SHA or a lockfile?',l:['GitHub changelog: lockfiles GA','https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/']},
+{h:'AI is doubling the load on CI/CD',d:'GitHub reported monthly commits rising from 1.4 billion in April to 2.9 billion in August, after a global outage on 17 Aug. InfoWorld argues teams must make their own runners and pipelines more reliable.',q:'How do you make a pipeline resilient to a CI provider outage?',l:['InfoWorld: CI/CD reliability','https://www.infoworld.com/article/4259161/keeping-ci-cd-infrastructure-reliable-as-code-volume-grows.html']}],x:[['Set up CI/CD using Azure DevOps and Docker','Glassdoor: Accenture','https://fr.glassdoor.ca/Entretien/Accenture-Entretien-E4138-RVW68416781.htm'],['How does a CI/CD pipeline work?','Glassdoor: Capgemini','https://www.glassdoor.sg/Interview/Capgemini-Interview-E3803-RVW65735259.htm']]},
+{k:'azure',n:'Azure',v:'Ignite 2026',s:[['Azure updates','https://azure.microsoft.com/en-us/updates/'],['Azure blog','https://azure.microsoft.com/en-us/blog/'],['Microsoft Tech Community','https://techcommunity.microsoft.com']],i:[
+{h:'Ignite 2026 (from 17 Nov): agentic cloud operations',d:'Microsoft announced Azure Catalyst for agentic modernization, Azure SRE Agent capabilities in preview, natural-language planning in Azure Monitor (generally available), and a Machine Configuration hub with automated security baseline remediation for Azure and Arc-enabled servers.',q:'What does an SRE agent change about on-call work, and what must stay human-approved?',l:['Virtualization Review: top Azure announcements','https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx']},
+{h:'Foundry meets AKS and PostgreSQL',d:'A new connected path from Microsoft Foundry to Azure Kubernetes Service lets you run models and agents on AKS, and Fabric HorizonDB connects PostgreSQL apps to analytics and AI. Foundry IQ Serverless was due to reach general availability in December.',q:'When would you run models on AKS rather than a managed endpoint?',l:['Azure blog: Ignite 2026','https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/']},
+{h:'Cosmos DB and App Service updates',d:'Cosmos DB gained AI-assisted development, improved retrieval, data protection and workload management features, and App Service added new runtimes and managed geo-redundancy.',q:'How does geo-redundancy differ from high availability inside one region?',l:['Cosmos DB blog: Ignite 2026','https://devblogs.microsoft.com/cosmosdb/whats-new-azure-cosmos-db-ignite-2026/']}]},
+{k:'gcp',n:'Google Cloud',v:'Dec 2026 notes',s:[['Release notes','https://docs.cloud.google.com/release-notes'],['Security bulletins','https://docs.cloud.google.com/support/bulletins']],i:[
+{h:'Blockchain Node Engine shut down on 15 Dec',d:'Google Cloud shut down Blockchain Node Engine and Blockchain RPC on 15 December and deleted existing nodes and endpoints, so workloads that depend on them fail.',q:'How do you track deprecations and shutdown dates for cloud services you depend on?',l:['Google Cloud release notes','https://docs.cloud.google.com/release-notes']},
+{h:'Path traversal fixed in BigQuery Studio, Colab Enterprise and Dataform',d:'Bulletin GCP-2026-092 (7 Dec) covers a path traversal flaw in Git branch handling that has been fixed.',q:'What is path traversal, and how do you prevent it?',l:['Vertex AI release notes','https://docs.cloud.google.com/vertex-ai/docs/release-notes']},
+{h:'Apigee hybrid moves to Valkey',d:'Apigee hybrid v1.16.14 moved the runtime to ApigeeValkey, and v1.16.15 (3 Dec) keeps it. Upgrading from an earlier release resets rate-limit counters, so the runtime can briefly allow more requests than the limit. Plan the upgrade for low traffic.',q:'How do you upgrade a rate limiter without a traffic spike?',l:['Google Cloud release notes','https://docs.cloud.google.com/release-notes']},
+{h:'Agent Gateway and API Gateway agent skills',d:'Application Load Balancer as an Agent Gateway (preview) routes traffic to AI agents and MCP servers on Cloud Run or Agent Runtime. API Gateway agent skills help coding agents write OpenAPI specs and expose REST APIs as MCP tools (preview).',q:'What is an MCP server, and why put a gateway in front of agents?',l:['Gemini platform release notes','https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes']}]},
+{k:'jpa',n:'JPA & design',v:'',s:[['Hibernate ORM','https://hibernate.org/orm/'],['Baeldung','https://www.baeldung.com']],i:[],x:[['save() vs persist(), get() vs load(), cascade types and the first-level cache','Glassdoor: Java developer questions','https://www.glassdoor.co.in/Interview/java-developer-interview-questions-SRCH_KO0,14_SDRD.htm'],['Lazy vs eager loading with a code scenario, and the N+1 query problem','Glassdoor: Infosys','https://fr.glassdoor.ca/Entretien/Infosys-Entretien-E7927-RVW88290636.htm'],['Features of JPA, and optimising queries to avoid repeated database hits','Glassdoor: Oracle, Mumbai','https://www.glassdoor.co.in/Interview/Oracle-Interview-E1737-RVW97922437.htm'],['Design a URL shortener or a notification service','Glassdoor: Java developer questions','https://www.glassdoor.co.in/Interview/java-developer-interview-questions-SRCH_KO0,14_SDRD.htm'],['Implement a circuit breaker for calls to remote services','Glassdoor: Wise','https://www.glassdoor.com/Interview/backend-java-developer-interview-questions-SRCH_KO0,22_SDRD.htm']]},
+{k:'eol',n:'End-of-life',v:'Countdown',eol:true}
+];
+const EOL=[
+['Java 17: Oracle Premier Support','2026-09-30','Sept 2026','Extended support continues, but it is paid.','https://nhimg.org/eol-language-runtimes-guide'],
+['Python 3.10','2026-10-01','1 Oct 2026','Security fixes have stopped.','https://nhimg.org/eol-language-runtimes-guide'],
+['PostgreSQL 14','2026-11-12','12 Nov 2026','The five-year community support window has ended.','https://www.postgresql.org/support/versioning/'],
+['Redis 8.0','2026-12-01','1 Dec 2026','Per endoflife.date data as reported by TecAdmin.','https://tecadmin.net/software/redis/'],
+['Spring Boot 4.0','2026-12-31','31 Dec 2026','Move to 4.1 or 4.2, or buy extended support.','https://www.herodevs.com/blog-posts/spring-boot-4-0-end-of-life'],
+['Redis 6.2','2027-04-01','1 Apr 2027','Per endoflife.date data as reported by TecAdmin.','https://tecadmin.net/software/redis/'],
+['Node.js 22 LTS','2027-04-30','30 Apr 2027','','https://nhimg.org/eol-language-runtimes-guide'],
+['Spring Boot 4.1','2027-07-31','31 Jul 2027','','https://www.herodevs.com/blog-posts/spring-boot-4-0-end-of-life'],
+['Python 3.11','2027-10-31','Oct 2027','End of life is scheduled for October 2027.','https://nhimg.org/eol-language-runtimes-guide'],
+['PostgreSQL 15','2027-11-11','11 Nov 2027','','https://www.postgresql.org/support/versioning/'],
+['Spring Boot 4.2','2027-12-31','31 Dec 2027','','https://www.herodevs.com/blog-posts/spring-boot-4-0-end-of-life'],
+['Kubernetes 1.38','2028-02-28','28 Feb 2028','','https://kubernetes.io/releases/1.38/'],
+['Node.js 24 LTS','2028-04-30','30 Apr 2028','','https://nhimg.org/eol-language-runtimes-guide'],
+['Java 21: Oracle Premier Support','2028-09-30','Sept 2028','Extended support runs to Sept 2031.','https://nhimg.org/eol-language-runtimes-guide'],
+['Java 25: Oracle Premier Support','2030-09-30','Sept 2030','','https://nhimg.org/eol-language-runtimes-guide']
+];
+function eolTab(t){
+  const hd=el('div','hd');hd.append(el('h2','',t.n),el('span','ver','Countdown from today'));view.append(hd);
+  const L=EOL.map(x=>({x:x,n:Math.round((Date.parse(x[1])-Date.now())/86400000)}));
+  const sec=(label,arr)=>{if(!arr.length)return;view.append(el('p','lbl',label));arr.forEach(z=>{const c=el('div','card'),r=el('div','row');r.append(el('strong','',z.x[0]),el('span','ver',z.n<0?'ended '+(-z.n)+' days ago':z.n===0?'today':'in '+z.n+' days'));c.append(r);if(z.n>=0&&z.n<=90)c.append(pill('Act now'));c.append(el('p','',z.x[2]+(z.x[3]?'. '+z.x[3]:'')));const s=el('p','');s.append(A('Source',z.x[4]));c.append(s);view.append(c)})};
+  sec('Coming up',L.filter(z=>z.n>=0));sec('Already ended',L.filter(z=>z.n<0).reverse());
+  view.append(el('p','empty','Dates come from vendor policies as reported by secondary sources, and some are approximate. Confirm on the vendor page before acting.'));
+}
+const AIT=[
+{k:'techpulse',n:'TechPulse',v:'26 Nov to 4 Dec 2026',tp:true},
+{k:'claude',n:'Claude',v:'Fable 5.2 / Mythos 5.2',s:[['Anthropic news','https://www.anthropic.com/news'],['Claude release notes','https://support.claude.com/en/articles/12138966-release-notes.md'],['Claude news timeline','https://claudelog.com/claude-news/']],i:[
+{h:'Rattle: a language for verifying AI-written code',d:'Anthropic\u2019s new programming language looks like Rust but adds contracts: the caller must prove things such as index bounds or the program does not build, and each backend aims to preserve the program\u2019s meaning down to x86.',q:'Why verify AI-written code with proofs instead of tests alone?',l:['HackerNoon: Rattle vs Rust','https://hackernoon.com/rattle-vs-rust-anthropics-new-programming-language-proves-code-correct-down-to-the-x86-bytes']},
+{h:'Claude Fable 5.2 and Mythos 5.2 (9 Nov 2026)',d:'Upgrades to the Fable and Mythos tiers. Anthropic describes them as its most capable models for demanding technical work, strong in coding, finance and the sciences.',q:'How do you choose between a top-tier model and a small one for cost and latency?',l:['Claude news timeline','https://claudelog.com/claude-news/']},
+{h:'Claude Duet leaves research preview (10 Dec)',d:'The agent can check your email, calendar and documents and start tasks before you ask. There is no longer a waitlist for paid plans.',q:'What risks come with an agent that acts before you ask?',l:['ARY News report','https://arynews.tv/anthropic-rolls-out-claude-duet-agent-to-paid-plans-without-waitlist']},
+{h:'Haiku 5.5 (7 Oct 2026)',d:'Anthropic’s cheapest, fastest small model, built for high-volume, cost-sensitive work. The release notes also list Opus 5.5 and Sonnet 5.5.',q:'When would you pick a small model over a large one?',l:['Claude release notes','https://support.claude.com/en/articles/12138966-release-notes.md']}]},
+{k:'gemini',n:'Gemini',v:'Titanium / Gemini 4',s:[['Gemini API release notes','https://aistudio.google.com/docs/changelog'],['Google AI updates, Nov 2026','https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/']],i:[
+{h:'Gemini Titanium announced (16 Dec 2026)',d:'Google positions it against GPT Astra and Claude Mythos, and says it found 140 previously unknown vulnerabilities in Chromium.',q:'How would you verify an AI-reported vulnerability before acting on it?',l:['Business Standard report','https://www.business-standard.com/technology/tech-news/google-releases-gemini-titanium-model-to-take-on-gpt-astra-claude-mythos-126121700286_1.html']},
+{h:'Gemini 4 lineup reached developers in November',d:'Google’s November recap lists Gemini 4 Neon, Carbon and Hydrogen going to general and developer release, plus access to the Genie 4 interactive world model. Gemini 4 Argon, the frontier model, rolled out globally in October after a restricted release.',q:'How do you pick a model tier for a feature?',l:['Google AI updates, Nov 2026','https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/']},
+{h:'Watch the Gemini API changelog',d:'Model strings change often; for example the changelog points developers to gemini-omni-1.2-flash. Check it before pinning a model in production.',q:'Why pin model versions and re-test when you upgrade?',l:['Gemini API release notes','https://aistudio.google.com/docs/changelog']}]},
+{k:'openai',n:'OpenAI',v:'GPT-6.3 Astra',s:[['OpenAI: GPT-6.3 Astra','https://www.openai.com/index/introducing-gpt-6-3-astra/'],['Fortune report','https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/'],['The Batch: GPT-6 Astra','https://deeplearning.ai/the-batch/gpt-6-astra-is-a-star']],i:[
+{h:'GPT-6.3 Astra released (11 Dec 2026)',d:'OpenAI\u2019s new flagship, which it calls its fastest frontier model so far. It uses audio and on-screen actions as context, and Reuters reports it can work on its own for more than 24 hours in some cases. It came about three weeks after GPT-6.2 Astra, which had a mixed reception.',q:'What can go wrong when an agent runs for 24 hours, and how would you limit it?',l:['Gulf Today (Reuters)','https://www.gulftoday.ae/news/2026/12/12/openai-launches-gpt-63-astra-with-enhanced-audio-video-processing-capabilities']},
+{h:'Usage and speed changes',d:'ChatGPT Plus, Pro and Business get 3x the usage of GPT-6.2 Astra, and API speeds in standard and fast modes rise 25%. OpenAI\u2019s claim that it beat Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 is its own benchmark result.',q:'How do you compare models fairly beyond vendor benchmarks?',l:['OpenAI: Introducing GPT-6.3 Astra','https://www.openai.com/index/introducing-gpt-6-3-astra/']},
+{h:'GPT-6 Astra (3 Sep 2026) and its safety rating',d:'GPT-6 Astra took over from GPT-5.6 Sol at the top of OpenAI\u2019s range. OpenAI says it meets the Critical level for cyber capability in its Preparedness Framework, and GPT-6.3 Astra carries the same rating.',q:'Why would a vendor restrict a model with strong cyber abilities?',l:['The Batch: GPT-6 Astra','https://deeplearning.ai/the-batch/gpt-6-astra-is-a-star']}]},
+{k:'grok',n:'Grok',v:'Grok 4.7',s:[['xAI API release notes','https://docs.x.ai/developers/release-notes.md'],['xAI news','https://x.ai/news/grok-etoro']],i:[
+{h:'Grok 4.7 is the newest in the API notes (Nov 2026)',d:'xAI’s developer release notes point to a Grok 4.7 overview and announcement. Grok 4.6 (12 Aug) focused on long-running agents, and Grok 4.5 (8 Jul) on coding, agentic tasks and knowledge work.',q:'What can go wrong when an agent runs for hours?',l:['xAI API release notes','https://docs.x.ai/developers/release-notes.md']},
+{h:'xAI is now part of SpaceX (SpaceXAI)',d:'SpaceX announced on 17 Apr 2026 that it had acquired xAI. Grok models are also available in GitHub Copilot.',q:'What does a vendor change mean for the APIs you depend on?',l:['xAI news timeline','https://x.ai/news/grok-etoro']},
+{h:'Grok Bot and the X subscription (Oct 2026)',d:'Grok Bot assigns AI agents to tasks, and on 12 Oct xAI bundled Grok, Grok Bot, Cursor and X Premium into one plan.',q:'How do you decide when a bundled AI subscription beats the API?',l:['xAI news timeline','https://x.ai/news/grok-etoro']}]}
+];
+const TP=[
+{c:"AI Trading",d:"Explainer",t:"How an AI trading app goes from stock pick to lot size to exit",u:"https://www.arxiv.org/pdf/2512.10971",s:"arXiv: AI-Trader",
+sum:"The common design: screen stocks, rank them, size each trade to your budget, place orders, exit by rules. Live-agent research suggests risk control matters most.",
+S:"Picture five jobs in order: shortlist stocks that trade a lot, rank them, work out how many lots your money can safely buy, place the order with a stop-loss, and sell by fixed rules. A caution: a guide citing SEBI data says over 90% of retail F&O traders lose money. A clever app doesn’t change that on its own, so test with paper trades first.",
+M:"Position size = risk budget ÷ loss per lot, capped by margin, so a small account can’t over-trade. A live benchmark of AI trading agents (arXiv, Dec 2025) found risk control decided how well strategies held up across markets, and that excess returns came more easily in highly liquid markets. Backtests overfit easily: paper trade, then go live tiny.",
+A:"A shop owner who picks what to stock, buys only what the cash allows, and never bets the whole till on one item.",
+E:"With ₹1,00,000 and 1% risk you risk ₹1,000 per trade. If the stop is ₹5 away and a lot is 75 units, one lot can lose ₹375, so the app buys 2 lots, not 10.",
+F:["Screen stocks","Rank them","Size lots to budget","Order + stop-loss","Exit by rules"],
+L:"Python: screen, rank and size lots (illustrative numbers)",
+K:"import math\n# 1) Screen: liquid, trending names\npicks = [s for s in universe if s.avg_volume > 1_000_000 and s.price > s.sma50]\n# 2) Rank by your model’s score, keep the top few\ntop = sorted(picks, key=model.score, reverse=True)[:3]\n\n# 3) Size to your budget: risk 1% of capital per trade\ndef lots(capital, risk_pct, entry, stop, lot_size, margin_per_lot):\n    by_risk = math.floor(capital * risk_pct / (abs(entry - stop) * lot_size))\n    by_margin = math.floor(capital / margin_per_lot)\n    return max(0, min(by_risk, by_margin))\n\nprint(lots(100000, 0.01, 100, 95, 75, 40000))   # 2\n# 4) Place with a stop-loss; 5) exit on stop, target or end of day"},
+{c:"AI Trading",d:"2025–26",t:"A solo developer let ChatGPT run a real micro-cap portfolio, with hard rules",u:"https://raw.githubusercontent.com/LuckyOne7777/LLM-Trading-Lab/main/README.md",s:"LLM Trading Lab (GitHub)",
+sum:"An open repo documents a six-month live experiment where an LLM picks trades under strict predefined rules, with automated stop-losses and index benchmarks. I didn’t find final profit figures, so check the repo.",
+S:"Someone gave an AI a small real-money portfolio but didn’t let it freewheel. Fixed rules limit what it can do, stop-losses are automatic, and results are compared with the market. The AI suggests; the rules protect.",
+M:"Per the README: LLM-driven trade selection under hard constraints, automated stop-loss enforcement, daily CSV accounting, and comparison against the S&P 500 and Russell 2000 using CAPM, Sharpe and Sortino. Takeaway: a profit only means skill if it beats a benchmark after adjusting for risk.",
+A:"A driving instructor with a second brake pedal.",
+E:"The model suggests a micro-cap. Your code checks the position cap and attaches a stop automatically, whatever the model says.",
+F:["LLM suggests trade","Rules check","Order + stop-loss","Daily log","Compare to index"],
+L:"Python: a hard guard between the AI and your money",
+K:"def approve(trade, portfolio, max_pos_pct=0.10):\n    if trade.cost > portfolio.cash:\n        return False\n    if trade.cost > portfolio.value * max_pos_pct:   # hard cap\n        return False\n    trade.stop = trade.price * 0.90                  # auto stop-loss\n    return True"},
+{c:"AI Trading",d:"Apr 1, 2026",t:"India’s retail algo-trading rules are now fully in force",u:"https://www.business-standard.com/markets/news/stock-market-rules-changing-from-april-1-stt-on-f-o-algo-buyback-more-126033100544_1.html",s:"Business Standard",
+sum:"If software places your trades through a broker API, SEBI’s framework applies: strategies need exchange approval and every order carries a unique Algo-ID.",
+S:"If a program trades for you in India, it must now be registered and traceable, like a vehicle needing a number plate. Anything you build has to fit inside that.",
+M:"Per Business Standard, approved algos get an ID tagged to each order for audit, and retail API access is restricted until you declare your strategy. Broker guides also mention static IPs, 2FA and kill-switches. Rules differ for self-coded and vendor-sold strategies, so confirm with your broker and the SEBI circulars before going live.",
+A:"A number plate on every automated order.",
+E:"You write a Python script that sends orders through your broker’s API. Before, you just ran it. Now the strategy must be declared and your orders carry an ID.",
+F:["Your strategy","Broker API","Approval + Algo-ID","Order placed","Audit trail"],
+L:"Pseudocode: what changes in your order flow (field names are illustrative)",
+K:"order = {'symbol': 'NIFTY', 'qty': lot_size * lots, 'side': 'BUY'}\norder['algo_id'] = broker_cfg.algo_id   # assigned via broker/exchange\nif not strategy_declared:\n    raise PermissionError('Declare your strategy first')\nbroker.place(order)                     # now traceable end to end"},
+{c:"AI Hardware",d:"Dec 1",t:"Cerebras and NVIDIA team up to make AI agents faster",u:"https://www.futuretools.io/news",s:"FutureTools",
+sum:"Two chip makers announced a multiyear collaboration to speed up “agentic AI” by splitting the work across different hardware.",
+S:"When you ask an AI something, it does two jobs: first it reads your question, then it writes the answer word by word. Different chips are better at different jobs, so this deal lets each one do what it’s best at.",
+M:"The announcement describes a “disaggregated” architecture. Typically this means separating prefill (reading the prompt, compute-heavy) from decode (generating tokens, memory-bandwidth-heavy) onto different hardware pools. Agents make many model calls per task, so small per-call delays add up.",
+A:"A restaurant where one cook preps every ingredient and another plates the dishes, instead of one cook doing both.",
+E:"A travel-booking agent might make 20 model calls. If each is 2 seconds faster, you wait about 40 seconds less.",
+F:["Your prompt","Prefill (reads)","Hand-off of context","Decode (writes)","Answer"],
+L:"Pseudocode: the idea behind disaggregated inference",
+K:"kv = prefill_node.process(prompt)       # heavy math, once\nfor token in decode_node.generate(kv):  # fast memory, repeats\n    stream(token)"},
+{c:"Security",d:"Dec 3",t:"AI now writes a big share of production code, report finds",u:"https://aiweekly.co/ai-news-today",s:"AI Weekly",
+sum:"A Mend.io survey of 500 security practitioners says 70% see AI writing or heavily editing at least a quarter of their production code.",
+S:"Many companies now let AI write a large part of their software. That’s fast, but AI can repeat risky habits, so people still need to check what it produces.",
+M:"Common risks in generated code: SQL injection, hardcoded secrets and outdated dependencies. Treat AI output like a pull request from an unknown junior developer: review it, then run static analysis and dependency scanning in CI.",
+A:"Autocorrect for code. Usually right, occasionally confidently wrong.",
+E:"You ask for “find user by name” and the AI glues the name straight into the SQL string. It works in testing and is wide open to attack.",
+F:["AI writes code","Human review","Scan (SAST + deps)","Tests","Deploy"],
+L:"Java / Spring: risky vs safe",
+K:"// Risky: string concatenation\nString sql = \"SELECT * FROM users WHERE name = '\" + name + \"'\";\n\n// Safe: parameterized query\njdbc.query(\"SELECT * FROM users WHERE name = ?\", mapper, name);"},
+{c:"Space",d:"Nov 26 – Dec 2",t:"AI data centers in orbit move closer to reality",u:"https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026/",s:"The Neuron",
+sum:"The FCC approved SpaceX’s orbital AI data center constellation, and Nvidia and SpaceX unveiled orbital AI hardware.",
+S:"Giant AI data centers eat huge amounts of power. The idea is to put computers on satellites that get constant sunlight instead.",
+M:"The upside is near-continuous solar power. The hard parts: shedding heat in a vacuum (radiation only), radiation-tolerant chips, launch cost, and bandwidth back to Earth. Physics sets a floor on latency, shown below.",
+A:"A solar-powered server room floating above the clouds.",
+E:"A chatbot answered from orbit would add only a few milliseconds of travel time, so users wouldn’t notice. Moving huge datasets up there is the real cost.",
+F:["Sunlight","Solar panels","Orbital AI chips","Radio / laser link","Users on Earth"],
+L:"Python: minimum round-trip time to a 550 km orbit",
+K:"d_km = 550\nc_km_s = 299_792\nrtt_ms = 2 * d_km / c_km_s * 1000\nprint(round(rtt_ms, 1))   # ~3.7 ms, before any processing"},
+{c:"Policy",d:"Dec 3",t:"Senators move to be able to subpoena Commerce Secretary over Nvidia China exports",u:"https://aiweekly.co/ai-news-today",s:"AI Weekly",
+sum:"The Senate Banking Committee voted by voice to allow its chairman to subpoena Howard Lutnick if he skips a Dec 17 hearing on Nvidia chip exports to China.",
+S:"The US government controls which powerful AI chips can be sold to China. Lawmakers want answers about those rules and may require an official to testify.",
+M:"Export controls generally limit chips above set performance thresholds or require licenses. Changes ripple into chip makers’ revenue plans, cloud GPU availability and other countries’ domestic chip efforts.",
+A:"A guest list at a club: who is allowed in decides who can build the most advanced AI.",
+E:"The same chip can be sellable, license-only or banned depending on the rules, so a company may have to redesign its product line.",
+F:["Chip maker","Export rules","License or ban","Buyers abroad","Hearing Dec 17"],
+L:"Why builders care: keep hardware and region choices configurable",
+K:"gpu_pool: [\"h100\", \"cpu-fallback\"]\nregion_allowlist: [\"us-east\", \"eu-west\"]"},
+{c:"Cloud",d:"Dec 4",t:"Viral post on an AI cloud-bill dispute puts budget alerts under scrutiny",u:"https://aiweekly.co/ai-news-today",s:"AI Weekly",
+sum:"A post that reached the Hacker News front page says Google rejected an appeal, suspended the account and sent the bill to collections.",
+S:"Cloud companies charge by usage. One viral post claims a huge AI bill turned into a dispute. The lesson for everyone: set hard spending limits.",
+M:"Budget alerts are notifications and can lag actual billing data. They don’t stop spend by default. Use quotas, per-key caps and an automated kill switch, plus your own cap in code.",
+A:"A taxi meter that keeps running. An alert is a beep, not a brake.",
+E:"A script loops on an expensive model overnight. The alert email arrives after the damage is done.",
+F:["AI job runs","Usage accrues","Alert (late)","Hard cap / kill switch","Bill"],
+L:"Spring Boot: a hard cap in your own code",
+K:"if (tokensUsedToday.addAndGet(used) > DAILY_LIMIT) {\n    throw new ResponseStatusException(\n        HttpStatus.TOO_MANY_REQUESTS, \"Daily AI budget reached\");\n}"}
+];
+
+let TPL='s',TPC='All';const TPO=new Set();
+function techpulse(t){
+  const hd=el('div','hd');hd.append(el('h2','',t.n),el('span','ver','Snapshot: '+t.v));view.append(hd);
+  const sg=el('div','src');
+  [['s','Simple'],['m','Medium tech']].forEach(x=>{const b=el('button','star',x[1]);b.setAttribute('aria-pressed',String(TPL===x[0]));b.onclick=()=>{TPL=x[0];draw()};sg.append(b)});
+  view.append(sg);
+  const ch=el('div','src');ch.style.margin='10px 0 14px';
+  ['All'].concat(Array.from(new Set(TPA().map(x=>x.c)))).forEach(c=>{const b=el('button','star',c);b.setAttribute('aria-pressed',String(TPC===c));b.onclick=()=>{TPC=c;draw()};ch.append(b)});
+  view.append(ch);
+  tpSorted().forEach((x,i)=>{
+    if(TPC!=='All'&&x.c!==TPC)return;
+    const c=el('div','card'),o=TPO.has(x.t);
+    c.append(tpPills(x));c.append(el('div','tpl',x.c+' / '+x.s));
+    const h=el('h3'),tb=el('button','lk',x.t);tb.setAttribute('aria-expanded',String(o));tb.onclick=()=>{if(o)TPO.delete(x.t);else{TPO.add(x.t);markRead('tp|'+x.t)}draw()};h.append(tb);c.append(h);
+    c.append(el('p','',x.sum));
+    if(o){
+      c.append(el('div','tpl',TPL==='s'?'In plain words':'Under the hood'),el('p','',TPL==='s'?x.S:x.M));
+      c.append(el('div','tpl','Real-life example'),el('p','',x.E));
+      c.append(el('div','tpl','How it flows'));
+      const f=el('div','tpf');x.F.forEach((s,k)=>{if(k)f.append(el('i','','→'));f.append(el('span','',s))});c.append(f);
+      if(TPL==='s'){c.append(el('div','tpl','Think of it like'),el('div','q',x.A))}
+      else{c.append(el('div','tpl',x.L));const pre=el('pre','k');pre.append(el('code','',x.K));c.append(pre)}
+      const sp=el('p','');sp.append(String(x.u).startsWith('https://')?A('Source: '+x.s,x.u):document.createTextNode('Source: '+x.s));c.append(sp);
+    }
+    view.append(c)});
+  view.append(el('p','empty','The first 9 stories are a snapshot; stories you explain from the Digest are added at the top. Explanations are simplified and viral claims are not independently verified. Trading items are educational, not financial advice, and most retail F&O traders lose money.'));
+}
+const D=[
+{d:'20 Dec 2026',e:[['claude','Rattle: Anthropic\u2019s new language for verifying AI-written code','https://analyticsindiamag.com/ai-news/anthropic-launches-rattle-a-new-programming-language-to-verify-ai-generated-code']]},
+{d:"19 Dec 2026",e:[["java","JDK 27: G1 default, compact headers on"],["spring","Boot 4.0 support ends 31 Dec"],["python","3.15: lazy imports, frozendict, Tachyon"],["angular","Angular 23 moved to June 2027"],["react","19.2 is the latest I could confirm"],["android","Android 17 forces adaptive layouts on large screens"],["aws","re:Invent: Ergo, Bedrock Gateway, IAM for Agents"],["linux","7.4 due 20 Dec, likely LTS"],["struts","7.5.1 current; upgrade for the RCE fix"],['claude','Claude Duet leaves preview; Fable 5.2 and Mythos 5.2'],['gemini','Gemini Titanium announced on 16 Dec'],['grok','Grok 4.7 appears in the API release notes']]},
+{d:"16 Dec 2026",e:[["spring","Boot 4.0 end of life and Spring AI 2.1"],['devops','Kubernetes 1.38 released'],["sec","Vite dev server flaw used to steal cloud and AI keys","https://helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited"],["sec","Trend Micro breach via the NemesIIS IIS flaw","https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"]]},
+{d:'15 Dec 2026',e:[['iac','HCP Terraform suspended 9 to 15 Dec after unauthorized access'],['gcp','Blockchain Node Engine shut down']]},
+{d:'13 Dec 2026',e:[['linux','7.4-rc7 released; final expected 20 Dec']]},
+{d:'11 Dec 2026',e:[['openai','GPT-6.3 Astra released']]},
+{d:'10 Dec 2026',e:[['claude','Claude Duet leaves research preview']]},
+{d:'4 Dec 2026',e:[['aws','re:Invent ends: agents, Ergo, Bedrock Gateway, IAM for Agents'],['techpulse','Viral AI cloud-bill dispute puts budget alerts under scrutiny']]},
+{d:'3 Dec 2026',e:[['techpulse','AI now writes a big share of production code, report finds'],['techpulse','Senate committee moves to subpoena Commerce Secretary over Nvidia China exports']]},
+{d:'2 Dec 2026',e:[['cicd','GitHub blocks pull_request_target by default'],['iac','Terraform 1.17.3 released']]},
+{d:'1 Dec 2026',e:[['claude','Claude app for Apple Watch'],['techpulse','Cerebras and NVIDIA team up to speed up AI agents']]},
+{d:'25 Nov 2026',e:[['struts','Struts 7.5.1 released']]},
+{d:'19 Nov 2026',e:[['secwatch','Spring publishes 90 security advisories, 5 critical'],['data','PostgreSQL 19 and Valkey 9.2 released']]},
+{d:'17 Nov 2026',e:[['azure','Microsoft Ignite: Azure Catalyst and SRE Agent']]},
+{d:'9 Nov 2026',e:[['claude','Fable 5.2 and Mythos 5.2 released']]},
+{d:'8 Nov 2026',e:[['struts','Struts 6.13.0 released']]},
+{d:'Nov 2026',e:[['spring','Spring Boot 4.2 and Spring AI 2.1 reach GA'],['gemini','Gemini 4 Neon, Carbon and Hydrogen reach developers'],['techpulse','AI data centers in orbit move closer to reality (26 Nov to 2 Dec)']]},
+{d:'26 Oct 2026',e:[['secwatch','Docker Desktop 4.97 fixes tokens written to logs in cleartext']]},
+{d:'22 Oct 2026',e:[['data','Kafka 4.4.0 released']]},
+{d:'14 Oct 2026',e:[['gemini','Gemini 4 Argon rolls out globally']]},
+{d:'9 Oct 2026',e:[['python','Python 3.15 released']]},
+{d:'7 Oct 2026',e:[['claude','Haiku 5.5 launched']]},
+{d:'Oct 2026',e:[['struts','OGNL injection advisory CVE-2026-104711']]},
+{d:'15 Sep 2026',e:[['java','JDK 27 is GA']]},
+{d:'3 Sep 2026',e:[['openai','GPT-6 Astra released']]},
+{d:'12 Aug 2026',e:[['grok','Grok 4.6 released']]},
+{d:'8 Jul 2026',e:[['grok','Grok 4.5 released']]},
+{d:'16 Jun 2026',e:[['android','Android 17 (API 37) released']]},
+{d:'14 Jun 2026',e:[['linux','Linux 7.1 released']]},
+{d:'17 Apr 2026',e:[['grok','SpaceX announces it has acquired xAI']]},
+{d:'24 Feb 2026',e:[['react','React Foundation launches under the Linux Foundation']]},
+{d:'7 Oct 2025',e:[['react','React Compiler 1.0 stable']]},
+{d:'1 Oct 2025',e:[['react','React 19.2 released']]}
+];
+const nav=document.getElementById("nav"),sub=document.getElementById("sub"),view=document.getElementById("view");
+[['gl',nav,-1],['gr',nav,1],['sl',sub,-1],['sr',sub,1]].forEach(a=>{document.getElementById(a[0]).onclick=()=>a[1].scrollBy({left:a[2]*180,behavior:'smooth'})});
+let TABS=[],tx=0,ty=0,tt=0,tskip=false;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=Date.now();tskip=!!(e.target.closest&&e.target.closest('pre,table,svg,textarea,input,select,nav,.tpf,summary'))},{passive:true});
+document.addEventListener('touchend',e=>{if(tskip)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<45&&Date.now()-tt<600){const i=TABS.findIndex(x=>x[0]===cur),n=TABS[i+(dx<0?1:-1)];if(i>-1&&n)go(n[0])}},{passive:true});
+let cur='digest',S=ld(),P=lp(),pushT=null,SYNC='off',DBR=null,pushing=false;
+const PREV=P.visit||0;P.visit=Date.now();sp(1);
+function lp(){try{const p=JSON.parse(localStorage.getItem('tt-prefs')||'{}');return{hidden:p.hidden||[],custom:p.custom||[],seen:p.seen||[],qs:p.qs||[],gen:p.gen||{},mine:p.mine||[],last:p.last||0,visit:p.visit||0,auto:p.auto,mock:p.mock||[],les:p.les||[],hist:p.hist||[],exp:p.exp||[],watch:p.watch||[],mkt:p.mkt||null,rev:p.rev||{},read:p.read||[],hideRead:!!p.hideRead,ts:p.ts||0,synced:p.synced||0}}catch(e){return{hidden:[],custom:[],seen:[],qs:[],gen:{},mine:[],last:0,visit:0,mock:[],les:[],hist:[],exp:[],watch:[],mkt:null,rev:{},read:[],hideRead:false,ts:0,synced:0}}}
+function sp(q){if(!q)P.ts=Date.now();try{localStorage.setItem('tt-prefs',JSON.stringify(P))}catch(e){}if(!q&&DBR){clearTimeout(pushT);pushT=setTimeout(push,1500)}}
+function all(){const B=T.concat(MORE,AIT);return B.concat(P.custom.filter(c=>!B.some(t=>t.n.toLowerCase()===c.n.toLowerCase())))}
+function vis(){return all().filter(t=>!P.hidden.includes(t.k))}
+let SS=false;
+function qlist(t){return (t.x||[]).map((r,i)=>[r,(AN[t.k]||[])[i]]).concat((P.gen[t.k]||[]).map(g=>[[g.q,g.s,g.u],g.a]))}
+async function findNew(t,btn){
+  const old='Find new questions';btn.disabled=true;btn.textContent='Searching… this can take a minute';
+  const done=m=>{btn.textContent=m;setTimeout(()=>{btn.textContent=old;btn.disabled=false},4000)};
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm)return done('Not available in this view');
+    let ws=false;try{ws=!!((await sm.limits()).webSearch)}catch(e){}
+    const known=qlist(t).map(z=>z[0][0]).concat(P.seen).slice(-40).join(' | ');
+    const out=await sm.json('Find 4 interview questions that developers recently reported for '+t.n+' roles (backend or full-stack). '+(ws?'Use posts on Glassdoor, LinkedIn, Naukri, AmbitionBox or developer forums from the last year. ':'Use commonly reported questions you know of. ')+'Paraphrase each question in your own words and give a correct answer in 2 to 4 sentences. Skip anything similar to these questions: '+known+'. Reply with only a JSON array of objects {"q": question, "a": answer, "s": source site name, "u": https link to the source page, or an empty string if unknown}.',ws?{webSearch:true}:{});
+    const have=new Set(known.split(' | ').map(x=>x.toLowerCase()));
+    const fresh=(Array.isArray(out)?out:[]).filter(g=>g&&typeof g.q==='string'&&typeof g.a==='string'&&!have.has(g.q.toLowerCase())).slice(0,6).map(g=>({q:g.q.slice(0,300),a:g.a.slice(0,900),s:ws?String(g.s||'Web').slice(0,60):'Claude, from memory',u:ws&&String(g.u||'').startsWith('https://')?String(g.u):''}));
+    if(!fresh.length)return done('No new questions found');
+    P.gen[t.k]=(P.gen[t.k]||[]).concat(fresh).slice(-30);sp();draw();
+  }catch(e){const c=e&&e.code;done(c==='not_granted'?'Permission was declined':c==='rate_limited'?'Limit reached, try later':'Could not fetch, try again')}
+}
+const CORET=[{k:'interviews',n:'Interviews'},{k:'mock',n:'Mock interview'},{k:'learn',n:'Learn'},{k:'explore',n:'Explore'},{k:'demos',n:'Demos'},{k:'revise',n:'Revise'},{k:'market',n:'Market Pulse'},{k:'saved',n:'Saved'}];
+function manage(){
+  const a=el('div','card');a.append(el('h3','','Show or hide tabs'));
+  const ul=el('ul','qs');
+  CORET.concat(all()).forEach(t=>{const li=el('li'),r=el('div','row'),on=!P.hidden.includes(t.k);r.append(el('span','',t.n));
+    const b=el('button','star',on?'Shown':'Hidden');b.setAttribute('aria-pressed',String(on));
+    b.onclick=()=>{P.hidden=on?P.hidden.concat([t.k]):P.hidden.filter(k=>k!==t.k);sp();draw()};r.append(b);
+    if(t.custom){const x=el('button','star','Remove');x.onclick=()=>{P.custom=P.custom.filter(c=>c.k!==t.k);P.hidden=P.hidden.filter(k=>k!==t.k);sp();draw()};r.append(x)}
+    li.append(r);ul.append(li)});
+  a.append(ul);view.append(a);
+  const c=el('div','card');c.append(el('h3','','Add a technology'));
+  const i=el('input');i.type='text';i.placeholder='For example Rust, Kubernetes, Kafka';
+  const g=el('button','add','Add tab');
+  g.onclick=()=>{const n=i.value.trim();if(!n)return;const k='c-'+n.toLowerCase().replace(/[^a-z0-9]+/g,'-');if(!all().some(t=>t.k===k||t.n.toLowerCase()===n.toLowerCase())){P.custom.push({k:k,n:n,custom:true});sp()}cur=k;draw()};
+  c.append(i,g);view.append(c);
+  const sy=el('div','card');sy.append(el('h3','','Sync and backup'));
+  sy.append(el('p','empty',SYNC==='on'?'Synced across your devices.':SYNC==='paused'?'Sync paused this visit because the store did not answer fully. Reload to retry.':'Sync is not active here, so your marks stay in this browser.'));
+  const ta=el('textarea');ta.rows=5;ta.setAttribute('aria-label','Backup text');ta.style.cssText='font:inherit;font-size:.8rem;width:100%;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin-bottom:8px';
+  const eb=el('button','star','Show backup text'),rb2=el('button','add','Restore from text');
+  eb.onclick=()=>{const b=JSON.parse(JSON.stringify(P));delete b.visit;ta.value=JSON.stringify({s:S,p:b});ta.select()};
+  rb2.onclick=()=>{try{const o=JSON.parse(ta.value);if(o&&o.p){const v=P.visit;P=Object.assign(lp(),o.p);P.visit=v;if(Array.isArray(o.s))S=o.s;sv();sp();draw()}}catch(e){ta.value='';ta.placeholder='That text could not be read'}};
+  sy.append(ta,eb,' ',rb2);view.append(sy);
+}
+function ld(){try{return JSON.parse(localStorage.getItem("tt-saved")||"[]")}catch(e){return[]}}
+function sv(){try{localStorage.setItem("tt-saved",JSON.stringify(S))}catch(e){}}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function A(l,u){const a=el("a","",l);a.href=u;a.target="_blank";a.rel="noopener noreferrer";return a}
+function has(u){return S.some(s=>s.u===u)}
+function tog(h,u){S=has(u)?S.filter(s=>s.u!==u):S.concat([{h:h,u:u}]);sv();draw()}
+function go(k){cur=k;draw();window.scrollTo(0,0)}
+function draw(){clearInterval(window.__dt);
+  const hid=k=>P.hidden.includes(k);
+  const tabs=[["digest","Digest"]].concat([["interviews","Interviews"],["mock","Mock interview"],["learn","Learn"],["explore","Explore"],["demos","Demos"],["revise","Revise"],["market","Market Pulse"]].filter(t=>!hid(t[0])),vis().map(t=>[t.k,t.n]),hid('saved')?[]:[['saved','Saved ('+(S.length+P.qs.length)+')']],[['manage','Manage']]);
+  TABS=tabs;const cg=grOf(cur),gs=Array.from(new Set(tabs.map(t=>grOf(t[0]))));
+  nav.replaceChildren(...gs.map(g=>{const b=el('button','',g);b.setAttribute('role','tab');b.setAttribute('aria-selected',String(g===cg));b.onclick=()=>go(tabs.find(t=>grOf(t[0])===g)[0]);return b}));
+  sub.replaceChildren(...tabs.filter(t=>grOf(t[0])===cg).map(t=>{const b=el('button','',t[1]);b.setAttribute('role','tab');b.setAttribute('aria-selected',String(t[0]===cur));b.onclick=()=>go(t[0]);return b}));
+  [nav,sub].forEach(n=>{const a=n.querySelector('[aria-selected="true"]');if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.clientWidth)/2});
+  view.replaceChildren();
+  if(cur==="digest")return digest();
+  if(cur==="interviews")return interviews();
+  if(cur==='mock')return mockTab();if(cur==='learn')return learnTab();if(cur==='demos')return demosTab();if(cur==='revise')return revTab();if(cur==='market')return marketTab();if(cur==='explore')return exploreTab();if(cur==='manage')return manage();
+  if(cur==="saved")return saved();
+  const t=all().find(x=>x.k===cur);if(!t){cur='digest';return draw()}if(t.tp)return techpulse(t);if(t.eol)return eolTab(t);const hd=el('div','hd');
+  hd.append(el("h2","",t.n),el('span','ver',t.v?'Current: '+t.v:(t.custom?'Your tab':'Interview prep')));view.append(hd);
+  itemsFor(t).forEach(it=>{
+    const c=el("div","card");c.append(pills(it,t),el("h3","",it.h),el("p","",it.d));if(!isRead(rk(t,it)))c.style.borderLeft="3px solid var(--ac)";
+    const q=el("div","q");q.append(el("strong","","Interview angle: "),document.createTextNode(it.q));c.append(q);
+    const r=el("div","row"),lk=A(it.l[0],it.l[1]);lk.addEventListener("click",()=>markRead(rk(t,it)));r.append(lk);
+    const s=el("button","star",has(it.l[1])?"★ Saved":"☆ Save");s.setAttribute("aria-pressed",String(has(it.l[1])));
+    s.onclick=()=>tog(it.l[0],it.l[1]);const rb3=el("button","star",isRead(rk(t,it))?"Mark unread":"Mark read");rb3.onclick=()=>{toggleRead(rk(t,it));rd()};r.append(s,rb3);c.append(r);view.append(c)});
+  {view.append(el('p','lbl','Interview questions, with short answers'));const ul=el('ul','qs');const L=qlist(t),vs=L.filter(z=>!P.seen.includes(z[0][0]));
+  (SS?L:vs).forEach(z=>{const li=el('li');li.append(qa(z[0],z[1]));ul.append(li)});if(!vs.length&&!SS)ul.append(el('li','empty',L.length?'All caught up. Tap Find new questions for more.':'No questions here yet. Tap Find new questions.'));view.append(ul);const ac=el('div','row');ac.style.margin='12px 0';const fb=el('button','add','Find new questions');fb.onclick=()=>findNew(t,fb);ac.append(fb);const n=L.length-vs.length;if(n){const tb=el('button','star',SS?'Hide seen':'Show seen ('+n+')');tb.onclick=()=>{SS=!SS;draw()};ac.append(tb)}view.append(ac)}
+  if(t.custom){const c=el('div','card');c.append(el('p','','Nothing saved here yet. Ask Claude for the latest on '+t.n+' and it will be added as a full tab. Until then, search the news:'));const r=el('div','src');r.append(A('Google News','https://news.google.com/search?q='+encodeURIComponent(t.n)),A('Hacker News','https://hn.algolia.com/?q='+encodeURIComponent(t.n)));c.append(r);view.append(c)}
+  if(!t.custom)view.append(el('p','lbl','Free sources to follow'));
+  const sr=el("div","src");(t.s||[]).forEach(x=>sr.append(A(x[0],x[1])));view.append(sr);
+}
+let AUTO=true;
+function lastMsg(){return P.last?'Last checked '+new Date(P.last).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Not checked yet'}
+async function refresh(btn,st,auto){
+  AUTO=false;
+  if(auto&&(P.auto===false||(P.last&&Date.now()-P.last<21600000)))return;
+  const say=m=>{st.textContent=m;btn.disabled=false};
+  btn.disabled=true;st.textContent='Checking the latest news… this can take a minute';
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm)return say('Not available in this view');
+    let ws=false;try{ws=!!((await sm.limits()).webSearch)}catch(e){}
+    if(!ws)return say('Web search is not available');
+    const names=vis().filter(t=>!t.tp).map(t=>t.k+' = '+t.n).join(', ');
+    const days=dmerged('');
+    const known=days.slice(0,6).flatMap(d=>d.e.map(e=>e[1])).slice(0,30).join(' | ');
+    const urls=new Set(days.flatMap(d=>d.e.map(e=>e[2]).filter(Boolean)));
+    const out=await sm.json('List up to 8 of the most important new developments from the last 3 days for these technologies, using reliable sources such as official blogs, release notes and major tech news: '+names+'. Also include notable developer-tools or startup news under the key news. Skip anything similar to these existing entries: '+known+'. Reply with only a JSON array of {"tab": a key from the list or news, "text": one plain sentence, "url": https link to the source}. Reply [] if nothing new.',{webSearch:true});
+    const keys=new Set(all().map(t=>t.k));
+    const fresh=(Array.isArray(out)?out:[]).filter(g=>g&&typeof g.text==='string'&&String(g.url||'').startsWith('https://')&&!urls.has(g.url)).slice(0,8);
+    fresh.forEach(g=>P.mine.push({d:today(),t:keys.has(g.tab)?g.tab:'news',x:g.text.slice(0,300),u:String(g.url),n:Date.now()}));
+    P.last=Date.now();sp();
+    if(fresh.length){st.textContent='Explaining the top items\u2026';for(const g of fresh.slice(0,3)){try{const x=await expl(sm,g.text,g.url);if(x)P.exp.unshift(x)}catch(e){break}}P.exp=P.exp.slice(0,30);sp();draw()}else say('No new items found. '+lastMsg());
+  }catch(e){const c=e&&e.code;say(c==='not_granted'?'Permission was declined':c==='rate_limited'?'Limit reached, try later':'Could not check, try again')}
+}
+const GR=[['Home',['digest','saved','manage']],['Prep',['interviews','mock']],['TechBite',['learn','explore','demos','revise']],['Market',['market']],['Code',['java','spring','python','angular','react','android','struts','jpa']],['Platform',['linux','data','secwatch','eol']],['Cloud',['aws','azure','gcp','devops','iac','cicd']],['AI',['techpulse','claude','openai','gemini','grok']]];
+function grOf(k){const g=GR.find(x=>x[1].includes(k));return g?g[0]:'More'}
+const OFF=['openjdk.org','oracle.com','spring.io','python.org','react.dev','angular.dev','android.com','googleblog.com','aws.amazon.com','aboutamazon.com','kernel.org','apache.org','openai.com','anthropic.com','claude.com','postgresql.org','kubernetes.io','docker.com','blog.google','x.ai','github.com','cisa.gov','dev.java','inside.java','valkey.io','redis.io','google.com','hibernate.org'];
+const PRS=['securityweek.com','techcrunch.com','phoronix.com','infoworld.com','fortune.com','venturebeat.com','helpnetsecurity.com','bleepingcomputer.com','gulftoday.ae','analyticsindiamag.com','hackernoon.com','macrumors.com','business-standard.com','deeplearning.ai','linuxsecurity.com','thehackernews.com','theregister.com','arynews.tv','herodevs.com','eweek.com','claudelog.com','javainspires.blogspot.com','developer.mescius.com','angular.love','tecadmin.net'];
+function trust(u){try{const h=new URL(u).hostname.replace('www.','');if(OFF.some(d=>h===d||h.endsWith('.'+d)))return 'Official';if(PRS.some(d=>h===d||h.endsWith('.'+d)))return 'Press';return 'Other'}catch(e){return ''}}
+function isAct(s){return /cve-|vulnerab|exploit|remote code|end of life|end of support|breaking change|rotate|support ends|ends 31/i.test(String(s))}
+function pill(txt){const p=el('span','ver',txt);if(txt==='Act now')p.style.cssText='background:#b42318;color:#fff';else if(txt==='Unread')p.style.cssText='background:var(--ac);color:var(--cd)';else if(txt==='Other'||txt==='Read'||txt==='Undated')p.style.opacity='.65';p.style.marginRight='6px';return p}
+function pills(it,tab){const d=el('div'),t=trust(it.l&&it.l[1]),dt=itemDate(it);d.style.marginBottom='6px';d.append(pill(dt?dt.l+(dt.p?' · '+ageStr(dt.t):''):'Undated'));if(tab)d.append(pill(isRead(rk(tab,it))?'Read':'Unread'));if(t)d.append(pill(t));if(isAct(it.h+' '+it.d))d.append(pill('Act now'));return d}
+function mergeP(r){
+  const u=(a,b)=>Array.from(new Set((a||[]).concat(b||[])));
+  P.hidden=u(P.hidden,r.hidden);P.seen=u(P.seen,r.seen);P.qs=u(P.qs,r.qs);
+  const ck=new Set(P.custom.map(c=>c.k));(r.custom||[]).forEach(c=>{if(!ck.has(c.k))P.custom.push(c)});
+  const mk2=new Set(P.mine.map(m=>m.d+'|'+m.x));(r.mine||[]).forEach(m=>{if(!mk2.has(m.d+'|'+m.x))P.mine.push(m)});
+  Object.keys(r.gen||{}).forEach(k=>{const have=new Set((P.gen[k]||[]).map(g=>g.q));P.gen[k]=(P.gen[k]||[]).concat((r.gen[k]||[]).filter(g=>!have.has(g.q))).slice(-30)});
+  const mq=new Set(P.mock.map(m=>m.d+'|'+m.q));(r.mock||[]).forEach(m=>{if(!mq.has(m.d+'|'+m.q))P.mock.push(m)});
+  (r.S||[]).forEach(x=>{if(!S.some(y=>y.u===x.u))S.push(x)});sv();
+  (r.les||[]).forEach(x=>{if(!P.les.some(y=>y.id===x.id))P.les.push(x)});P.les=P.les.slice(-12);(r.hist||[]).forEach(x=>{if(!P.hist.some(y=>y.n===x.n&&y.l===x.l&&y.d===x.d))P.hist.push(x)});P.hist=P.hist.slice(-300);(r.exp||[]).forEach(x=>{if(!P.exp.some(y=>y.k===x.k))P.exp.push(x)});P.exp=P.exp.slice(0,30);(r.watch||[]).forEach(x=>{if(!P.watch.includes(x))P.watch.push(x)});if(r.mkt&&(!P.mkt||r.mkt.t>P.mkt.t))P.mkt=r.mkt;Object.keys(r.rev||{}).forEach(k=>{if(!P.rev[k]||(r.rev[k].last||0)>(P.rev[k].last||0))P.rev[k]=r.rev[k]});(r.read||[]).forEach(k=>{if(!P.read.includes(k))P.read.push(k)});P.read=P.read.slice(-800);P.last=Math.max(P.last||0,r.last||0);if(P.auto===undefined)P.auto=r.auto;P.ts=Date.now()}
+async function push(){
+  if(!DBR||pushing)return;pushing=true;
+  try{const b=JSON.parse(JSON.stringify(P));delete b.visit;b.S=S;if(JSON.stringify(b).length>230000)b.gen={};if(JSON.stringify(b).length>230000)b.les=[];if(JSON.stringify(b).length>230000)b.exp=[];await DBR.set(b);SYNC='on'}catch(e){SYNC='error'}
+  pushing=false}
+async function syncInit(){
+  try{
+    const db=window.claude?await window.claude.use('db'):null,us=window.claude?await window.claude.use('user'):null;
+    if(!db||!us){SYNC='unavailable';return}
+    const id=await us.id();if(!id){SYNC='unavailable';return}
+    const ref=db.doc('data/users/'+id+'/prefs');
+    const snap=await Promise.race([ref.get(),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),10000))]);
+    if(snap.metadata&&snap.metadata.fromCache){SYNC='paused';return}
+    const r=snap.exists?(snap.data()||{}):null;
+    if(r){
+      if(!P.synced)mergeP(r);
+      else if((r.ts||0)>(P.ts||0)){const v=P.visit;P=Object.assign({},lp(),JSON.parse(JSON.stringify(r)));P.visit=v;if(Array.isArray(r.S)){S=JSON.parse(JSON.stringify(r.S));sv()}}
+    }
+    P.synced=1;DBR=ref;SYNC='on';sp(1);
+    if(!r||(P.ts||0)>(r.ts||0))await push();
+    draw();
+  }catch(e){SYNC='unavailable'}
+}
+const MK={k:'java',q:'',a:'',res:null,busy:false,err:''};
+const emsg=e=>e&&e.code==='not_granted'?'Permission was declined':e&&e.code==='rate_limited'?'Limit reached, try later':'Something went wrong, try again';
+async function mockAsk(){
+  if(MK.busy)return;MK.busy=true;MK.err='';draw();
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm){MK.err='Not available in this view';return}
+    const t=all().find(x=>x.k===MK.k),asked=P.mock.filter(m=>m.k===MK.k).map(m=>m.q).slice(-12).join(' | ');
+    const out=await sm.json('You are a senior interviewer hiring a backend developer. Ask ONE interview question about '+t.n+', mixing concept and scenario questions at a realistic level. Do not repeat or closely resemble these: '+asked+'. Reply with only JSON {"q": the question}.');
+    MK.q=String((out&&out.q)||'').slice(0,400);MK.a='';MK.res=null;if(!MK.q)MK.err='Try again';
+  }catch(e){MK.err=emsg(e)}
+  finally{MK.busy=false;draw()}
+}
+async function mockScore(){
+  if(MK.busy||!MK.a.trim())return;MK.busy=true;MK.err='';draw();
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm){MK.err='Not available in this view';return}
+    const t=all().find(x=>x.k===MK.k);
+    const out=await sm.json('You are a strict but fair senior interviewer. Topic: '+t.n+'. Question: '+MK.q+' Candidate answer: '+MK.a.slice(0,3000)+' Score the answer from 0 to 10. Reply with only JSON {"score": number, "verdict": one or two sentences, "missed": array of up to 4 short strings, "ideal": a model answer in 3 to 5 sentences}.');
+    const sc=Math.max(0,Math.min(10,Number(out&&out.score)||0));
+    MK.res={s:sc,v:String((out&&out.verdict)||'').slice(0,500),m:(Array.isArray(out&&out.missed)?out.missed:[]).slice(0,4).map(x=>String(x).slice(0,200)),i:String((out&&out.ideal)||'').slice(0,1200)};
+    P.mock.push({k:MK.k,q:MK.q,s:sc,d:today()});P.mock=P.mock.slice(-200);sp();
+  }catch(e){MK.err=emsg(e)}
+  finally{MK.busy=false;draw()}
+}
+function mockTab(){
+  const hd=el('div','hd');hd.append(el('h2','','Mock interview'));
+  const sc=P.mock.filter(m=>m.k===MK.k);
+  if(sc.length)hd.append(el('span','ver','Average '+(sc.reduce((a,m)=>a+m.s,0)/sc.length).toFixed(1)+'/10 over '+sc.length));
+  view.append(hd);
+  const c=el('div','card');
+  c.append(el('p','empty','Pick a topic, answer in your own words, and Claude scores it and shows what you missed.'));
+  const sel=el('select');sel.setAttribute('aria-label','Topic');sel.style.cssText='font:inherit;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin:4px 0 10px;max-width:100%';
+  vis().filter(x=>!x.tp&&!x.eol).forEach(x=>{const o=el('option','',x.n);o.value=x.k;if(x.k===MK.k)o.selected=true;sel.append(o)});
+  sel.onchange=()=>{MK.k=sel.value;MK.q='';MK.a='';MK.res=null;MK.err='';draw()};
+  c.append(sel);
+  const ab=el('button','add',MK.busy&&!MK.q?'Thinking\u2026':MK.q?'Next question':'Ask me a question');ab.disabled=MK.busy;ab.onclick=mockAsk;c.append(ab);
+  if(MK.err)c.append(el('p','empty',MK.err));
+  view.append(c);
+  if(!MK.q)return;
+  const b=el('div','card');b.append(el('h3','',MK.q));
+  const ta=el('textarea');ta.rows=7;ta.placeholder='Type your answer here';ta.value=MK.a;ta.setAttribute('aria-label','Your answer');
+  ta.style.cssText='font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin-bottom:8px';
+  ta.oninput=()=>{MK.a=ta.value};b.append(ta);
+  const sb=el('button','add',MK.busy?'Scoring\u2026':'Score my answer');sb.disabled=MK.busy;sb.onclick=mockScore;b.append(sb);view.append(b);
+  if(MK.res){const r=el('div','card');r.append(el('h3','','Score: '+MK.res.s+'/10'),el('p','',MK.res.v));
+    if(MK.res.m.length){r.append(el('div','tpl','What you missed'));const u=el('ul');MK.res.m.forEach(x=>u.append(el('li','',x)));r.append(u)}
+    r.append(el('div','tpl','A strong answer'),el('p','',MK.res.i));view.append(r)}
+}
+setTimeout(syncInit,0);
+const LV=['Beginner','Intermediate','Advanced','Expert','Interview'];
+const LD={Beginner:'Beginner: assume no prior knowledge and avoid jargon.',Intermediate:'Intermediate: assume basic familiarity.',Advanced:'Advanced: explain implementation details, architecture and technical trade-offs.',Expert:'Expert: explain deeper engineering decisions, edge cases, performance and design considerations.',Interview:'Interview mode: focus on what interviewers ask, trade-offs and real-world scenarios.'};
+const START=['DFS','BFS','Binary Search','HashMap','Linked List','Stack','Queue','GPU','CPU','SQL JOIN','Database Indexing','REST API','JWT','Microservices','Docker','Kubernetes','Cloud Computing','Machine Learning','Neural Networks','Operating Systems'];
+const CATS=[
+['Programming',['Variables and data types','Functions and recursion','Object-oriented programming','Closures','Exception handling','Concurrency vs parallelism','Garbage collection']],
+['Data Structures and Algorithms',['Big O notation','Linked List','Stack','Queue','HashMap','Binary Search','DFS','BFS','Binary tree','Heap','Sorting algorithms','Dynamic programming']],
+['Databases',['SQL JOIN','Database Indexing','ACID transactions','Normalization','Isolation levels','Query optimization','NoSQL','Sharding']],
+['Computer Fundamentals',['Binary and bits','CPU','GPU','RAM and cache','How a computer boots','Compilers vs interpreters']],
+['Operating Systems',['Operating Systems','Processes and threads','CPU scheduling','Virtual memory','Deadlock','File systems']],
+['Networking',['What happens when you enter a URL','DNS','TCP vs UDP','HTTP and HTTPS','TLS handshake','Load balancer','CDN']],
+['Backend Development',['REST API','JWT','OAuth 2.0','Caching','Message queues','Rate limiting','API gateway']],
+['Frontend Development',['DOM','CSS flexbox','Event loop','Virtual DOM','Server-side rendering','Web accessibility']],
+['Mobile Development',['Android activity lifecycle','Jetpack Compose','App permissions','Push notifications','Offline-first apps']],
+['Cloud Computing',['Cloud Computing','IaaS, PaaS and SaaS','Object storage','Auto scaling','Serverless','Virtual private cloud']],
+['DevOps',['Docker','Kubernetes','CI/CD','Infrastructure as code','Blue-green deployment','Observability']],
+['Artificial Intelligence',['Embeddings','Large language models','Transformers','Prompt engineering','RAG','AI agents']],
+['Machine Learning',['Machine Learning','Supervised vs unsupervised learning','Gradient descent','Neural Networks','Overfitting']],
+['Cybersecurity',['Hashing','Encryption','Public key infrastructure','SQL injection','XSS','Zero trust']],
+['System Design',['Scalability','Database replication','Consistent hashing','CAP theorem','Event-driven architecture','Designing a URL shortener']],
+['Software Architecture',['SOLID principles','Monolith vs microservices','Microservices','Hexagonal architecture','CQRS','Domain-driven design']],
+['Enterprise Technologies',['Spring Boot','Hibernate ORM','Kafka','Single sign-on','Enterprise service bus','ERP basics']]
+];
+const QUICK=[['Explain more simply','Explain that more simply, as if to a beginner, using different words.'],['Give another analogy','Give a different real-world analogy and say where it breaks down.'],['Show an example','Show a realistic worked example.'],['Explain internally','Explain how it works internally, step by step.'],['Show code','Show a short working code example in Java.'],['Explain line by line','Explain the code line by line.'],['Compare with another concept','Compare it with a closely related concept in short bullet points.'],['Give interview questions','Give me one interview question on this and wait for my answer.'],['Test my knowledge','Ask me one question to test my understanding and wait for my answer.']];
+const LN={q:'',lvl:'Beginner',les:null,busy:false,bbusy:false,err:'',chat:[],cbusy:false,draft:'',qa:{},eb:'',ebres:null,ebbusy:false,ebnote:'',step:0,tok:0};
+function rd(){const y=window.scrollY;draw();window.scrollTo(0,y)}
+function lid(L){return L.name.toLowerCase()+'|'+L.lvl}
+function lcAll(){try{return JSON.parse(localStorage.getItem('tt-lc')||'{}')}catch(e){return{}}}
+function lcPut(id,L){try{const m=lcAll();delete m[id];m[id]=L;const k=Object.keys(m);while(k.length>10)delete m[k.shift()];localStorage.setItem('tt-lc',JSON.stringify(m))}catch(e){}}
+function lcard(label){const c=el('div','card');c.append(el('div','tpl',label));view.append(c);return c}
+function levelSel(){const s=el('select');s.setAttribute('aria-label','Level');s.style.cssText='font:inherit;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg)';LV.forEach(l=>{const o=el('option','',l==='Interview'?'Interview mode':l);o.value=l;if(l===LN.lvl)o.selected=true;s.append(o)});s.onchange=()=>{LN.lvl=s.value};return s}
+function rich(box,text){String(text).split('```').forEach((seg,i)=>{if(i%2){const nl=seg.indexOf('\n');const code=(nl>-1&&nl<20)?seg.slice(nl+1):seg;const pre=el('pre','k');pre.append(el('code','',code.trim()));box.append(pre)}else seg.split('\n\n').forEach(pg=>{if(pg.trim())box.append(el('p','',pg.trim()))})})}
+function promptA(name,lvl){return 'You are an expert technology teacher. Teach this concept: '+JSON.stringify(name)+'. Level - '+LD[lvl]+' Be accurate and concrete, with no filler. Reply with only JSON: {"title": string, "category": string, "simple": 2 to 4 plain sentences, "analogy": {"text": a familiar real-life comparison, "limits": where the analogy breaks down}, "why": {"problem": the problem it solves, "before": what existed before, "benefit": why it is useful}, "how": array of 4 to 7 short step strings, "flow": array of 4 to 7 very short labels for a step diagram, "example": {"text": a realistic example, "lang": language name or empty, "code": working code or empty}, "uses": array of 3 to 5 real-world applications, "pros": array of 3 to 4, "cons": array of 3 to 4, "myths": array of 1 to 3 common misconceptions, "when": when to use it, "whenNot": when not to use it}.'}
+function promptB(name,lvl,simple){return 'You are an expert technology teacher. Concept: '+JSON.stringify(name)+'. Level - '+LD[lvl]+' Lesson summary: '+simple+' Reply with only JSON: {"before": up to 3 concepts to learn first, "after": up to 3 concepts to learn next, "quiz": array of 4 objects {"q": question, "opts": array of 4 answer strings, "a": index 0 to 3 of the correct option, "why": short explanation} covering basic understanding, practical application, conceptual reasoning and one challenging question, "interview": array of 4 objects {"level": Beginner or Intermediate or Advanced or Scenario, "q": question, "a": model answer in 2 to 4 sentences}}.'}
+const sx=(x,n)=>String(x==null?'':x).slice(0,n),ax=(x,n,m)=>(Array.isArray(x)?x:[]).slice(0,m).map(v=>sx(v,n));
+function mkA(name,lvl,a){
+  if(!a||typeof a.simple!=='string')throw new Error('bad');
+  return {name:name,lvl:lvl,title:sx(a.title||name,120),cat:sx(a.category,60),simple:sx(a.simple,900),an:{t:sx(a.analogy&&a.analogy.text,700),l:sx(a.analogy&&a.analogy.limits,500)},why:{p:sx(a.why&&a.why.problem,500),b:sx(a.why&&a.why.before,500),g:sx(a.why&&a.why.benefit,500)},how:ax(a.how,300,7),flow:ax(a.flow,40,7),ex:{t:sx(a.example&&a.example.text,700),lang:sx(a.example&&a.example.lang,30),code:sx(a.example&&a.example.code,2500)},uses:ax(a.uses,250,5),pros:ax(a.pros,200,4),cons:ax(a.cons,200,4),myths:ax(a.myths,250,3),when:sx(a.when,400),whenNot:sx(a.whenNot,400),before:[],after:[],quiz:[],iv:[]}}
+function mkB(b){
+  b=b||{};
+  return {before:ax(b.before,60,3),after:ax(b.after,60,3),quiz:(Array.isArray(b.quiz)?b.quiz:[]).slice(0,5).filter(x=>x&&Array.isArray(x.opts)&&x.opts.length>=2).map(x=>{const o=x.opts.slice(0,4).map(v=>sx(v,200));return {q:sx(x.q,400),o:o,a:Math.max(0,Math.min(o.length-1,Number(x.a)||0)),w:sx(x.why,500)}}),iv:(Array.isArray(b.interview)?b.interview:[]).slice(0,5).map(x=>({l:sx(x&&x.level,20),q:sx(x&&x.q,400),a:sx(x&&x.a,900)})).filter(x=>x.q)}}
+async function startLesson(name,lvl){
+  name=String(name||'').trim().slice(0,160);if(!name||LN.busy)return;
+  cur='learn';LN.q=name;LN.lvl=lvl||LN.lvl;LN.err='';LN.les=null;LN.chat=[];LN.qa={};LN.eb='';LN.ebres=null;LN.ebnote='';LN.step=0;
+  const id=name.toLowerCase()+'|'+LN.lvl,hit=lcAll()[id];
+  if(hit){LN.les=hit;logLearn(hit);draw();window.scrollTo(0,0);return}
+  const tok=++LN.tok;LN.busy=true;draw();window.scrollTo(0,0);
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm){LN.err='Not available in this view';return}
+    const a=await sm.json(promptA(name,LN.lvl));
+    if(tok!==LN.tok)return;
+    LN.les=mkA(name,LN.lvl,a);logLearn(LN.les);LN.busy=false;LN.bbusy=true;rd();
+    try{const b=await sm.json(promptB(name,LN.lvl,LN.les.simple));if(tok===LN.tok){Object.assign(LN.les,mkB(b));lcPut(id,LN.les)}}catch(e){if(tok===LN.tok)LN.err='The quiz and interview questions could not be written. '+emsg(e)}
+  }catch(e){if(tok===LN.tok){LN.err=emsg(e);LN.les=null}}
+  finally{if(tok===LN.tok){LN.busy=false;LN.bbusy=false;rd()}}
+}
+async function tutorAsk(text){
+  text=String(text||'').trim();if(LN.cbusy||!text||!LN.les)return;
+  LN.chat.push({r:'u',t:text.slice(0,1000)});LN.cbusy=true;LN.draft='';rd();
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm){LN.chat.push({r:'e',t:'Not available in this view'});return}
+    const L=LN.les,hist=LN.chat.slice(-9,-1).map(m=>(m.r==='u'?'Student: ':'Tutor: ')+m.t.slice(0,700)).join(' || ');
+    const out=await sm('You are TechBite, a patient technology tutor. The student is studying '+JSON.stringify(L.title)+' at the '+L.lvl+' level. Lesson summary: '+L.simple+' Keep answers focused and accurate. If the student says they did not understand, do NOT repeat an earlier explanation: use a different approach, such as a new analogy, a smaller step or a concrete example. Use short paragraphs and put any code in triple-backtick fences. Conversation so far: '+hist+' The student now says: '+text+' Reply as the tutor.');
+    LN.chat.push({r:'t',t:String(out&&out.text||'').slice(0,4000)});
+  }catch(e){LN.chat.push({r:'e',t:emsg(e)})}
+  finally{LN.cbusy=false;rd()}
+}
+async function explainBack(){
+  const t=LN.eb.trim();if(LN.ebbusy||!LN.les)return;
+  if(t.length<20){LN.ebnote='Write at least a couple of sentences first.';rd();return}
+  LN.ebbusy=true;LN.ebnote='';rd();
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm){LN.ebnote='Not available in this view';return}
+    const out=await sm.json('A student explains '+JSON.stringify(LN.les.title)+' in their own words: '+JSON.stringify(t.slice(0,2000))+'. Evaluate it for correctness, missing details and misconceptions. Reply with only JSON {"score": number 0 to 10, "correct": array of up to 3 things they got right, "missing": array of up to 3 missing details, "wrong": array of misconceptions or errors, empty if none, "feedback": 2 to 3 constructive sentences}.');
+    LN.ebres={s:Math.max(0,Math.min(10,Number(out&&out.score)||0)),c:ax(out&&out.correct,200,3),m:ax(out&&out.missing,200,3),w:ax(out&&out.wrong,200,3),f:sx(out&&out.feedback,600)};sched(LN.les,LN.ebres.s/10);sp();
+  }catch(e){LN.ebnote=emsg(e)}
+  finally{LN.ebbusy=false;rd()}
+}
+function nextInPath(name){const n=name.toLowerCase();for(const c of CATS){const i=c[1].findIndex(x=>x.toLowerCase()===n);if(i>-1&&c[1][i+1])return c[1][i+1]}return ''}
+function listIn(c,arr,label){if(!arr.length)return;c.append(el('div','tpl',label));const u=el('ul');arr.forEach(x=>u.append(el('li','',x)));c.append(u)}
+function lesson(L){
+  const hd=el('div','hd');hd.append(el('h2','',L.title),el('span','ver',L.lvl==='Interview'?'Interview mode':L.lvl));if(L.cat)hd.append(el('span','ver',L.cat));view.append(hd);
+  const bar=el('div','row'),isS=P.les.some(x=>x.id===lid(L));bar.style.justifyContent='flex-start';bar.style.gap='8px';bar.style.flexWrap='wrap';
+  const sb=el('button','star',isS?'★ Saved lesson':'☆ Save lesson');sb.setAttribute('aria-pressed',String(isS));
+  sb.onclick=()=>{P.les=isS?P.les.filter(x=>x.id!==lid(L)):P.les.concat([{id:lid(L),name:L.name,lvl:L.lvl,d:today(),L:L}]).slice(-12);sp();rd()};
+  const nb=el('button','star','New lesson');nb.onclick=()=>{LN.les=null;LN.err='';rd()};
+  const rb=el('button','star','Re-teach at level');rb.onclick=()=>startLesson(L.name,LN.lvl);
+  bar.append(sb,nb,levelSel(),rb);const dk=demoFor(L.name);if(dk){const db2=el('button','star','Try the interactive demo');db2.onclick=()=>{DM.d=dk;go('demos')};bar.append(db2)}view.append(bar);
+  if(LN.err)view.append(el('p','empty',LN.err));
+  let c=lcard('1. Simple explanation');c.append(el('p','',L.simple));
+  c=lcard('2. Real-world analogy');c.append(el('div','q',L.an.t));if(L.an.l){const p=el('p','');p.append(el('strong','','Where it breaks down: '),document.createTextNode(L.an.l));c.append(p)}
+  c=lcard('3. Why does it exist?');[['The problem',L.why.p],['Before it',L.why.b],['Why it helps',L.why.g]].forEach(x=>{if(x[1]){const p=el('p','');p.append(el('strong','',x[0]+': '),document.createTextNode(x[1]));c.append(p)}});
+  c=lcard('4. How does it work?');const ol=el('ol');L.how.forEach(s=>ol.append(el('li','',s)));c.append(ol);
+  c=lcard('5. Practical example');c.append(el('p','',L.ex.t));if(L.ex.code){if(L.ex.lang)c.append(el('div','tpl',L.ex.lang));const pre=el('pre','k');pre.append(el('code','',L.ex.code));c.append(pre)}
+  if(L.flow.length){
+    c=lcard('6. Visual walk-through');const f=el('div','tpf');
+    L.flow.forEach((s,k)=>{if(k)f.append(el('i','','→'));const sp2=el('span','',s);if(k<=LN.step){sp2.style.background='var(--ac)';sp2.style.color='#fff';sp2.style.borderColor='var(--ac)'}f.append(sp2)});c.append(f);
+    const row=el('div','row');row.style.cssText='margin-top:10px;justify-content:flex-start;gap:8px';
+    const bk=el('button','star','Back'),nx=el('button','add','Next step');bk.onclick=()=>{LN.step=Math.max(0,LN.step-1);rd()};nx.onclick=()=>{LN.step=Math.min(L.flow.length-1,LN.step+1);rd()};row.append(bk,nx);c.append(row);
+    c.append(el('p','empty','Step '+(LN.step+1)+' of '+L.flow.length+(L.how.length===L.flow.length?': '+L.how[LN.step]:'')));
+  }
+  c=lcard('7. Real-world applications');listIn(c,L.uses,'');
+  c=lcard('8. Advantages and limitations');listIn(c,L.pros,'Advantages');listIn(c,L.cons,'Limitations');listIn(c,L.myths,'Common misconceptions');
+  if(L.when){const p=el('p','');p.append(el('strong','','When to use it: '),document.createTextNode(L.when));c.append(p)}
+  if(L.whenNot){const p=el('p','');p.append(el('strong','','When not to use it: '),document.createTextNode(L.whenNot));c.append(p)}
+  c=lcard('9. Related concepts');
+  [['Learn first',L.before],['Learn next',L.after]].forEach(g=>{if(!g[1].length)return;c.append(el('div','tpl',g[0]));const ch=el('div','src');g[1].forEach(n=>{const b=el('button','star',n);b.onclick=()=>startLesson(n,LN.lvl);ch.append(b)});c.append(ch)});
+  if(LN.bbusy)c.append(el('p','empty','Still writing the quiz and interview questions\u2026'));
+  c=lcard('10. Knowledge test');
+  if(!L.quiz.length)c.append(el('p','empty',LN.bbusy?'Writing questions\u2026':'No questions available.'));
+  L.quiz.forEach((q,i)=>{c.append(el('p','',(i+1)+'. '+q.q));const got=LN.qa[i];
+    q.o.forEach((o,k)=>{const b=el('button','opt'+(got!==undefined?(k===q.a?' ok':(k===got?' no':'')):''),o);b.disabled=got!==undefined;b.onclick=()=>{LN.qa[i]=k;if(Object.keys(LN.qa).length===L.quiz.length)logLearn(L,[L.quiz.filter((qq,ii)=>LN.qa[ii]===qq.a).length,L.quiz.length]);rd()};c.append(b)});
+    if(got!==undefined){const p=el('p','empty',(got===q.a?'Correct. ':'Not quite. ')+q.w);c.append(p)}});
+  const ans=Object.keys(LN.qa).length;if(L.quiz.length&&ans===L.quiz.length){const ok=L.quiz.filter((q,i)=>LN.qa[i]===q.a).length;c.append(el('p','',el('strong','','Score: '+ok+' of '+L.quiz.length).textContent))}
+  c=lcard('11. Interview preparation');
+  if(!L.iv.length)c.append(el('p','empty',LN.bbusy?'Writing questions\u2026':'No questions available.'));
+  L.iv.forEach(x=>{const d=el('details','qa');d.append(el('summary','',(x.l?x.l+': ':'')+x.q));d.append(el('p','',x.a));c.append(d)});
+  c=lcard('12. Explain it back');c.append(el('p','empty','Explain the concept in your own words. Claude checks it for correctness, gaps and misconceptions.'));
+  const ta=el('textarea');ta.rows=5;ta.placeholder='Type your explanation here';ta.value=LN.eb;ta.setAttribute('aria-label','Your explanation');ta.style.cssText='font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin-bottom:8px';ta.oninput=()=>{LN.eb=ta.value};
+  const eb=el('button','add',LN.ebbusy?'Evaluating\u2026':'Evaluate my explanation');eb.disabled=LN.ebbusy;eb.onclick=explainBack;c.append(ta,eb);
+  if(LN.ebnote)c.append(el('p','empty',LN.ebnote));
+  if(LN.ebres){const r=LN.ebres;c.append(el('p','',el('strong','','Score: '+r.s+'/10').textContent));if(r.f)c.append(el('p','',r.f));listIn(c,r.c,'Got right');listIn(c,r.m,'Missing');listIn(c,r.w,'Misconceptions')}
+  const nx2=nextInPath(L.name);if(nx2){const nb2=el('button','add','Next in path: '+nx2);nb2.style.margin='6px 0 12px';nb2.onclick=()=>startLesson(nx2,LN.lvl);view.append(nb2)}
+}
+function tutor(L){
+  const c=lcard('AI tutor');c.append(el('p','empty','Ask anything about this lesson. Tap a quick action or type your own question.'));
+  const qs=el('div','src');QUICK.forEach(x=>{const b=el('button','star',x[0]);b.disabled=LN.cbusy;b.onclick=()=>tutorAsk(x[1]);qs.append(b)});c.append(qs);
+  LN.chat.forEach(m=>{const b=el('div','bub '+(m.r==='t'?'t':'u'));if(m.r==='t')rich(b,m.t);else b.textContent=m.t;c.append(b)});
+  if(LN.cbusy)c.append(el('p','empty','Thinking\u2026'));
+  const ta=el('textarea');ta.rows=3;ta.placeholder='Ask a follow-up question';ta.value=LN.draft;ta.setAttribute('aria-label','Your question');ta.style.cssText='font:inherit;width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--cd);color:var(--fg);margin:8px 0';ta.oninput=()=>{LN.draft=ta.value};
+  const sb=el('button','add','Send');sb.disabled=LN.cbusy;sb.onclick=()=>tutorAsk(LN.draft);c.append(ta,sb)}
+function learnTab(){
+  if(LN.les){lesson(LN.les);tutor(LN.les);return}
+  const hd=el('div','hd');hd.append(el('h2','','Learn'),el('span','ver','Any concept, one at a time'));view.append(hd);
+  const c=el('div','card');
+  const inp=el('input');inp.type='text';inp.placeholder='What do you want to understand today?';inp.setAttribute('aria-label','Concept');inp.value=LN.q;
+  inp.oninput=()=>{LN.q=inp.value};inp.onkeydown=e=>{if(e.key==='Enter')startLesson(LN.q,LN.lvl)};
+  const row=el('div','row');row.style.cssText='justify-content:flex-start;gap:8px';
+  const go2=el('button','add',LN.busy?'Writing\u2026':'Teach me');go2.disabled=LN.busy;go2.onclick=()=>startLesson(LN.q,LN.lvl);
+  row.append(levelSel(),go2);c.append(inp,row);view.append(c);
+  if(LN.busy)view.append(el('p','empty','Writing your lesson with Claude. This can take up to a minute.'));
+  if(LN.err)view.append(el('p','empty',LN.err));
+  dash();view.append(el('p','lbl','Popular concepts'));const ch=el('div','src');START.forEach(n=>{const b=el('button','star',n);b.onclick=()=>startLesson(n,LN.lvl);ch.append(b)});view.append(ch);
+  const open=x=>{LN.q=x.name;LN.lvl=x.lvl;LN.les=x.L||x;logLearn(LN.les);LN.chat=[];LN.qa={};LN.eb='';LN.ebres=null;LN.step=0;rd()};
+  if(P.les.length){view.append(el('p','lbl','Saved lessons'));const sl=el('div','src');P.les.slice().reverse().forEach(x=>{const b=el('button','star',x.name+' ('+x.lvl+')');b.onclick=()=>open(x);sl.append(b)});view.append(sl)}
+  const rc=Object.values(lcAll()).reverse().slice(0,6);
+  if(rc.length){view.append(el('p','lbl','Recent lessons'));const rl=el('div','src');rc.forEach(x=>{const b=el('button','star',x.name+' ('+x.lvl+')');b.onclick=()=>open(x);rl.append(b)});view.append(rl)}
+}
+function exploreTab(){
+  const hd=el('div','hd');hd.append(el('h2','','Explore'),el('span','ver',CATS.length+' categories'));view.append(hd);
+  view.append(el('p','empty','Each category is a learning path in a sensible order. Tap a topic and Claude teaches it at the level you choose.'));
+  view.append(levelSel());
+  CATS.forEach(c=>{const d=el('details','mo');d.append(el('summary','',c[0]+' ('+c[1].length+')'));
+    const sb=el('button','add','Start this path');sb.style.margin='4px 0 8px';sb.onclick=()=>startLesson(c[1][0],LN.lvl);d.append(sb);
+    const ol=el('ol');c[1].forEach(t=>{const li=el('li'),b=el('button','lk',t);b.onclick=()=>startLesson(t,LN.lvl);li.append(b);ol.append(li)});d.append(ol);view.append(d)});
+}
+function TPA(){return P.exp.concat(TP)}
+function dayKey(t){const d=new Date(t||Date.now());return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function logLearn(L,quiz){const k=dayKey();let x=P.hist.find(y=>y.n===L.name&&y.l===L.lvl&&y.d===k);if(!x){x={n:L.name,l:L.lvl,d:k,t:Date.now()};P.hist.push(x);P.hist=P.hist.slice(-300)}if(quiz)x.q=quiz;if(!P.rev[lid(L)])P.rev[lid(L)]={n:L.name,l:L.lvl,s:0,due:Date.now()+86400000,f:null,last:Date.now()};if(quiz)sched(L,quiz[0]/quiz[1]);sp()}
+function streak(){const ds=new Set(P.hist.map(x=>x.d));let n=0,t=Date.now();if(!ds.has(dayKey(t)))t-=86400000;while(ds.has(dayKey(t))){n++;t-=86400000}return n}
+function dailyConcept(){const pool=Array.from(new Set(CATS.flatMap(c=>c[1]))),seen=new Set(P.hist.map(x=>x.n.toLowerCase())),cand=pool.filter(x=>!seen.has(x.toLowerCase())),a=cand.length?cand:pool;return a[Math.floor(Date.now()/86400000)%a.length]}
+function dash(){
+  const qs=P.hist.filter(x=>x.q),ok=qs.reduce((a,x)=>a+x.q[0],0),tot=qs.reduce((a,x)=>a+x.q[1],0),sk=streak();
+  const c=el('div','card');c.append(el('div','tpl','Your progress'));
+  const row=el('div','tpf');
+  [['Streak',sk+(sk===1?' day':' days')],['Studied',new Set(P.hist.map(x=>x.n.toLowerCase())).size+' concepts'],['Saved',P.les.length+' lessons'],['Quiz average',tot?Math.round(100*ok/tot)+'%':'none yet']].forEach(x=>row.append(el('span','',x[0]+': '+x[1])));const dn=Object.values(P.rev).filter(r=>r.due<=Date.now()).length;if(dn){const rb2=el('button','add','Revise now ('+dn+')');rb2.onclick=()=>go('revise');row.append(rb2)}
+  c.append(row);view.append(c);
+  const d=el('div','card'),dc=dailyConcept();d.append(el('div','tpl','Today\u2019s concept'),el('h3','',dc));
+  const db=el('button','add','Learn it');db.onclick=()=>startLesson(dc,LN.lvl);d.append(db);view.append(d);
+  const last=P.hist.slice().sort((a,b)=>b.t-a.t)[0];
+  if(last){
+    const e=el('div','card');e.append(el('div','tpl','Continue learning'),el('h3','',last.n));
+    const r=el('div','row');r.style.cssText='justify-content:flex-start;gap:8px;flex-wrap:wrap';
+    const rb=el('button','star','Reopen');rb.onclick=()=>startLesson(last.n,last.l);r.append(rb);
+    const nx=nextInPath(last.n);if(nx){const nb=el('button','add','Next: '+nx);nb.onclick=()=>startLesson(nx,last.l);r.append(nb)}
+    e.append(r);view.append(e);
+    const seen=[];P.hist.slice().sort((a,b)=>b.t-a.t).forEach(x=>{if(seen.length<6&&!seen.some(y=>y.n.toLowerCase()===x.n.toLowerCase()))seen.push(x)});
+    view.append(el('p','lbl','Recently learned'));const ch=el('div','src');seen.forEach(x=>{const b=el('button','star',x.n);b.onclick=()=>startLesson(x.n,x.l);ch.append(b)});view.append(ch);
+  }
+}
+const TPCATS=['AI','AI Trading','Security','Hardware','Cloud','Dev Tools','Policy','Space','Startups'];
+async function expl(sm,text,url){
+  const out=await sm.json('You write TechPulse explainers for developers. News item: '+JSON.stringify(String(text).slice(0,400))+(url?' Source link: '+url:'')+'. Explain it for both a non-technical reader and a medium-technical reader. Do not invent facts beyond the item; if it is thin, say what is known and keep the explanations general. Reply with only JSON: {"c": category, one of AI, AI Trading, Security, Hardware, Cloud, Dev Tools, Policy, Space, Startups, "t": short title, "sum": one-sentence summary, "S": simple explanation in 3 to 4 sentences for a non-technical reader, "M": medium-technical explanation in 4 to 6 sentences, "A": a real-life analogy, "E": a real-world example, "F": array of 4 to 6 short step labels showing how it works, "L": short label for the code sample, "K": a short code sample or command relevant to the topic, "how": how a developer would use it or react to it}.');
+  if(!out||typeof out.t!=='string'||typeof out.S!=='string')return null;
+  const s=(v,n)=>String(v==null?'':v).slice(0,n);let host='Your digest';try{if(url)host=new URL(url).hostname.replace('www.','')}catch(e){}
+  return {k:String(text).slice(0,300),c:TPCATS.includes(out.c)?out.c:'AI',d:today(),t:s(out.t,120),u:url&&String(url).startsWith('https://')?String(url):'',s:host,sum:s(out.sum,300),S:s(out.S,800),M:s(out.M,1000)+(out.how?' How to use it: '+s(out.how,300):''),A:s(out.A,500),E:s(out.E,500),F:(Array.isArray(out.F)?out.F:[]).slice(0,6).map(v=>s(v,40)),L:s(out.L,60)||'Example',K:s(out.K,1200)}
+}
+async function explainItem(e,btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Explaining\u2026';
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;if(!sm){btn.textContent='Not available';return}
+    const x=await expl(sm,e[1],e[2]);
+    if(x){P.exp.unshift(x);P.exp=P.exp.slice(0,30);sp();TPO.add(x.t);TPC='All';rd()}else{btn.textContent='Try again';btn.disabled=false}
+  }catch(er){btn.textContent=emsg(er);setTimeout(()=>{btn.textContent=old;btn.disabled=false},4000)}
+}
+async function explainNew(btn,st){
+  const todo=P.mine.filter(m=>m.n&&!P.exp.some(z=>z.k===String(m.x).slice(0,300))).slice(-5).reverse();
+  if(!todo.length){st.textContent='No unexplained new items.';return}
+  btn.disabled=true;
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;if(!sm){st.textContent='Not available in this view';return}
+    let n=0;for(const m of todo){st.textContent='Explaining '+(n+1)+' of '+todo.length+'\u2026';const x=await expl(sm,m.x,m.u);if(x){P.exp.unshift(x);n++}}
+    P.exp=P.exp.slice(0,30);sp();st.textContent='Explained '+n+' items. Open the TechPulse tab to read them.';
+  }catch(e){st.textContent=emsg(e)}
+  finally{btn.disabled=false}
+}
+
+const DM={d:'graph',gs:null,gm:'DFS',gst:'A',play:false,j:'INNER',mp:null,mlog:'',mk:'',mv:'',hl:'',as:0,asc:0,box:null};
+function demoFor(n){const s=String(n).toLowerCase();if(/dfs|bfs|depth-first|breadth-first|graph/.test(s))return 'graph';if(/join/.test(s))return 'join';if(/hashmap|hash map|hash table/.test(s))return 'map';if(/api|rest|http/.test(s))return 'api';return ''}
+const ADJ={A:['B','C'],B:['A','D','E'],C:['A','F','G'],D:['B'],E:['B','F'],F:['C','E'],G:['C']};
+const POS={A:[160,26],B:[70,84],C:[250,84],D:[30,160],E:[110,160],F:[210,160],G:[290,160]};
+function gInit(){DM.gs={vis:[],cur:null,fr:[DM.gst],log:'Start: the first node goes onto the '+(DM.gm==='DFS'?'stack':'queue')+'. Press Step.',done:false}}
+function gStep(){
+  const s=DM.gs;if(!s||s.done)return;
+  if(!s.fr.length){s.done=true;s.cur=null;s.log='Nothing left to explore, so the traversal is finished.';return}
+  const n=DM.gm==='DFS'?s.fr.pop():s.fr.shift();
+  if(s.vis.includes(n)){s.log=n+' was already visited, so skip it'+(DM.gm==='DFS'?' (this is backtracking).':'.');s.cur=null;return}
+  s.vis.push(n);s.cur=n;
+  const nb=ADJ[n].filter(x=>!s.vis.includes(x)&&!(DM.gm==='BFS'&&s.fr.includes(x)));
+  if(DM.gm==='DFS')nb.slice().reverse().forEach(x=>s.fr.push(x));else nb.forEach(x=>s.fr.push(x));
+  s.log='Visit '+n+'. '+(nb.length?'Add '+nb.join(', ')+' to the '+(DM.gm==='DFS'?'stack':'queue')+'.':'No new neighbours, so '+(DM.gm==='DFS'?'backtrack.':'move on.'))}
+function gView(box){
+  const s=DM.gs,NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 320 190');svg.style.cssText='width:100%;max-width:440px;display:block;margin:0 auto;color:var(--fg)';
+  svg.setAttribute('role','img');svg.setAttribute('aria-label','Graph with nodes A to G');
+  const mk=(t,a,st)=>{const e=document.createElementNS(NS,t);Object.keys(a).forEach(k=>e.setAttribute(k,a[k]));if(st)e.style.cssText=st;return e};
+  Object.keys(ADJ).forEach(a=>ADJ[a].forEach(b=>{if(a<b)svg.append(mk('line',{x1:POS[a][0],y1:POS[a][1],x2:POS[b][0],y2:POS[b][1],'stroke-width':'2'},'stroke:currentColor;stroke-opacity:.35'))}));
+  Object.keys(ADJ).forEach(n=>{const v=s.vis.includes(n),f=s.fr.includes(n),cu=n===s.cur;
+    svg.append(mk('circle',{cx:POS[n][0],cy:POS[n][1],r:16,'stroke-width':cu?4:2},'fill:'+(v?'var(--ac)':'var(--cd)')+';stroke:'+(cu?'#e8a317':(f?'var(--ac)':'currentColor'))+';stroke-opacity:'+((v||f||cu)?'1':'.4')));
+    const t=mk('text',{x:POS[n][0],y:POS[n][1]+5,'text-anchor':'middle','font-size':'14','font-weight':'600'},'fill:'+(v?'var(--cd)':'currentColor'));t.textContent=n;svg.append(t)});
+  box.append(svg)}
+function dGraph(b){
+  if(!DM.gs)gInit();
+  const c=el('div','card');c.append(el('p','empty','Pick a start node and an algorithm, then step through. Filled nodes are visited, the amber ring is the current node, and outlined nodes are waiting in the '+(DM.gm==='DFS'?'stack':'queue')+'.'));
+  const r=el('div','row');r.style.cssText='justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px';
+  const sel=el('select');sel.setAttribute('aria-label','Start node');sel.style.cssText='font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--cd);color:var(--fg)';
+  Object.keys(ADJ).forEach(n=>{const o=el('option','','Start at '+n);o.value=n;if(n===DM.gst)o.selected=true;sel.append(o)});
+  const stop=()=>{DM.play=false;clearInterval(window.__dt)};
+  sel.onchange=()=>{DM.gst=sel.value;stop();gInit();demoRender()};r.append(sel);
+  ['DFS','BFS'].forEach(m=>{const t=el('button','star',m);t.setAttribute('aria-pressed',String(DM.gm===m));t.onclick=()=>{DM.gm=m;stop();gInit();demoRender()};r.append(t)});
+  const st=el('button','add','Step');st.onclick=()=>{gStep();demoRender()};
+  const pl=el('button','star',DM.play?'Pause':'Play');
+  pl.onclick=()=>{if(DM.play){stop()}else{DM.play=true;clearInterval(window.__dt);window.__dt=setInterval(()=>{if(DM.gs.done){stop();demoRender();return}gStep();demoRender()},800)}demoRender()};
+  const rs=el('button','star','Reset');rs.onclick=()=>{stop();gInit();demoRender()};
+  r.append(st,pl,rs);c.append(r);gView(c);
+  const s=DM.gs;
+  c.append(el('p','',s.log),el('div','tpl','Visited order'),el('p','',s.vis.length?s.vis.join(' → '):'none yet'),el('div','tpl',DM.gm==='DFS'?'Stack (the top is the right end)':'Queue (the front is the left end)'),el('p','',s.fr.length?s.fr.join(', '):'empty'));
+  b.append(c)}
+const CU=[[1,'Asha'],[2,'Bala'],[3,'Chitra']],OR=[[101,1,'Book'],[102,1,'Pen'],[103,2,'Laptop'],[104,5,'Phone']];
+function joinRows(t){
+  const rows=[],mc=new Set(),mo=new Set();
+  OR.forEach(o=>{const c=CU.find(x=>x[0]===o[1]);if(c){rows.push([c[1],o[2]]);mc.add(c[0]);mo.add(o[0])}});
+  if(t==='LEFT'||t==='FULL')CU.forEach(c=>{if(!mc.has(c[0]))rows.push([c[1],null])});
+  if(t==='RIGHT'||t==='FULL')OR.forEach(o=>{if(!mo.has(o[0]))rows.push([null,o[2]])});
+  return {rows:rows,mc:mc,mo:mo}}
+function tbl(cols,rows,cls){
+  const t=el('table','jt'),th=el('tr');cols.forEach(c=>th.append(el('th','',c)));t.append(th);
+  rows.forEach((r,i)=>{const tr=el('tr',cls?cls[i]:'');r.forEach(v=>tr.append(v===null?el('td','n','NULL'):el('td','',String(v))));t.append(tr)});return t}
+function dJoin(b){
+  const c=el('div','card'),J=joinRows(DM.j);
+  c.append(el('p','empty','Choose a join type. Green rows found a match; faded rows did not. The result table shows what the query returns.'));
+  const r=el('div','row');r.style.cssText='justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px';
+  ['INNER','LEFT','RIGHT','FULL'].forEach(t=>{const x=el('button','star',t+' JOIN');x.setAttribute('aria-pressed',String(DM.j===t));x.onclick=()=>{DM.j=t;demoRender()};r.append(x)});c.append(r);
+  c.append(el('div','tpl','customers'),tbl(['id','name'],CU,CU.map(x=>J.mc.has(x[0])?'m':'u')));
+  c.append(el('div','tpl','orders'),tbl(['id','customer_id','item'],OR,OR.map(x=>J.mo.has(x[0])?'m':'u')));
+  const pre=el('pre','k');pre.append(el('code','','SELECT c.name, o.item\nFROM customers c\n'+DM.j+' JOIN orders o ON c.id = o.customer_id;'));c.append(pre);
+  c.append(el('div','tpl','Result'),tbl(['name','item'],J.rows));
+  c.append(el('p','',{INNER:'Only rows that match on both sides. Chitra has no orders and order 104 has no customer, so both disappear.',LEFT:'Every customer is kept. Chitra has no orders, so her item is NULL. Order 104 is dropped.',RIGHT:'Every order is kept. Order 104 has no customer, so the name is NULL. Chitra is dropped.',FULL:'Everything from both sides is kept, with NULL wherever there is no match.'}[DM.j]));
+  b.append(c)}
+function mhash(k){let s=0;for(const ch of k)s+=ch.charCodeAt(0);return s}
+function mIns(key,val){
+  const i=mhash(key)%8,ch=DM.mp[i],ex=ch.find(e=>e[0]===key);
+  if(ex){ex[1]=val;DM.mlog='Key '+key+' already exists in bucket '+i+', so its value is replaced.'}
+  else{ch.push([key,val]);DM.mlog='hash('+key+') = '+mhash(key)+', and '+mhash(key)+' mod 8 = '+i+', so it goes to bucket '+i+(ch.length>1?'. That bucket already held '+(ch.length-1)+' item'+(ch.length>2?'s':'')+', so this is a collision and the items form a chain.':'. The bucket was empty.')}
+  DM.hl=key}
+function dMap(b){
+  if(!DM.mp){DM.mp=Array.from({length:8},()=>[]);DM.mlog='Type a key and a value, then insert. A simple hash (the sum of the character codes) picks one of 8 buckets.'}
+  const c=el('div','card'),k=el('input'),v=el('input');
+  k.type='text';v.type='text';k.placeholder='Key, for example Ab';v.placeholder='Value';k.setAttribute('aria-label','Key');v.setAttribute('aria-label','Value');k.value=DM.mk;v.value=DM.mv;k.oninput=()=>{DM.mk=k.value};v.oninput=()=>{DM.mv=v.value};
+  c.append(k,v);
+  const r=el('div','row');r.style.cssText='justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px';
+  const ins=el('button','add','Insert');ins.onclick=()=>{const key=DM.mk.trim();if(!key)return;mIns(key,DM.mv);demoRender()};
+  const gt=el('button','star','Look up');gt.onclick=()=>{
+    const key=DM.mk.trim();if(!key)return;const i=mhash(key)%8,ch=DM.mp[i];let n=0,f=null;for(const e of ch){n++;if(e[0]===key){f=e;break}}
+    DM.hl=key;DM.mlog='Look up '+key+': hash = '+mhash(key)+', mod 8 = '+i+', so go to bucket '+i+'. '+(ch.length?(f?'Compare keys along the chain: found after '+n+' comparison'+(n>1?'s':'')+', value '+f[1]+'.':'Compared all '+ch.length+' item'+(ch.length>1?'s':'')+' and found no match, so the key is absent.'):'The bucket is empty, so the key is absent.');demoRender()};
+  const pr=el('button','star','Add colliding keys');pr.onclick=()=>{[['Ab','1'],['Ba','2'],['AB','3'],['Cat','4']].forEach(x=>mIns(x[0],x[1]));DM.mlog='Ab, Ba and AB all hash to bucket 3, so they collide and share a chain. Cat lands in bucket 0.';demoRender()};
+  const rs=el('button','star','Reset');rs.onclick=()=>{DM.mp=null;DM.hl='';demoRender()};
+  r.append(ins,gt,pr,rs);c.append(r);c.append(el('p','',DM.mlog));
+  DM.mp.forEach((ch,i)=>{const row=el('div','bk');row.append(el('b','','Bucket '+i));const w=el('div','');
+    if(!ch.length)w.append(el('span','empty','empty'));
+    ch.forEach(e=>{w.append(el('span','ch'+(e[0]===DM.hl?' hl':''),e[0]+' = '+e[1]))});row.append(w);c.append(row)});
+  const n=DM.mp.reduce((a,x)=>a+x.length,0);c.append(el('p','empty','Load factor: '+n+' items in 8 buckets = '+(n/8).toFixed(2)+'. A real HashMap resizes and re-hashes at 0.75, and Java 8+ turns a long chain into a tree.'));
+  b.append(c)}
+const SC=[
+{n:'200 OK',p:'/users/42',h:'Authorization: Bearer abc123',st:'200 OK',body:'{"id":42,"name":"Asha"}',note:'The token is valid and the user exists.'},
+{n:'401 Unauthorized',p:'/users/42',h:'(no Authorization header)',st:'401 Unauthorized',body:'{"error":"missing token"}',note:'The server stops at the authentication check and never touches the database.',stop:3},
+{n:'404 Not Found',p:'/users/999',h:'Authorization: Bearer abc123',st:'404 Not Found',body:'{"error":"user not found"}',note:'Authentication passes, but the database has no user 999.'},
+{n:'500 Server Error',p:'/reports',h:'Authorization: Bearer abc123',st:'500 Internal Server Error',body:'{"error":"unexpected failure"}',note:'A bug or an unavailable dependency on the server. The client did nothing wrong.'}];
+const STEPS=['Client builds the request','Connect (DNS and TLS)','Request travels','Server checks auth and routes','Server reads the data','Response travels back','Client shows the result'];
+function dApi(b){
+  const s=SC[DM.asc],c=el('div','card');
+  c.append(el('p','empty','Pick an outcome and step through one request and response.'));
+  const r=el('div','row');r.style.cssText='justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px';
+  SC.forEach((x,i)=>{const t=el('button','star',x.n);t.setAttribute('aria-pressed',String(i===DM.asc));t.onclick=()=>{DM.asc=i;DM.as=0;demoRender()};r.append(t)});c.append(r);
+  const f=el('div','tpf');STEPS.forEach((x,k)=>{if(k)f.append(el('i','','→'));const sp=el('span','',x);if(k<=DM.as){sp.style.background='var(--ac)';sp.style.color='var(--cd)';sp.style.borderColor='var(--ac)'}f.append(sp)});c.append(f);
+  const row=el('div','row');row.style.cssText='margin:10px 0;justify-content:flex-start;gap:8px';
+  const bk=el('button','star','Back'),nx=el('button','add','Next step');bk.onclick=()=>{DM.as=Math.max(0,DM.as-1);demoRender()};nx.onclick=()=>{DM.as=Math.min(STEPS.length-1,DM.as+1);demoRender()};row.append(bk,nx);c.append(row);
+  const stopAt=s.stop||99,txt=[
+   'The client prepares an HTTP request: a method, a path and headers.',
+   'The client resolves the host name with DNS, then opens a TCP connection and a TLS session.',
+   'The request is sent over the connection.',
+   DM.as>=stopAt?'Authentication fails here, so the server answers right away.':'The server checks the token, then routes the path to a handler.',
+   DM.as>=stopAt?'Skipped: the server never reads the data.':(s.st.startsWith('500')?'The handler crashes or a dependency is down.':(s.st.startsWith('404')?'The query finds no matching row.':'The handler queries the database and builds the response.')),
+   'The server sends back a status line, headers and a body.',
+   s.st.startsWith('2')?'The client parses the JSON and renders it.':'The client shows an error or retries, depending on the status code.'][DM.as];
+  c.append(el('p','',txt));
+  const raw=DM.as<=2?'GET '+s.p+' HTTP/1.1\nHost: api.example.com\n'+s.h:(DM.as>=5?'HTTP/1.1 '+s.st+'\nContent-Type: application/json\n\n'+s.body:'');
+  if(raw){const pre=el('pre','k');pre.append(el('code','',raw));c.append(pre)}
+  if(DM.as>=5)c.append(el('p','empty',s.note));
+  b.append(c)}
+function demoRender(){const b=DM.box;b.replaceChildren();({graph:dGraph,join:dJoin,map:dMap,api:dApi})[DM.d](b)}
+function demosTab(){
+  const hd=el('div','hd');hd.append(el('h2','','Interactive demos'));view.append(hd);
+  const ch=el('div','src');[['graph','DFS and BFS'],['join','SQL JOIN'],['map','HashMap'],['api','API request']].forEach(x=>{const b=el('button','star',x[1]);b.setAttribute('aria-pressed',String(DM.d===x[0]));b.onclick=()=>{DM.play=false;DM.d=x[0];draw()};ch.append(b)});view.append(ch);
+  const box=el('div');box.style.marginTop='12px';DM.box=box;view.append(box);demoRender()}
+function sched(L,frac){const k=lid(L);let r=P.rev[k]||{n:L.name,l:L.lvl,s:0};if(frac>=0.6)r.s=Math.min((r.s||0)+1,5);else r.s=0;r.due=Date.now()+[1,3,7,14,30,60][r.s]*86400000;r.last=Date.now();r.f=frac;P.rev[k]=r}
+const RV={qs:[],i:0,got:{},on:false,msg:''};
+function revLesson(k){const hit=P.les.find(x=>x.id===k);return hit?hit.L:lcAll()[k]}
+function revBuild(due){
+  const qs=[];due.slice(0,6).forEach(r=>{const L=revLesson(r.k);if(L&&L.quiz&&L.quiz.length){const q=L.quiz[Math.floor(Math.random()*L.quiz.length)];qs.push({k:r.k,name:L.title,q:q.q,o:q.o,a:q.a,w:q.w})}});
+  if(!qs.length){RV.msg='Those lessons have no stored questions yet. Reopen a lesson and finish its quiz first.';return}
+  RV.qs=qs;RV.i=0;RV.got={};RV.on=true;RV.msg=''}
+function revFinish(){
+  RV.qs.forEach((q,i)=>{const r=P.rev[q.k];if(r){const L=revLesson(q.k)||{name:r.n,lvl:r.l};sched({name:r.n,lvl:r.l},RV.got[i]===q.a?1:0)}});
+  const ok=RV.qs.filter((q,i)=>RV.got[i]===q.a).length;RV.msg='Revision done: '+ok+' of '+RV.qs.length+' correct. Correct answers move the next review further out; wrong ones come back tomorrow.';RV.on=false;sp()}
+function revTab(){
+  const hd=el('div','hd');hd.append(el('h2','','Revise'));view.append(hd);
+  const now=Date.now(),all2=Object.keys(P.rev).map(k=>Object.assign({k:k},P.rev[k]));
+  if(RV.on){
+    const q=RV.qs[RV.i],got=RV.got[RV.i],c=el('div','card');
+    c.append(el('div','tpl','Question '+(RV.i+1)+' of '+RV.qs.length+' from '+q.name),el('p','',q.q));
+    q.o.forEach((o,k)=>{const bt=el('button','opt'+(got!==undefined?(k===q.a?' ok':(k===got?' no':'')):''),o);bt.disabled=got!==undefined;bt.onclick=()=>{RV.got[RV.i]=k;rd()};c.append(bt)});
+    if(got!==undefined){c.append(el('p','empty',(got===q.a?'Correct. ':'Not quite. ')+q.w));const nx=el('button','add',RV.i+1<RV.qs.length?'Next question':'Finish');nx.onclick=()=>{if(RV.i+1<RV.qs.length){RV.i++;rd()}else{revFinish();rd()}};c.append(nx)}
+    view.append(c);return}
+  if(RV.msg)view.append(el('p','empty',RV.msg));
+  const due=all2.filter(r=>r.due<=now).sort((a,b)=>a.due-b.due),weak=all2.filter(r=>r.f!==null&&r.f<0.6);
+  let c=lcard('Due for revision');
+  if(!due.length){const nxt=all2.sort((a,b)=>a.due-b.due)[0];c.append(el('p','empty',all2.length?'Nothing is due. Next review: '+new Date(nxt.due).toLocaleDateString([],{day:'numeric',month:'short'})+' ('+nxt.n+').':'Finish a lesson in Learn and it joins your revision schedule.'))}
+  else{const ul=el('ul');due.forEach(r=>{const li=el('li'),b=el('button','lk',r.n+' ('+(r.l==='Interview'?'Interview mode':r.l)+')');b.onclick=()=>startLesson(r.n,r.l);li.append(b);ul.append(li)});c.append(ul);const sb=el('button','add','Start revision ('+Math.min(due.length,6)+' questions)');sb.onclick=()=>{revBuild(due);rd()};c.append(sb)}
+  if(weak.length){c=lcard('Weak areas');const ul=el('ul');weak.forEach(r=>{const li=el('li'),b=el('button','lk',r.n+' ('+Math.round(100*r.f)+'%)');b.onclick=()=>startLesson(r.n,r.l);li.append(b);ul.append(li)});c.append(ul)}
+  const up=all2.filter(r=>r.due>now).sort((a,b)=>a.due-b.due).slice(0,8);
+  if(up.length){c=lcard('Coming up');const ul=el('ul');up.forEach(r=>ul.append(el('li','',r.n+': '+new Date(r.due).toLocaleDateString([],{day:'numeric',month:'short'}))));c.append(ul)}
+  view.append(el('p','empty','Reviews return after 1, 3, 7, 14, 30 and 60 days when you answer well, and after 1 day when you struggle. Questions come from the quizzes of your saved and recent lessons.'))}
+const MCATS=['Holdings','Indices','Stocks','Sectors','Global','Policy','IPOs'];
+const MK2={busy:false,err:''};
+async function marketCheck(){
+  if(MK2.busy)return;MK2.busy=true;MK2.err='';rd();
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm){MK2.err='Not available in this view';return}
+    let ws=false;try{ws=!!((await sm.limits()).webSearch)}catch(e){}
+    if(!ws){MK2.err='Web search is not available right now';return}
+    const out=await sm.json('List the most important Indian stock market news from the last 24 hours, using reliable sources such as NSE, BSE, SEBI, RBI, Reuters and major business newspapers. Cover market direction and indices, stocks in the news, sectors, global cues, regulatory news and IPOs. '+(P.watch.length?'Also find news that could affect these holdings and mark those items with the category Holdings: '+P.watch.join(', ')+'. ':'')+'Report facts only: no predictions, price targets or trade recommendations. Reply with only a JSON array of up to 14 objects {"cat": one of Holdings, Indices, Stocks, Sectors, Global, Policy, IPOs, "text": one plain sentence, "url": https link to the source}. Reply [] if you find nothing reliable.',{webSearch:true});
+    const items=(Array.isArray(out)?out:[]).filter(g=>g&&typeof g.text==='string'&&String(g.url||'').startsWith('https://')).slice(0,14).map(g=>({cat:MCATS.includes(g.cat)?g.cat:'Stocks',text:g.text.slice(0,300),url:String(g.url)}));
+    P.mkt={t:Date.now(),items:items};sp();if(!items.length)MK2.err='No reliable items found right now.';
+  }catch(e){MK2.err=emsg(e)}
+  finally{MK2.busy=false;rd()}
+}
+function marketTab(){
+  const hd=el('div','hd');hd.append(el('h2','','Market Pulse'),el('span','ver','News only, not advice'));view.append(hd);
+  const c=el('div','card');c.append(el('div','tpl','Your holdings'),el('p','empty','Add NSE symbols or company names. News that could affect them is shown first.'));
+  const ch=el('div','src');P.watch.forEach(w=>{const bt=el('button','star',w+' \u00d7');bt.setAttribute('aria-label','Remove '+w);bt.onclick=()=>{P.watch=P.watch.filter(x=>x!==w);sp();rd()};ch.append(bt)});c.append(ch);
+  const inp=el('input');inp.type='text';inp.placeholder='For example RELIANCE or Infosys';inp.setAttribute('aria-label','Add a holding');inp.style.margin='8px 0';
+  const addW=()=>{const v2=inp.value.trim().slice(0,30);if(v2&&!P.watch.includes(v2)&&P.watch.length<15){P.watch.push(v2);sp();rd()}};
+  const ab=el('button','add','Add');ab.onclick=addW;inp.onkeydown=e=>{if(e.key==='Enter')addW()};c.append(inp,ab);view.append(c);
+  const r=el('div','row');r.style.cssText='justify-content:flex-start;gap:10px;margin:6px 0 12px;flex-wrap:wrap';
+  const cb=el('button','add',MK2.busy?'Checking\u2026':'Check market news');cb.disabled=MK2.busy;cb.onclick=marketCheck;r.append(cb,el('span','empty',P.mkt?'Last checked '+new Date(P.mkt.t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Not checked yet'));view.append(r);
+  if(MK2.err)view.append(el('p','empty',MK2.err));
+  const items=(P.mkt&&P.mkt.items)||[];
+  MCATS.forEach(cat=>{const L=items.filter(x=>x.cat===cat);if(!L.length)return;const cd=lcard(cat==='Holdings'?'Your holdings':cat);L.forEach(x=>{const p=el('p','');p.append(A(x.text,x.url));const t=trust(x.url);if(t){p.append(document.createTextNode(' '));p.append(pill(t))}cd.append(p)})});
+  view.append(el('p','empty','Facts from public sources only. Nothing here predicts prices or recommends trades, and most retail F&O traders lose money. Trending posts from X cannot be fetched from here.'))}
+const MONS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function pdate(s){
+  s=String(s||'');const out=[];let m;const MM='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)';
+  const rA=new RegExp('(\\d{1,2})\\s+'+MM+'[a-z]*\\.?(?:\\s+(\\d{4}))?','gi');
+  while((m=rA.exec(s)))out.push([+(m[3]||2026),MONS.indexOf(m[2].toLowerCase()),+m[1],1]);
+  const rB=new RegExp(MM+'[a-z]*\\.?\\s+(\\d{1,2})(?!\\d)(?:,\\s*(\\d{4}))?','gi');
+  while((m=rB.exec(s)))out.push([+(m[3]||2026),MONS.indexOf(m[1].toLowerCase()),+m[2],1]);
+  const rC=new RegExp(MM+'[a-z]*\\s+(\\d{4})','gi');
+  while((m=rC.exec(s)))out.push([+m[2],MONS.indexOf(m[1].toLowerCase()),15,0]);
+  const rD=/(\d{4})-(\d{2})(?:-(\d{2}))?/g;
+  while((m=rD.exec(s)))out.push([+m[1],+m[2]-1,m[3]?+m[3]:15,m[3]?1:0]);
+  if(!out.length)return null;
+  out.sort((a,b)=>new Date(a[0],a[1],a[2])-new Date(b[0],b[1],b[2]));
+  const e=out[out.length-1];return {t:new Date(e[0],e[1],e[2]).getTime(),l:(e[3]?e[2]+' ':'')+MN[e[1]]+' '+e[0],p:e[3]}}
+const DTMAP={'Rattle: a language for verifying AI-written code':'2026-12-20','Usage and speed changes':'2026-12-11','Gemini 4 lineup reached developers in November':'2026-11','Grok 4.7 is the newest in the API notes (Nov 2026)':'2026-11','xAI is now part of SpaceX (SpaceXAI)':'2026-04-17','Grok Bot and the X subscription (Oct 2026)':'2026-10-12','Deep reflection on final fields now warns':'2026-09-15','Spring AI 2.1 is GA':'2026-11','Tachyon sampling profiler':'2026-10-09','React 19.2 is the latest release I could confirm':'2025-10-01','React Compiler 1.0 and the React Foundation':'2026-02-24','Compose-first; View libraries in maintenance':'2026-06-16','Check GA versus preview before relying on it':'2026-12-04','OGNL injection is the recurring Struts risk':'2026-10','Redis 8.10 and Valkey 9.2':'2026-11-19','Docker Engine 29 and Desktop changes':'2026-11-24','Struts: upgrade to 7.5.0 or later':'2026-11-25','Vite dev servers: credential theft':'2026-12-15','npm supply chain: worm-style attacks continue':'2026-10','Docker: Desktop and Engine security fixes':'2026-11-03','Terraform 1.17.3 and OpenTofu 1.13.11':'2026-12-02','OpenTofu 1.12 and 1.13 features':'2026-09-30','Workflow lockfiles are GA; ARM32 runners retired':'2026-10-28','AI is doubling the load on CI/CD':'2026-12-11','Foundry meets AKS and PostgreSQL':'2026-11-17','Cosmos DB and App Service updates':'2026-11-17','Path traversal fixed in BigQuery Studio, Colab Enterprise and Dataform':'2026-12-07','Apigee hybrid moves to Valkey':'2026-12-03','Agent Gateway and API Gateway agent skills':'2026-12-07'};
+function itemDate(it){return (it.dt&&pdate(it.dt))||(DTMAP[it.h]&&pdate(DTMAP[it.h]))||pdate(it.h)}
+function ageStr(ms){const n=new Date(),d=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-ms)/86400000);return d<0?'in '+(-d)+' days':d===0?'today':d===1?'yesterday':d<60?d+' days ago':Math.round(d/30)+' months ago'}
+function rk(t,it){return t.k+'|'+it.h}
+function isRead(k){return P.read.includes(k)}
+function markRead(k){if(!P.read.includes(k)){P.read.push(k);if(P.read.length>800)P.read.shift();sp()}}
+function toggleRead(k){if(P.read.includes(k))P.read=P.read.filter(x=>x!==k);else P.read.push(k);sp()}
+function readBar(keys,un,total){
+  const bar=el('div','row');bar.style.cssText='justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:10px';
+  bar.append(el('span','ver',un+' unread of '+total));
+  const ma=el('button','star','Mark all read');ma.onclick=()=>{keys.forEach(k=>{if(!P.read.includes(k))P.read.push(k)});P.read=P.read.slice(-800);sp();rd()};
+  const hr=el('button','star','Hide read');hr.setAttribute('aria-pressed',String(!!P.hideRead));hr.onclick=()=>{P.hideRead=!P.hideRead;sp();rd()};
+  bar.append(ma,hr);view.append(bar)}
+function itemsFor(t){
+  const all3=(t.i||[]).slice().sort((a,b)=>((itemDate(b)||{t:0}).t)-((itemDate(a)||{t:0}).t));
+  if(!all3.length)return all3;
+  const keys=all3.map(i=>rk(t,i)),un=keys.filter(k=>!isRead(k)).length;readBar(keys,un,all3.length);
+  const out=P.hideRead?all3.filter(i=>!isRead(rk(t,i))):all3;
+  if(!out.length)view.append(el('p','empty','All read. Turn off Hide read to see them again.'));
+  return out}
+function tpSorted(){
+  const a=TPA().slice().sort((x,y)=>((pdate(y.d)||{t:0}).t)-((pdate(x.d)||{t:0}).t)),keys=a.map(x=>'tp|'+x.t),un=keys.filter(k=>!isRead(k)).length;
+  readBar(keys,un,a.length);
+  const out=P.hideRead?a.filter(x=>!isRead('tp|'+x.t)):a;
+  if(!out.length)view.append(el('p','empty','All read. Turn off Hide read to see them again.'));
+  return out}
+function tpPills(x){
+  const d=el('div'),dt=pdate(x.d),k='tp|'+x.t,r2=isRead(k);d.style.cssText='margin-bottom:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+  d.append(pill(dt?dt.l+(dt.p?' · '+ageStr(dt.t):''):(x.d||'Undated')),pill(r2?'Read':'Unread'));
+  const b=el('button','star',r2?'Mark unread':'Mark read');b.onclick=()=>{toggleRead(k);rd()};d.append(b);return d}
+function today(){const n=new Date();return n.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]+' '+n.getFullYear()}
+function addMine(o){P.mine.push({d:today(),t:o.t,x:o.x,u:o.u||''});sp()}
+function dmerged(q){
+  const days=D.map(x=>({d:x.d,e:x.e.slice()}));
+  P.mine.forEach(m=>{let y=days.find(x=>x.d===m.d);if(!y){y={d:m.d,e:[]};days.unshift(y)}y.e.unshift([m.t,m.x,m.u||'',true,m.n||0])});
+  if(!q)return days;
+  let toks=q.toLowerCase().split(' ').map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);const f=toks.filter(k=>!['latest','new','newest','model','models','release','released','update','updates','news'].includes(k));if(f.length)toks=f;const j=toks.join('');
+  return days.map(y=>({d:y.d,e:y.e.filter(e=>{const t=all().find(a=>a.k===e[0]);const h=(e[1]+' '+y.d+' '+(t?t.n:'')).toLowerCase().replace(/[^a-z0-9]/g,'');return h.includes(j)||toks.every(k=>h.includes(k))})})).filter(y=>y.e.length)}
+async function lookup(q,btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent='Looking up…';
+  const fail=m=>{btn.textContent=m;setTimeout(()=>{btn.textContent=old;btn.disabled=false},4000)};
+  try{
+    const sm=window.claude?await window.claude.use('sample'):null;
+    if(!sm)return fail('Not available in this view');
+    let ws=false;try{ws=!!((await sm.limits()).webSearch)}catch(e){}
+    if(!ws)return fail('Web search is not available, save it as a note');
+    const keys=all().map(t=>t.k+' ('+t.n+')').join(', ');
+    const out=await sm.json('A developer came across this term and wants it in their tech digest: '+JSON.stringify(q)+'. Search the web. If you find reliable information, reply with only JSON {"found":true,"title":short title,"summary":one or two plain sentences,"tab":the best matching key from this list or the word note: '+keys+',"url":https link to the best source}. If you cannot verify what it is, reply with only {"found":false}. Never guess.',{webSearch:true});
+    if(!out||out.found!==true||typeof out.summary!=='string')return fail('Nothing reliable found, save it as a note');
+    const url=String(out.url||'').startsWith('https://')?String(out.url):'';
+    const tab=all().some(t=>t.k===out.tab)?out.tab:'note';
+    addMine({t:tab,x:(String(out.title||q).slice(0,80)+': '+out.summary).slice(0,400),u:url});draw();
+  }catch(e){const c=e&&e.code;fail(c==='not_granted'?'Permission was declined':c==='rate_limited'?'Limit reached, try later':'Could not look it up')}
+}
+function dextra(box,q){
+  if(!q)return;
+  const none=!box.querySelector('li'),c=el('div','card');
+  c.append(el('h3','',none?'Nothing found for \u201c'+q+'\u201d':'Not what you are looking for?'));
+  c.append(el('p','empty','Add it to today\u2019s digest. Claude can look it up first, or you can save it as your own note.'));
+  const r=el('div','row'),b1=el('button','add','Look up and add'),b2=el('button','star','Save as my note');
+  b1.onclick=()=>lookup(q,b1);b2.onclick=()=>{addMine({t:'note',x:q,u:''});draw()};
+  r.append(b1,b2);c.append(r);box.append(c)}
+function digest(){
+  const inp=el('input');inp.type='text';inp.placeholder='Search the digest, or type something new';inp.setAttribute('aria-label','Search the digest');
+  const bar=el('div','row'),rb=el('button','add','Check for latest news'),st=el('p','empty',lastMsg()),ab=el('button','star','Auto-check: '+(P.auto===false?'Off':'On'));
+  rb.onclick=()=>refresh(rb,st,false);ab.onclick=()=>{P.auto=P.auto===false;sp();draw()};const xn=el('button','star','Explain new items');xn.onclick=()=>explainNew(xn,st);const ca=el('button','star','Collapse all'),ea=el('button','star','Expand all');ca.onclick=()=>box.querySelectorAll('details').forEach(d=>{d.open=false});ea.onclick=()=>box.querySelectorAll('details').forEach(d=>{d.open=true});bar.style.justifyContent='flex-start';bar.append(rb,ab,xn,ca,ea);
+  const box=el('div');view.append(bar,st,inp,box);
+  if(AUTO)setTimeout(()=>refresh(rb,st,true),0);
+  inp.oninput=()=>dlist(box,inp.value.trim());dlist(box,'');
+}
+function dlist(view,q){view.replaceChildren();
+  let mk='',holder=view;dmerged(q).forEach((day,di)=>{const m=day.d.split(' ').slice(-2).join(' ');if(m!==mk){mk=m;const mo=el('details','mo');if(q||!view.querySelector('details.mo'))mo.open=true;mo.append(el('summary','',m));view.append(mo);holder=mo}
+    const w=el('details','day dd');if(q||di<3)w.open=true;w.append(el('summary','',day.d+' ('+day.e.length+')'));const ul=el("ul");
+    day.e.forEach(e=>{
+      const li=el("li"),tg=all().find(x=>x.k===e[0]);
+      li.append(el("span","t",tg?tg.n:(e[0]==='note'?'Note':e[0]==='news'?'News':'Security')));
+      if(e[2])li.append(A(e[1],e[2]));
+      else if(e[0]==='note')li.append(document.createTextNode(e[1]));else{const b=el('button','lk',e[1]);b.onclick=()=>go(e[0]);li.append(b)}{const tr=trust(e[2]);if(tr)li.append(pill(tr));if(isAct(e[1]))li.append(pill('Act now'))}if(e[4]&&e[4]>PREV)li.append(el('span','ver','New'));if(e[3]){const ex=P.exp.find(z=>z.k===String(e[1]).slice(0,300)),xb=el('button','star',ex?'View explanation':'Explain');xb.onclick=ex?()=>{TPO.add(ex.t);TPC='All';go('techpulse')}:()=>explainItem(e,xb);li.append(xb);const x=el('button','star','Remove');x.style.marginLeft='auto';x.onclick=()=>{P.mine=P.mine.filter(m=>!(m.d===day.d&&m.x===e[1]));sp();draw()};li.append(x)}
+      ul.append(li)});
+    w.append(ul);holder.append(w)});dextra(view,q);
+}
+function interviews(){
+  vis().forEach(t=>{const L=qlist(t).filter(z=>!P.seen.includes(z[0][0]));if(!L.length)return;const h=el('div','hd');h.append(el('h2','',t.n));view.append(h);const u=el('ul','qs');L.forEach(z=>{const li=el('li');li.append(qa(z[0],z[1]));u.append(li)});view.append(u)});
+  const IV=[["Glassdoor: backend Java developer questions","https://www.glassdoor.com/Interview/backend-java-developer-interview-questions-SRCH_KO0,22_SDRD.htm"],["Glassdoor: React developer questions","https://www.glassdoor.com/Interview/react-developer-interview-questions-SRCH_KO0,15_SDRD.htm"],["Naukri Code360: interview experiences","https://www.naukri.com/code360/interview-experiences/capgemini/capgemini-interview-experience-by-rohit-lakra-java-developer-dec-2024-exp-0-2-years"],["Naukri blog: interview questions","https://www.naukri.com/blog/tag/interview-questions/page/3"],["AmbitionBox: interview questions","https://www.ambitionbox.com/interviews"],["LeetCode Discuss: Angular and frontend compilation","https://leetcode.com/discuss/post/7787135/"]];
+  const a=el("div","card");a.append(el("h3","","More places candidates post questions"));
+  const u1=el("ul","qs");IV.forEach(x=>{const li=el("li");li.append(A(x[0],x[1]));u1.append(li)});a.append(u1);view.append(a);
+  const b=el("div","card");b.append(el("h3","","Patterns that repeat"));
+  const P=["Java: collections internals (HashMap vs ConcurrentHashMap), why String is immutable, Java 8, serialization.","Spring: stereotype annotations, autowiring, @Transactional, microservices with Kafka.","Scenario questions: handling a 10,000-row table (Angular), designing a shared cache (AWS).","Project questions: a performance optimisation you made, and root-causing a production incident.","Newer topics: AI agents and Bedrock AgentCore on AWS, Compose and coroutines on Android."];
+  const u2=el("ul","qs");P.forEach(x=>u2.append(el("li","",x)));b.append(u2);view.append(b);
+  view.append(el("p","empty","These are anonymous posts. Glassdoor and LinkedIn often show only part of a post without signing in, so treat them as patterns, not an answer key."));
+}
+function saved(){
+  const SQ=[];all().forEach(t=>qlist(t).forEach(z=>{if(P.qs.includes(z[0][0]))SQ.push(z)}));
+  if(SQ.length){view.append(el('p','lbl','Saved questions'));const sl=el('ul','qs');SQ.forEach(z=>{const li=el('li');li.append(qa(z[0],z[1]));sl.append(li)});view.append(sl)}
+  const w=el("div","card");w.append(el("h3","","Add a link"));
+  const a=el("input");a.type="text";a.placeholder="Title";
+  const b=el("input");b.type="text";b.placeholder="https://…";
+  const go2=el("button","add","Save link");
+  go2.onclick=()=>{const u=b.value.trim();if(!/^https?:\/\//i.test(u)){b.placeholder="Enter a full link starting with https://";b.value="";return}
+    if(!has(u)){S.push({h:a.value.trim()||u,u:u});sv()}draw()};
+  w.append(a,b,go2);view.append(w);
+  if(!S.length){view.append(el("p","empty","No saved links yet. Tap ☆ Save on any update to keep it here."));return}
+  S.forEach(s=>{const c=el("div","card"),r=el("div","row");r.append(A(s.h,s.u));
+    const x=el("button","star","Remove");x.onclick=()=>tog(s.h,s.u);r.append(x);c.append(r);view.append(c)});
+}
+draw();
+</script>
+</body>
+</html>
