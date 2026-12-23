@@ -1011,12 +1011,23 @@ function tpPills(x){
   const b=el('button','star',r2?'Mark unread':'Mark read');b.onclick=()=>{toggleRead(k);rd()};d.append(b);return d}
 function today(){const n=new Date();return n.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][n.getMonth()]+' '+n.getFullYear()}
 function addMine(o){P.mine.push({d:today(),t:o.t,x:o.x,u:o.u||''});sp()}
+let NEWS=[],NEWS_FETCHED_AT=null;
 function dmerged(q){
   const days=D.map(x=>({d:x.d,e:x.e.slice()}));
+  const dynamicDays=new Map(),categoryKeys={Java:'java',Spring:'spring',Python:'python',Angular:'angular',React:'react',Cloud:'news',DevOps:'devops',AI:'techpulse',Security:'secwatch'};
+  NEWS.forEach(article=>{
+    const published=new Date(article.publishedAt);
+    if(Number.isNaN(published.getTime()))return;
+    const date=published.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][published.getMonth()]+' '+published.getFullYear();
+    let day=dynamicDays.get(date);if(!day){day={d:date,e:[]};dynamicDays.set(date,day)}
+    day.e.push([categoryKeys[article.category]||'news',article.title,article.sourceUrl,false,Date.parse(article.fetchedAt)||0,article.summary,article.category,article.source]);
+  });
+  days.unshift(...dynamicDays.values());
   P.mine.forEach(m=>{let y=days.find(x=>x.d===m.d);if(!y){y={d:m.d,e:[]};days.unshift(y)}y.e.unshift([m.t,m.x,m.u||'',true,m.n||0])});
+  days.sort((a,b)=>((pdate(b.d)||{t:0}).t)-((pdate(a.d)||{t:0}).t));
   if(!q)return days;
   let toks=q.toLowerCase().split(' ').map(x=>x.replace(/[^a-z0-9]/g,'')).filter(Boolean);const f=toks.filter(k=>!['latest','new','newest','model','models','release','released','update','updates','news'].includes(k));if(f.length)toks=f;const j=toks.join('');
-  return days.map(y=>({d:y.d,e:y.e.filter(e=>{const t=all().find(a=>a.k===e[0]);const h=(e[1]+' '+y.d+' '+(t?t.n:'')).toLowerCase().replace(/[^a-z0-9]/g,'');return h.includes(j)||toks.every(k=>h.includes(k))})})).filter(y=>y.e.length)}
+  return days.map(y=>({d:y.d,e:y.e.filter(e=>{const t=all().find(a=>a.k===e[0]);const h=(e[1]+' '+(e[5]||'')+' '+(e[6]||'')+' '+(e[7]||'')+' '+y.d+' '+(t?t.n:'')).toLowerCase().replace(/[^a-z0-9]/g,'');return h.includes(j)||toks.every(k=>h.includes(k))})})).filter(y=>y.e.length)}
 async function lookup(q,btn){
   const old=btn.textContent;btn.disabled=true;btn.textContent='Looking up…';
   const fail=m=>{btn.textContent=m;setTimeout(()=>{btn.textContent=old;btn.disabled=false},4000)};
@@ -1043,20 +1054,37 @@ function dextra(box,q){
   r.append(b1,b2);c.append(r);box.append(c)}
 function digest(){
   const inp=el('input');inp.type='text';inp.placeholder='Search the digest, or type something new';inp.setAttribute('aria-label','Search the digest');
-  const bar=el('div','row'),rb=el('button','add','Check for latest news'),st=el('p','empty',lastMsg()),ab=el('button','star','Auto-check: '+(P.auto===false?'Off':'On'));
+  const bar=el('div','row'),rb=el('button','add','Check for latest news'),st=el('p','empty',lastMsg()),feedStatus=el('p','empty','Loading the latest news feed…'),ab=el('button','star','Auto-check: '+(P.auto===false?'Off':'On'));
   rb.onclick=()=>refresh(rb,st,false);ab.onclick=()=>{P.auto=P.auto===false;sp();draw()};const xn=el('button','star','Explain new items');xn.onclick=()=>explainNew(xn,st);const ca=el('button','star','Collapse all'),ea=el('button','star','Expand all');ca.onclick=()=>box.querySelectorAll('details').forEach(d=>{d.open=false});ea.onclick=()=>box.querySelectorAll('details').forEach(d=>{d.open=true});bar.style.justifyContent='flex-start';bar.append(rb,ab,xn,ca,ea);
-  const box=el('div');view.append(bar,st,inp,box);
+  const box=el('div');view.append(bar,st,feedStatus,inp,box);
+  loadDynamicNews(box,feedStatus,inp);
   if(AUTO)setTimeout(()=>refresh(rb,st,true),0);
   inp.oninput=()=>dlist(box,inp.value.trim());dlist(box,'');
+}
+async function loadDynamicNews(box,status,input){
+  try{
+    const response=await fetch(new URL('data/news.json',document.baseURI),{cache:'no-store'});
+    if(!response.ok)throw new Error('News feed request failed: '+response.status);
+    const data=await response.json();
+    if(!data||!Array.isArray(data.articles))throw new Error('News feed has an invalid format');
+    NEWS=data.articles.filter(article=>article&&typeof article.title==='string'&&typeof article.summary==='string'&&typeof article.category==='string'&&typeof article.source==='string'&&typeof article.sourceUrl==='string'&&/^https?:\/\//i.test(article.sourceUrl)&&!Number.isNaN(Date.parse(article.publishedAt))&&!Number.isNaN(Date.parse(article.fetchedAt)));
+    NEWS_FETCHED_AT=typeof data.fetchedAt==='string'&&!Number.isNaN(Date.parse(data.fetchedAt))?data.fetchedAt:null;
+    status.textContent=NEWS_FETCHED_AT?'News feed last successfully updated '+new Date(NEWS_FETCHED_AT).toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'News feed has not completed a successful update yet.';
+  }catch(e){
+    status.textContent='Dynamic news feed unavailable; showing the historical digest.';
+  }
+  dlist(box,input.value.trim());
 }
 function dlist(view,q){view.replaceChildren();
   let mk='',holder=view;dmerged(q).forEach((day,di)=>{const m=day.d.split(' ').slice(-2).join(' ');if(m!==mk){mk=m;const mo=el('details','mo');if(q||!view.querySelector('details.mo'))mo.open=true;mo.append(el('summary','',m));view.append(mo);holder=mo}
     const w=el('details','day dd');if(q||di<3)w.open=true;w.append(el('summary','',day.d+' ('+day.e.length+')'));const ul=el("ul");
     day.e.forEach(e=>{
       const li=el("li"),tg=all().find(x=>x.k===e[0]);
-      li.append(el("span","t",tg?tg.n:(e[0]==='note'?'Note':e[0]==='news'?'News':'Security')));
+      li.append(el("span","t",e[6]||(tg?tg.n:(e[0]==='note'?'Note':e[0]==='news'?'News':'Security'))));
       if(e[2])li.append(A(e[1],e[2]));
       else if(e[0]==='note')li.append(document.createTextNode(e[1]));else{const b=el('button','lk',e[1]);b.onclick=()=>go(e[0]);li.append(b)}{const tr=trust(e[2]);if(tr)li.append(pill(tr));if(isAct(e[1]))li.append(pill('Act now'))}if(e[4]&&e[4]>PREV)li.append(el('span','ver','New'));if(e[3]){const ex=P.exp.find(z=>z.k===String(e[1]).slice(0,300)),xb=el('button','star',ex?'View explanation':'Explain');xb.onclick=ex?()=>{TPO.add(ex.t);TPC='All';go('techpulse')}:()=>explainItem(e,xb);li.append(xb);const x=el('button','star','Remove');x.style.marginLeft='auto';x.onclick=()=>{P.mine=P.mine.filter(m=>!(m.d===day.d&&m.x===e[1]));sp();draw()};li.append(x)}
+      if(e[5]){li.style.flexWrap='wrap';const summary=el('span','empty',e[5]);summary.style.flexBasis='100%';li.append(summary)}
+      if(e[7]){const source=el('span','empty','Source: '+e[7]);source.style.flexBasis='100%';li.append(source)}
       ul.append(li)});
     w.append(ul);holder.append(w)});dextra(view,q);
 }
