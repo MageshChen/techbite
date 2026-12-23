@@ -1,6 +1,86 @@
 {
-  "fetchedAt": "2026-12-23T12:51:23Z",
+  "fetchedAt": "2026-12-23T22:42:55Z",
   "articles": [
+    {
+      "id": "8ad782552624b9cb6a6d",
+      "title": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+      "summary": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
+      "publishedAt": "2026-12-23T22:00:01Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "48247ad521faed858ae6",
+      "title": "Novu: Environment-scoped API keys can read sibling-environment workflows",
+      "summary": "### Summary An environment-scoped API key can read a workflow that belongs to a different environment in the same organization by passing that environment's id in a query parameter. The workflow read path checks only that the environment belongs to the caller's organization, and does not apply the environment-scope guard that the integrations endpoints enforce. So a Development key can read a Production workflow's full configuration. The 3.17.0 hardening added that guard to integrations, environment variables, and environments, but the workflows read and the environments diff were missed. Confirmed at runtime on 3.17.0. ### Details novu scopes an API key to a single environment. The intended control is `assertEnvironmentScopedAccess` at `apps/api/src/app/shared/utils/auth.utils.ts:10-25`, which throws Forbidden when an API-key caller targets a different `_environmentId`, with the message \"API key authentication is scoped to a single environment and cannot target a different `_environme",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-f37j-mqhm-fvh9",
+      "publishedAt": "2026-12-23T19:16:05Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "f27bb58a807c3a035804",
+      "title": "New AWS experience now places builders in four additional AWS Regions",
+      "summary": "The new AWS experience is now available in four additional AWS Regions: Europe (Ireland) eu-west-1, Europe (London) eu-west-2, Asia Pacific (Mumbai) ap-south-1, and Asia Pacific (Tokyo) ap-northeast-1. With this launch, you can start building in a Region closer to you and your users. When you sign up, AWS assigns your first project a home Region based on the country in your contact address. Until now, your projects were placed in one of three Regions: US East (Ohio) us-east-2, Europe (Stockholm) eu-north-1, or Asia Pacific (Sydney) ap-southeast-2. Starting today, if you are in Ireland, the United Kingdom, India, Japan, or one of 32 other countries and territories, your new projects are placed in a closer Region. You can find your project's home Region in your project settings under \"Additional info.\" For a complete list of country to Region assignment, see AWS Regions for your projects .",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-experience-four-new-regions/",
+      "publishedAt": "2026-12-23T18:11:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "0c1f6f70e6d6bab007ba",
+      "title": "Amazon Aurora now supports PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25",
+      "summary": "Amazon Aurora PostgreSQL-Compatible Edition now supports PostgreSQL versions 18.7, 17.12, 16.16, 15.20, and 14.25, which include bug fixes from the PostgreSQL community and Aurora-specific enhancements. We recommend upgrading to the latest minor versions to benefit from these improvements and address Common Vulnerabilities and Exposures (CVEs), as detailed in the release notes . You can upgrade your databases during scheduled maintenance windows using automatic minor version upgrades. To simplify operations at scale, enable automatic minor version upgrades and use the AWS Organizations Upgrade Rollout Policy to orchestrate multiple upgrades in phases, validating on lower-priority environments before upgrading your most critical ones. For more information, see Upgrading Amazon Aurora PostgreSQL DB clusters . Amazon Aurora is designed for high performance and availability at global scale with full PostgreSQL compatibility. It provides scale-to-zero serverless compute, Aurora Global Datab",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-postgresql-18-7-17-12-16-16-15-20-14-25/",
+      "publishedAt": "2026-12-23T17:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "543a4dfa0f5ad133ddcc",
+      "title": "Amazon EC2 M9g instances are now available in additional regions",
+      "summary": "Starting today, Amazon Elastic Compute Cloud (Amazon EC2) M9g, powered by AWS Graviton5 processors, are available in Europe (Stockholm. London, Paris). AWS Graviton5 processors are the fifth generation of custom-designed CPUs, delivering the best price performance for memory-intensive workloads running on Amazon EC2. M9g instances deliver up to 25% better performance compared to AWS Graviton4-based M8g instances. They are up to 30% faster for databases. These instances are built on the sixth-generation AWS Nitro System and are the first to feature the Nitro Isolation Engine , harnessing formal verification to provide mathematical assurance that customer workloads are isolated from each other and AWS operators, pioneering a new standard for mathematically proven cloud security. M9g instances are ideal for workloads such as open-source databases, in-memory caches, big data analytics, and memory-intensive applications. M9g instances are available for purchase in these four regions via Sav",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m9g-instances-additional-regions/",
+      "publishedAt": "2026-12-23T16:36:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "645bde5bafca2d711a49",
+      "title": "Amazon EC2 C9g instances are now available in additional regions",
+      "summary": "Starting today, Amazon Elastic Compute Cloud (Amazon EC2) C9g instances are available in the Europe (Stockholm. London), US West (N. California) regions. These instances are powered by AWS Graviton5 processors, the fifth generation of custom-designed CPUs, which deliver the best price performance for a broad range of workloads running on Amazon EC2. C9g instances deliver up to 25% better compute performance than AWS Graviton4-based C8g instances. They are up to 30% faster for databases, up to 35% faster for web applications, and up to 35% faster for machine learning. These instances are built on the sixth-generation AWS Nitro System and are the first to feature the Nitro Isolation Engine . The Isolation Engine uses formal verification to provide mathematical assurance that customer workloads are isolated from each other and from AWS operators, pioneering a new standard for mathematically proven cloud security. C9g instances are ideal for compute-intensive workloads such as high-perform",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/",
+      "publishedAt": "2026-12-23T16:26:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "51c31facac43593c3ca3",
+      "title": "line/liff: DOM-based cross-site scripting",
+      "summary": "### Summary LIFF SDK versions 2.20.0 through 2.31.0 contain a DOM-based cross-site scripting (XSS) vulnerability. If a user opens a specially crafted URL in an external browser, arbitrary JavaScript may execute in the origin of the affected LIFF application's endpoint. ### Impact Depending on the application's state and implementation, an attacker may be able to: - Read authentication tokens or other sensitive data accessible to JavaScript in the application's origin. - Read localStorage data or cookies accessible to JavaScript. Cookies marked HttpOnly cannot be read directly through JavaScript. - Perform unauthorized actions using the user's session, subject to the application's authorization controls. - Modify the application's displayed content or redirect the user to a phishing page. Token disclosure depends on whether the token is present and accessible to the injected script. ### Patches The vulnerability is fixed in LIFF SDK version 2.31.1. Upgrade affected applications to versi",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-wppr-qmp4-w627",
+      "publishedAt": "2026-12-23T16:07:59Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "ae56a1ec839bfceebffb",
+      "title": "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions",
+      "summary": "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions: Africa (Cape Town), Asia Pacific (Hong Kong), Asia Pacific (Taipei), Asia Pacific (Hyderabad), Asia Pacific (Jakarta), Asia Pacific (Melbourne), Asia Pacific (Malaysia), Asia Pacific (New Zealand), Asia Pacific (Thailand), Canada West (Calgary), Europe (Zurich), Europe (Milan), Europe (Spain), Israel (Tel Aviv), and Mexico (Central). AWS Systems Manager Quick Setup simplifies the configuration of AWS services and resources by providing pre-built automation templates that help you deploy best practices across your AWS environment in minutes. With this launch, organizations operating in these AWS Regions can now leverage AWS Systems Manager Quick Setup to configure AWS services such as AWS Systems Manager, AWS Config, and AWS Resource Explorer across multiple accounts and AWS Regions simultaneously. This is particularly beneficial for enterprises with global operations that need to maintain consistent security",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/",
+      "publishedAt": "2026-12-23T08:00:06Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
     {
       "id": "bdcad7ef360c846eb87b",
       "title": "AWS Account Management now supports self-service account reopening",
@@ -10,6 +90,56 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/",
       "publishedAt": "2026-12-23T00:49:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
+    },
+    {
+      "id": "7c825765ca7384c2b9af",
+      "title": "Animating worlds",
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "category": "AI",
+      "source": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/animating-worlds",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "025bbad29178c3f749b8",
+      "title": "CVE-2026-156442: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+      "summary": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "14f24e2aa01b6ca88c99",
+      "title": "CVE-2026-156441: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+      "summary": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "eafd46639432bf7bec4f",
+      "title": "CVE-2026-144980: Six Apart Movable Type Observable Discrepancy Vulnerability",
+      "summary": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "c42400269a65447abc05",
+      "title": "CVE-2026-125615: Six Apart Movable Type OS Command Injection Vulnerability",
+      "summary": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
       "id": "75354b93fe253f684821",
@@ -252,76 +382,6 @@
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
-      "id": "dc5615db3fb468292e82",
-      "title": "mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)",
-      "summary": "### Summary mcp-shell-server runs shell commands for MCP clients and relies on a command allowlist plus per command argument hardening to stay safe. The project explicitly promises that even when git is on the allowlist, it cannot be used to run arbitrary commands. Its SECURITY.md states that default argument hardening rejects \"git external aliases such as git -c alias.pwn=!sh -c \"touch marker\" pwn even when git itself is allowlisted.\" That promise is not kept. The validator only inspects three git configuration items (alias.*=!..., core.pager, and core.sshcommand). Git has many other configuration keys that cause it to execute an external command. Because the denylist is incomplete, a client that is allowed to run git can execute any command on the host by passing one of the unfiltered keys through git -c. This is a command allowlist bypass that results in remote code execution, which is exactly the class of issue the project's SECURITY.md asks to be reported. ### Details **Where the",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-56qh-7rgp-wfgr",
-      "publishedAt": "2026-12-22T19:41:25Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "3b196a47e04462680c23",
-      "title": "OpenAM: Pre-authentication LDAP injection (certificate authentication)",
-      "summary": "## Summary The certificate authentication module builds LDAP search filters from certificate Subject DN attribute values (e.g. CN, UID) by direct string concatenation, without RFC 4515 escaping (`AMCertStore.setSearchFilter`). An attacker who can present a client certificate with LDAP filter metacharacters (`*`, `(`, `)`, `\\`) in its Subject DN can inject into the filter. This occurs **pre-authentication**, since certificate authentication is itself the authentication step (notably exploitable with portal-gateway certificate authentication). ## Impact - Authentication bypass — a payload such as `*)(objectClass=*` can match arbitrary directory entries. - Directory enumeration via blind LDAP injection techniques. - Denial of service through expensive wildcard queries. ## Affected / Fix - Affects OpenAM releases up to and including **16.1.1**. ## Mitigation (before upgrading) - Disable certificate authentication (especially portal-gateway certificate authentication) where it is not requir",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q49f-qmq2-hgc9",
-      "publishedAt": "2026-12-22T19:40:30Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "b5dc635c6c2c12254c66",
-      "title": "OpenAM: LDAP injection in entitlement REST API",
-      "summary": "## Summary The entitlement REST API (`/ws/1/entitlement/privilege`) builds LDAP search filters by directly concatenating the user-supplied `filter` query-parameter value, without RFC 4515 escaping (`SearchFilter.getFilter`). Any authenticated user can inject LDAP filter metacharacters (`*`, `(`, `)`, `\\`) into the entitlement/policy search filter. ## Impact - LDAP filter injection allowing enumeration of entitlement privilege names and metadata. - Directory data extraction via blind LDAP injection techniques. - Potential authorization impact on policy searches/evaluation. - Exploitable by **any authenticated user** (not only administrators). ## Affected / Fix - Affects OpenAM releases up to and including **16.1.1**. - A fix is prepared: the search value is placed into the LDAP filter via safe, RFC 4515-escaped construction (`Filter.equality(...)`). ## Mitigation (before upgrading) - Restrict access to the entitlement REST endpoint (`/ws/1/entitlement/privilege`) to trusted callers at t",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-vm58-h4v3-qw6w",
-      "publishedAt": "2026-12-22T19:40:22Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "b6e4e7bc74f3fe2bb6f0",
-      "title": "OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)",
-      "summary": "## Summary When CRL checking is enabled in the certificate authentication module, OpenAM fetches the CRL Distribution Point URL taken from a presented client certificate **before** completing PKIX trust-chain validation. An unauthenticated attacker can present a self-signed certificate carrying a crafted `crlDistributionPoints` extension and make the server issue an HTTP request to an arbitrary URL — a **server-side request forgery (SSRF)**. Because the fetch happens before the untrusted certificate is rejected, no valid certificate is required. ## Impact - SSRF to internal services and cloud metadata endpoints (e.g. `169.254.169.254`). - Internal network/port probing via a response/timing oracle. - Possible `file://` reachability on the server host. ## Affected / Fix - Affects OpenAM releases up to and including **16.1.1**. - A fix is prepared: the certificate's trust chain is validated first, so the CRL Distribution Point of an untrusted certificate is never fetched. ## Mitigation (b",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-4cw7-9wf6-5536",
-      "publishedAt": "2026-12-22T19:40:07Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "f4c2d49d46def606960c",
-      "title": "OpenAM has stored SSRF via entitlement listener registration",
-      "summary": "## Summary The entitlement listener REST endpoint (`POST /openam/ws/1/entitlement/listener`) registers a client-supplied `url` as a policy-change notification callback without validating its scheme, host or address. When any entitlement policy is created, modified or deleted, OpenAM issues an HTTP POST (with policy metadata in the body) to every registered URL — a **persistent, stored server-side request forgery (SSRF)**. The callback is persisted, so it fires on every policy change until removed. Registration requires an authenticated caller with entitlement/policy-administration (delegation) privileges. ## Impact - SSRF to internal services and cloud metadata endpoints (e.g. `169.254.169.254`). - Internal network/port probing (persistent, with retries). - Disclosure of policy-change metadata (realm, privilege name, resource patterns) in the POST body. ## Affected / Fix - Affects OpenAM releases up to and including **16.1.1**. (On 16.1.1 the `/ws/*` servlet is non-functional out of th",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-g499-5qm8-4grm",
-      "publishedAt": "2026-12-22T19:39:42Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "7c0bdcb9e62fc94fa6af",
-      "title": "OpenAM has remote code execution via XACML policy import",
-      "summary": "## Summary The XACML policy import endpoint (`/xacml/policies`) instantiates arbitrary classes from attacker-controlled XACML XML. `XACMLPrivilegeUtils.createDefaultObject()` calls `Class.forName(className).newInstance()`, where `className` is taken from the `DataType` attribute of ` ` elements in the imported policy, with no allowlist. The `instanceof` type check runs only *after* instantiation, so the target class's static initializer and constructor already execute. Any class on the OpenAM classpath with a no-argument constructor can be instantiated, enabling **remote code execution**. A related sink in the resource-attribute path (`ResourceAttributeUtil`) is reachable from the same import. ## Impact - Remote code execution via arbitrary class instantiation (static initializers / constructors run regardless of the later type check). - Exploitable by a realm administrator importing a crafted XACML policy — a privilege escalation to code execution on the OpenAM host. ## Affected / Fix",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-f4gj-9m66-8rcx",
-      "publishedAt": "2026-12-22T19:38:36Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "d8ff5d11f38fa379ac61",
-      "title": "OpenAM has SSRF in OIDC dynamic client registration",
-      "summary": "## Summary The OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/register`) fetches the client-supplied `sector_identifier_uri` without validating the URL's scheme, host, or address. This lets an attacker make the server issue an HTTP GET to an arbitrary URL — a **server-side request forgery (SSRF)**. When open dynamic client registration is enabled, it is exploitable **without authentication**; otherwise any holder of a valid access token can exploit it. ## Impact - SSRF to internal services and cloud metadata endpoints (e.g. `169.254.169.254`). - Internal network/port probing via a blind response/timing oracle. - `file://` reachability on the server host. ## Affected / Fix - Affects OpenAM releases up to and including **16.1.1**. - A fix is prepared for the next release: the `sector_identifier_uri` is validated before fetching (https-only, private/loopback/link-local addresses blocked), with a runtime toggle. ## Mitigation (before upgrading) - Disable OIDC dy",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-7c7p-4mff-c9vg",
-      "publishedAt": "2026-12-22T19:38:13Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
       "id": "485b3725f878d0a2ea3e",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
@@ -392,6 +452,56 @@
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
+      "id": "3d3bda28e2dd83fc21f5",
+      "title": "Amazon EC2 C9gd instances are now available in Europe (Stockholm)",
+      "summary": "Amazon Elastic Compute Cloud (Amazon EC2) C9gd instances are now available in the Europe (Stockholm) region. These instances are powered by AWS Graviton5 processors, the fifth generation of custom-designed CPUs, which deliver the best price performance for a broad range of workloads running on Amazon EC2. C9gd instances deliver up to 25% better compute performance than AWS Graviton4-based C8gd instances. They are up to 30% faster for databases, up to 35% faster for web applications, and up to 35% faster for machine learning. These instances are built on the sixth-generation AWS Nitro System and are the first to feature the Nitro Isolation Engine . The Isolation Engine uses formal verification to provide mathematical assurance that customer workloads are isolated from each other and from AWS operators, pioneering a new standard for mathematically proven cloud security. C9gd instances are ideal for compute-intensive workloads such as high-performance computing (HPC), batch processing, ga",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/",
+      "publishedAt": "2026-12-22T15:50:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "d3839ba57ff35583f9c5",
+      "title": "Amazon EC2 M8gd instances are now available in additional regions",
+      "summary": "Amazon Elastic Compute Cloud (Amazon EC2) M8gd instances with up to 11.4 TB of local NVMe-based SSD block-level storage are now available in Asia Pacific (Osaka) and Israel (Tel Aviv) AWS Regions. These instances are powered by AWS Graviton4 processors, delivering up to 30% better performance over Graviton3-based instances. They have up to 40% higher performance for I/O intensive database workloads, and up to 20% faster query results for I/O intensive real-time data analytics than comparable AWS Graviton3-based instances. These instances are built on the AWS Nitro System and are a great fit for applications that need access to high-speed, low latency local storage. Each instance is available in 12 different sizes. They provide up to 50 Gbps of network bandwidth and up to 40 Gbps of bandwidth to the Amazon Elastic Block Store (Amazon EBS). Additionally, customers can now adjust the network and Amazon EBS bandwidth on these instances by 25% using EC2 instance bandwidth weighting configur",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/m8gd-in-additional-regions/",
+      "publishedAt": "2026-12-22T15:47:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "763eb419ad596c9a8731",
+      "title": "Amazon EC2 M9gd instances are now available in Europe (Stockholm)",
+      "summary": "Amazon Elastic Compute Cloud (Amazon EC2) M9gd instances , powered by AWS Graviton5 processors, are now available in Europe (Stockholm) region. AWS Graviton5 processors are the fifth generation of custom-designed AWS processors, delivering the best price performance for general purpose workloads running on Amazon EC2 . M9gd instances offer local NVMe-based SSD block-level storage for customers that require high-speed, low-latency local storage, such as media processing, batch and log processing, and applications that need access to temporary storage including caches and scratch files. M9gd instances deliver up to 25% better compute performance compared to AWS Graviton4-based M8gd instances. They are up to 30% faster for databases, up to 35% faster for web applications, and up to 35% faster for machine learning. These instances are built on the sixth-generation AWS Nitro System and are the first to feature the Nitro Isolation Engine, harnessing formal verification to provide mathematica",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/",
+      "publishedAt": "2026-12-22T15:40:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "b5ba02e36a24c84118b2",
+      "title": "Amazon EC2 C8id instances now available in Europe (Ireland) and Europe (London)",
+      "summary": "Amazon EC2 C8id instances with up to 22.8 TB of local NVMe-based SSD block-level storage are now available in Europe (Ireland) and Europe (London). C8id instances offer 3 times more vCPUs, memory, and local storage compared to previous sixth-generation instances. These instances deliver up to 43% higher compute performance compared to previous sixth-generation C6id instances. They also deliver up to 46% higher performance for I/O intensive database workloads, and up to 30% faster query results for I/O intensive real-time data analytics compared to previous sixth-generation instances. C8id instances are ideal for compute-intensive workloads, including those that need access to high-speed, low-latency local storage like video encoding, image manipulation, and other forms of media processing. These instances offer Elastic Fabric Adapter (EFA) networking on 24xlarge, 48xlarge, metal-24xl, and metal-48xl sizes. Purchase these instances via Savings Plans, On-Demand instances, and Spot instan",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8id-instances-europe-regions/",
+      "publishedAt": "2026-12-22T15:37:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "c811145fc42567403052",
+      "title": "Amazon EC2 C8gd instances now available in Europe (Paris) Region",
+      "summary": "Amazon Elastic Compute Cloud (Amazon EC2) C8gd instances with up to 11.4 TB of local NVMe-based SSD block-level storage are now available in Europe (Paris) Region. These instances are powered by AWS Graviton4 processors, delivering up to 30% better performance over Graviton3-based instances. They have up to 40% higher performance for I/O intensive database workloads, and up to 20% faster query results for I/O intensive real-time data analytics than comparable AWS Graviton3-based instances. These instances are built on the AWS Nitro System and are a great fit for applications that need access to high-speed, low latency local storage. Each instance is available in 12 different sizes. They provide up to 50 Gbps of network bandwidth and up to 40 Gbps of bandwidth to the Amazon Elastic Block Store (Amazon EBS). Additionally, customers can now adjust the network and Amazon EBS bandwidth on these instances by 25% using EC2 instance bandwidth weighting configuration, providing greater flexibil",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8gd-instances-europe-paris/",
+      "publishedAt": "2026-12-22T15:34:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
       "id": "bcb138e2775990be6991",
       "title": "An update on OpenAI’s approach to safety cases",
       "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
@@ -420,6 +530,16 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/",
       "publishedAt": "2026-12-22T08:00:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
+    },
+    {
+      "id": "1f40147773cc8ea91210",
+      "title": "Amazon SES now supports hybrid post-quantum TLS key exchange",
+      "summary": "Amazon Simple Email Service (SES) now supports hybrid post-quantum key exchange using ML-KEM for TLS 1.3 connections to SES endpoints. This helps protect your email and API traffic against \"harvest now, decrypt later\" attacks, where encrypted traffic is recorded today and decrypted later, once sufficiently capable quantum computers become available. SES now negotiates hybrid post-quantum key exchange on its SES API endpoints, its SMTP interface for sending email, its email receiving endpoints, its feedback endpoints and Mail Manager ingress endpoints. Clients that support ML-KEM and have it enabled use it automatically, with no code or Amazon SES configuration changes required. Clients that don't offer ML-KEM keep connecting with classical key exchange. To use post-quantum key exchange, use an AWS SDK or SMTP client whose TLS library offers ML-KEM over TLS 1.3. Recent AWS SDKs and OpenSSL 3.5 and later do this by default. Post-quantum key exchange is available in all AWS commercial Reg",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/",
+      "publishedAt": "2026-12-22T08:00:00Z",
+      "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
       "id": "ce4b2d6a105f0710489a",
@@ -612,16 +732,6 @@
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
-      "id": "36dd4fb5509ae2c845d8",
-      "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on AWS",
-      "summary": "AWS now offers Claude Sonnet 5.6 and Claude Opus 5.6, the latest Claude models for everyday coding and professional work. Claude Opus 5.6 is the most intelligent Claude Opus model for complex coding and professional work. It can work for hours, understand large code bases, and create higher quality visual artifacts for work. Claude Sonnet 5.6 improves on Claude Sonnet 5.5 across coding, agentic, and professional tasks, helping teams building on Sonnet get higher quality output on everyday work. Claude Opus 5.6 improves on Claude Opus 5.5 across coding, knowledge work, building visual artifacts, and physical engineering. It takes on complex engineering work such as auditing large codebases and tracing outages to their root cause. Anthropic says improved vision and spatial awareness make Claude Opus 5.6 its strongest Claude Opus model for physical simulations and engineering, animated explainers, 3D development, and video creation. Claude Sonnet 5.6 is a better Sonnet for everyday work.",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-aws/",
-      "publishedAt": "2026-12-21T15:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
       "id": "73c4a70be09a06ebdc51",
       "title": "GPT-Ada is now in private preview for GitHub Copilot",
       "summary": "OpenAI's GPT-Ada is now available in private preview for GitHub Copilot for a limited group of customers. The post GPT-Ada is now in private preview for GitHub Copilot appeared first on The GitHub Blog .",
@@ -642,16 +752,6 @@
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
-      "id": "659ebdbf1a69a4933db3",
-      "title": "AWS Storage Gateway now supports LDAPS for Active Directory on S3 File Gateway",
-      "summary": "AWS Storage Gateway now supports LDAP over TLS (LDAPS) between Amazon S3 File Gateway and Microsoft Active Directory for SMB file shares. This encrypts directory traffic between your gateway and your domain controllers. Many organizations require LDAPS for all Active Directory connections as part of their security standards. S3 File Gateway trusts only domain controllers whose certificates are signed by a certificate authority (CA) you provide, and you can enforce LDAPS for all future domain joins. The gateway also sends a health notification 30 days before a CA certificate expires, so you can rotate certificates before connections are affected. To get started, provide your CA certificate bundle using the UpdateSMBLdapsSettings API . LDAPS requires domain controllers that serve LDAPS certificates and gateway software version 2.1.16 or later. LDAPS is available in all AWS Regions where S3 File Gateway is available. To learn more, see Using LDAPS in the Amazon S3 File Gateway User Guide,",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/storage-gateway-ldaps-s3-file-gateway/",
-      "publishedAt": "2026-12-21T13:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
       "id": "54dbed3434b0807885da",
       "title": "Code scanning webhook for completed SARIF uploads",
       "summary": "You can now tell when GitHub code scanning has finished processing a SARIF upload without polling the API. The code_scanning_analysis webhook sends a completed event when processing ends, whether it… The post Code scanning webhook for completed SARIF uploads appeared first on The GitHub Blog .",
@@ -659,26 +759,6 @@
       "source": "GitHub Changelog",
       "sourceUrl": "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
       "publishedAt": "2026-12-21T08:46:08Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "ea4a830dab637baa9c0d",
-      "title": "Amazon WorkSpaces Applications adds AWS PrivateLink for Windows Desktop OS",
-      "summary": "Amazon WorkSpaces Applications now supports AWS PrivateLink for Windows Desktop operating system (BYOL) workloads, enabling you to stream business-critical applications requiring Windows Desktop operating systems like Windows 11 while keeping all network traffic on the AWS network. Previously, for Windows Desktop OS workloads, organizations had to use public internet connections or complex VPN setups to access their WorkSpaces Applications. Now, with AWS PrivateLink support capabilities for Windows Desktop operating system through Bring Your Own License (BYOL) , you can deliver secure application streaming while leveraging your existing Windows Desktop licenses. This combination allows organizations to run applications that specifically require Microsoft Windows Desktop operating systems through WorkSpaces Applications, with private connectivity that eliminates exposure to the public internet. You can use interface VPC endpoints to keep streaming traffic between your Amazon VPC and Wor",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/",
-      "publishedAt": "2026-12-21T08:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "7c713bc97a0e6ecc74d2",
-      "title": "Amazon SQS now supports up to 100 message attributes",
-      "summary": "Amazon Simple Queue Service (Amazon SQS) now supports up to 100 message attributes per message, increased from 10, so you can attach richer metadata to messages sent to your standard and FIFO queues. Amazon Simple Notification Service (Amazon SNS) subscriptions that deliver to Amazon SQS queues with raw message delivery enabled also support up to 100 message attributes. Amazon SQS is a fully managed message queuing service that enables you to decouple and scale microservices, distributed systems, and serverless applications. Message attributes carry structured metadata, such as identifiers, routing information, and tracing data, alongside the message body, allowing consumers to act without parsing the payload. Platform teams running shared messaging for many applications and teams building multi-tenant applications often need more than 10 attributes per message. Previously, these customers had to encode multiple values into a single attribute or move metadata into the message body. You",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/",
-      "publishedAt": "2026-12-21T08:00:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
@@ -729,76 +809,6 @@
       "source": "Inside Java",
       "sourceUrl": "https://inside.java/2026/12/21/beyond-java-vector-api/",
       "publishedAt": "2026-12-21T00:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "3516ded12c12c1fc01e7",
-      "title": "AWS Control Tower AFT 1.25.0 adds AWS European Sovereign Cloud and security controls",
-      "summary": "AWS Control Tower Account Factory for Terraform (AFT) is now available in the AWS European Sovereign Cloud. AFT is an AWS solution that automates account provisioning and customization in AWS Control Tower environments using Terraform. Version 1.25.0 adds two capabilities to the organizations vending method, where AFT creates accounts through AWS Organizations. First, AFT can create a VPC in each new account using the Regions, CIDR range, number of Availability Zones, and subnets you configure. New accounts come with networking already set up. Second, AFT can vend accounts into controls-only OUs, meaning OUs that have controls enabled but no baseline. To improve supply-chain security, AFT adds two opt-in options that are off by default. AFT can verify the Terraform CLI against a SHA256 or SHA512 checksum, and it can enforce Terraform dependency lock files to keep provider versions consistent across AFT's account request and customization builds. AFT 1.25.0 is available in all AWS Regio",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-control-tower-aft/",
-      "publishedAt": "2026-12-18T22:43:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "46e81df3e962257b4d05",
-      "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
-      "summary": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren’t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address this, we are introducing Spanner code graph (SpannerCG), an open-source code-graph indexer and MCP tool. Based on benchmarks with large multi-file repositories, SpannerCG allows AI coding agents to use up to 50% fewer tokens and make up to 65% fewer tool calls. SpannerCG builds code graphs of your repositories on Spanner, providing agents with precise code navigation and impact analysis through deterministic search and graph traversals. It connects natively via Model Context Protocol (MCP) to tools like Claude Code, Google Antigravity, and OpenAI Codex, keeping your source files entirely in your environment while storing graph metadata in your private Spanner instance. Settin",
-      "category": "Cloud",
-      "source": "Google Cloud Blog",
-      "sourceUrl": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
-      "publishedAt": "2026-12-18T21:30:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "2ea718b04b8ac843ee62",
-      "title": "AWS Payment Cryptography now available in Asia Pacific (New Zealand)",
-      "summary": "AWS Payment Cryptography is now available in the Asia Pacific (New Zealand) Region, expanding the service's global footprint. Customers with latency-sensitive payment applications can now build, deploy, or migrate workloads in New Zealand without relying on cross-region support. The new Region also offers additional options for multi-region high availability alongside Asia Pacific (Sydney). AWS Payment Cryptography is a fully managed service that simplifies payment-specific cryptographic operations and key management for your cloud-hosted payment applications. The service scales elastically with your business and is assessed as compliant with PCI PIN and PCI P2PE requirements, removing the need to maintain dedicated payment HSM instances. Acquirers, payment facilitators, networks, switches, processors, and banks can now run payment cryptographic operations closer to their applications in New Zealand, while reducing reliance on auxiliary data centers that host dedicated payment HSMs. Cu",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-payment-cryptography-asia/",
-      "publishedAt": "2026-12-18T21:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "261292196a744ef90aef",
-      "title": "How 10 cybersecurity startups are turning autonomous defense into a growth engine",
-      "summary": "In modern business, speed is the ultimate differentiator. Across every sector, organizations are rapidly adopting agents, workflows, and dynamic cloud architectures to outpace competition. However, innovation can’t act as an enterprise growth engine without foundational, proactive security. When software iterates in near-real time and agents execute business logic autonomously, legacy security playbooks collapse, leaving organizations to face compounding structural risks and machine-speed attacks. When systems and networks are secure by design, cybersecurity can grow from a supporting function of innovation to a critical vertical that drives enterprise transformation. To support cybersecurity and business innovation, Google Cloud launched the Cyber Motion cohort to work closely with 10 emerging Israeli cybersecurity startups and scale the future of cloud defense. The agent supply chain and identity sprawl Traditional cybersecurity relies on a perimeter: scan periodically, rank vulnerab",
-      "category": "Cloud",
-      "source": "Google Cloud Blog",
-      "sourceUrl": "https://cloud.google.com/blog/topics/startups/how-10-cybersecurity-startups-are-turning-autonomous-defense-into-a-growth-engine/",
-      "publishedAt": "2026-12-18T20:30:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "15947e91eb646fc44847",
-      "title": "How our field engineers fixed production issues faster with real-time agent evaluation",
-      "summary": "Deploying a conversational agent is only part of preparing it for production. Once real users interact with a multi-step system, models can drift from brand guidelines, pass incorrect parameters to external tools or return answers that conflict with retrieved facts. Without continuous evaluation, teams might not discover those errors until customers report them. To identify those issues as they occur, our Google Cloud Consulting team built a real-time evaluation pipeline that records each conversation turn and scores it using an LLM-as-a-judge service on the Gemini platform. In this blog, we’ll share the workflow our team built, what worked, what didn’t, and what we learned. Our end-to-end evaluation workflow One thing was clear from the start: we didn’t want to make users wait while a second model graded each answer. So after each turn finishes, our app hands off a copy of the conversation to a messaging layer and moves on. The grading runs in the background, out of the user’s way. Ea",
-      "category": "Cloud",
-      "source": "Google Cloud Blog",
-      "sourceUrl": "https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/",
-      "publishedAt": "2026-12-18T20:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "1b0da5d19c422a2b0fdd",
-      "title": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering",
-      "summary": "Amazon Aurora DSQL now supports three-active multi-Region cluster peering. Each of the three peered Regions has its own endpoint and a full copy of your data, and applications in all three Regions read and write to one strongly consistent database. Until now, a multi-Region cluster had two peer Regions and a witness Region, which stores encrypted transaction logs but has no endpoint and no data access. A three-active cluster provides three Regional endpoints, so every Region in the cluster serves reads and writes. You choose the topology when you create a multi-Region cluster. Three-active multi-Region clusters are available in all AWS Regions where Aurora DSQL supports multi-Region clusters. To learn more, see Multi-Region cluster topologies in the Aurora DSQL User Guide.",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering/",
-      "publishedAt": "2026-12-18T19:32:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "dca4ad788d4726d0df31",
-      "title": "Amazon Aurora DSQL now supports PostgreSQL triggers",
-      "summary": "Amazon Aurora DSQL now supports PostgreSQL triggers. A trigger runs a function automatically when an INSERT, UPDATE, or DELETE changes a table or view. You can run a trigger before or after the operation, once for each modified row or once for each statement and use INSTEAD OF triggers on views. Triggers support WHEN conditions, UPDATE OF column lists, and transition tables, and constraint triggers can be deferred to the end of the transaction. You write trigger functions in PL/pgSQL, for example to record every status change on an orders table in an audit table. Triggers are available in all AWS Regions where Aurora DSQL is available, at no additional cost. To learn more, see Triggers in Aurora DSQL in the Aurora DSQL User Guide.",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-triggers/",
-      "publishedAt": "2026-12-18T19:23:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
@@ -1159,16 +1169,6 @@
       "source": "Google AI Blog",
       "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
       "publishedAt": "2026-12-15T17:30:00Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "3681d10be0013ba113fe",
-      "title": "How scientists really use AI, according to new data",
-      "summary": "Dark blue graphic with a glowing mesh of connected dots and the text “Google AI & Economy. AI in Science: Early insights.”",
-      "category": "AI",
-      "source": "Google AI Blog",
-      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
-      "publishedAt": "2026-12-15T15:00:00Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
