@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-23T22:42:55Z",
+  "fetchedAt": "2026-12-24T05:30:24Z",
   "articles": [
+    {
+      "id": "b6cf8bef552a2027137b",
+      "title": "Amazon ECS Service Connect now supports FIPS mode for service-to-service communication",
+      "summary": "Amazon Elastic Container Service (Amazon ECS) Service Connect now supports Federal Information Processing Standard (FIPS) mode on AWS Fargate, Amazon EC2, and Amazon ECS Managed Instances. If you have FIPS requirements, such as workloads subject to the Federal Risk and Authorization Management Program (FedRAMP), you can now use Service Connect to connect your services and encrypt the traffic between them using only FIPS-approved cipher suites. FIPS is a U.S. and Canadian government standard that specifies the security requirements for cryptographic modules that protect sensitive information. When your tasks use Service Connect TLS and run on FIPS-enabled compute, Amazon ECS automatically configures Service Connect to accept only FIPS-approved AES-GCM cipher suites. On Fargate, you turn on FIPS mode with the fargateFIPSMode account setting. On Managed Instances, you turn it on with the fipsEnabled setting when you create your capacity provider. On EC2, you turn on FIPS mode in the opera",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ecs-service-connect-fipsmode/",
+      "publishedAt": "2026-12-23T22:23:00Z",
+      "fetchedAt": "2026-12-24T05:30:24Z"
+    },
     {
       "id": "8ad782552624b9cb6a6d",
       "title": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
@@ -12,6 +22,16 @@
       "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
+      "id": "f0c964929710eeccb089",
+      "title": "Upgrade Bring Your Own License (BYOL) WorkSpaces in place",
+      "summary": "AWS announces in-place upgrades for Windows 11 Bring Your Own License (BYOL) WorkSpaces, so customers can move to a newer Windows version in place. Users keep their apps and data during the upgrade. The benefit for customers is a direct path to a current Windows release on the WorkSpaces they already run. Upgrades happen in place as new Windows versions arrive, keeping pace with Microsoft's release cadence. Users keep their apps and data during the upgrade, and user profiles and D: drive data are preserved so the work users have done stays with them. The in-place upgrade capability is available in all regions where Amazon WorkSpaces is available. For Windows 11 24H2 and later, you can use standard Microsoft-supported upgrade methods, such as Windows Update, SCCM, or an ISO. The legacy in-place process is optional. Customers who prefer it can still use it, for example to choose whether user profiles are restored to drive C or drive D after the upgrade. For details, see Upgrade Windows B",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/",
+      "publishedAt": "2026-12-23T20:37:00Z",
+      "fetchedAt": "2026-12-24T05:30:24Z"
+    },
+    {
       "id": "48247ad521faed858ae6",
       "title": "Novu: Environment-scoped API keys can read sibling-environment workflows",
       "summary": "### Summary An environment-scoped API key can read a workflow that belongs to a different environment in the same organization by passing that environment's id in a query parameter. The workflow read path checks only that the environment belongs to the caller's organization, and does not apply the environment-scope guard that the integrations endpoints enforce. So a Development key can read a Production workflow's full configuration. The 3.17.0 hardening added that guard to integrations, environment variables, and environments, but the workflows read and the environments diff were missed. Confirmed at runtime on 3.17.0. ### Details novu scopes an API key to a single environment. The intended control is `assertEnvironmentScopedAccess` at `apps/api/src/app/shared/utils/auth.utils.ts:10-25`, which throws Forbidden when an API-key caller targets a different `_environmentId`, with the message \"API key authentication is scoped to a single environment and cannot target a different `_environme",
@@ -20,6 +40,16 @@
       "sourceUrl": "https://github.com/advisories/GHSA-f37j-mqhm-fvh9",
       "publishedAt": "2026-12-23T19:16:05Z",
       "fetchedAt": "2026-12-23T22:42:55Z"
+    },
+    {
+      "id": "01cf51a8012da2f8086a",
+      "title": "Kubernetes v1.38: Per-Pod PID Limits in Alpha",
+      "summary": "Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their own process ID (PID) limits. This builds on the node-level PID limiting that has been available since Kubernetes 1.14, filling a gap that cluster operators and application developers have felt as workloads have grown more diverse. The problem: one limit fits all Kubernetes nodes have a finite number of process IDs to share among all Pods and system daemons. Since Kubernetes 1.14, cluster administrators can set a per-pod PID budget through the kubelet's podPidsLimit configuration, capping how many PIDs any single Pod can consume on a node. This protects the node from runaway processes and fork bombs. The node-level cap works well as a safety ceiling, but it has a limitation: it applies equally to every Pod on the node. Modern clusters often host a mix of workloads with very different PID requirements: Restricted workloads such as AI agent sandboxes or single-purpose microservices that run untrusted code and",
+      "category": "DevOps",
+      "source": "Kubernetes Blog",
+      "sourceUrl": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
+      "publishedAt": "2026-12-23T18:30:00Z",
+      "fetchedAt": "2026-12-24T05:30:24Z"
     },
     {
       "id": "f27bb58a807c3a035804",
@@ -72,6 +102,16 @@
       "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
+      "id": "51a55f59a1ebf7c0ec5c",
+      "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
+      "summary": "We're excited to announce that Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock with Europe (EU) geographic cross-Region inference. Customers with European data residency requirements, including those in financial services, healthcare, and the public sector, can now use these models at scale while keeping inference within Europe. Claude Fable 5.2 brings stronger coding, reasoning, and vision capabilities for demanding technical work. Claude Mythos 5.2 is the same underlying model, offered to organizations approved through Anthropic's Cyber and Life Sciences Verification Programs. Requests sent to the EU inference profiles are routed only to EU Regions, and global cross-Region inference remains available for workloads without residency requirements. See the Claude Fable 5.2 and Claude Mythos 5.2 model cards. For the most current information about model availability in each Region, see Regional availability by models in the Amazon Bedrock User Guide.",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/",
+      "publishedAt": "2026-12-23T16:00:00Z",
+      "fetchedAt": "2026-12-24T05:30:24Z"
+    },
+    {
       "id": "ae56a1ec839bfceebffb",
       "title": "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions",
       "summary": "AWS Systems Manager Quick Setup is now available in 15 additional AWS Regions: Africa (Cape Town), Asia Pacific (Hong Kong), Asia Pacific (Taipei), Asia Pacific (Hyderabad), Asia Pacific (Jakarta), Asia Pacific (Melbourne), Asia Pacific (Malaysia), Asia Pacific (New Zealand), Asia Pacific (Thailand), Canada West (Calgary), Europe (Zurich), Europe (Milan), Europe (Spain), Israel (Tel Aviv), and Mexico (Central). AWS Systems Manager Quick Setup simplifies the configuration of AWS services and resources by providing pre-built automation templates that help you deploy best practices across your AWS environment in minutes. With this launch, organizations operating in these AWS Regions can now leverage AWS Systems Manager Quick Setup to configure AWS services such as AWS Systems Manager, AWS Config, and AWS Resource Explorer across multiple accounts and AWS Regions simultaneously. This is particularly beneficial for enterprises with global operations that need to maintain consistent security",
@@ -90,6 +130,16 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening/",
       "publishedAt": "2026-12-23T00:49:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
+    },
+    {
+      "id": "4fab33da78714cc20d4d",
+      "title": "A Sonnet for Another Machine",
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "category": "AI",
+      "source": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "fetchedAt": "2026-12-24T05:30:24Z"
     },
     {
       "id": "7c825765ca7384c2b9af",
@@ -692,16 +742,6 @@
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
-      "id": "919b6a51973662e6a34a",
-      "title": "OpenAI Voyager program is now available to AWS customers in gated preview",
-      "summary": "Starting today, the Voyager program from OpenAI is available to AWS customers in gated preview. Voyager gives eligible organizations earlier access to the most advanced AI capabilities from OpenAI so they can explore new approaches to difficult problems that need frontier-level capability. Participant feedback helps OpenAI refine safeguards and shape what it develops next. GPT-Ada is the first Voyager program model available on Amazon Bedrock, and eligible organizations can use it with the AWS tools and controls they already rely on. Participation during the preview is limited, and all current participants have already been notified. Access to the Voyager program is managed by OpenAI and limited to specific applications. To learn more, read the OpenAI blog.",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
-      "publishedAt": "2026-12-21T16:06:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
       "id": "71e961dcc15b7cd5546b",
       "title": "70 of our most helpful tips and prompts of 2026",
       "summary": "Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.",
@@ -710,26 +750,6 @@
       "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
       "publishedAt": "2026-12-21T16:00:00Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "ce39d643ccf0fa946ab4",
-      "title": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock",
-      "summary": "Starting today, eligible customers can access Daybreak Red: GPT-6.2 Cyber from OpenAI on Amazon Bedrock. GPT-6.2 Cyber is a part of Daybreak, the cyber defense initiative from OpenAI that gives defenders governed access to frontier AI for cybersecurity work. Daybreak Red: GPT-6.2 Cyber is built for advanced security tasks. GPT-6.2 Cyber helps defenders determine which vulnerabilities can actually be exploited, so they can prioritize remediation. In OpenAI's November preview, GPT-6.2 Cyber outperformed GPT-6 Cyber on ExploitGym, a benchmark that measures real-world exploitability of known vulnerabilities. GPT-6.2 Cyber also improves at binary reverse engineering, helping researchers understand how a compiled program behaves when they cannot inspect its source code. The model is trained to respect the scope of a security review, following the researcher's defined limits on which systems it may test, including when another reachable service falls outside the authorized scope. The model ru",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
-      "publishedAt": "2026-12-21T16:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "b393d1a4a45b0e6100f7",
-      "title": "Amazon Connect Customer simplifies Cases APIs for faster integration",
-      "summary": "Amazon Connect Customer simplifies more than 20 Cases APIs, helping developers integrate Cases into custom agent workspaces and business applications with fewer API calls and less code. Developers can now refer to fields, templates, layouts, and case rules by name and to cases by reference ID, eliminating the need to first look up system-generated IDs. The GetCase API also returns all fields on a case by default, including their names and values. For example, developers building a custom agent workspace can use the same template name, “Billing Dispute,” to create cases across development, testing, and production environments without managing separate template IDs. Custom applications can display fields such as “Transaction Date” and “Disputed Amount” directly from the GetCase response without requiring developers to maintain mappings between field IDs and names. Existing integrations continue to work without changes. Cases is available in the following AWS Regions: US East (N. Virginia",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-simplifies-cases-apis",
-      "publishedAt": "2026-12-21T16:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
       "id": "73c4a70be09a06ebdc51",
@@ -1162,16 +1182,6 @@
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
-      "id": "d479c9a88cf521215d7c",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "summary": "Abstract 3D digital art featuring a complex composition of translucent frosted glass ribbons, blue molecular geometric lattice structures, thin gold rods, and smooth spheres arranged on a stone pedestal against a gradient blue background.",
-      "category": "AI",
-      "source": "Google AI Blog",
-      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-      "publishedAt": "2026-12-15T17:30:00Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
       "id": "7d1cdba7924a167df817",
       "title": "Joint Statement on sorona.xyz and Vulnerability Disclosures",
       "summary": "What Happened On December 10, we learned that a website called sorona.xyz was presenting itself as a channel for the disclosure of Kubernetes and etcd vulnerabilities and providing a bug bounty for those vulnerabilities. They were subsequently contacted and asked to delist both. The only authorized avenues for reporting a vulnerability in Kubernetes are via email to the Security Response Committee or through HackerOne . The only authorized avenue for reporting a vulnerability in etcd is via the Security Vulnerability Reporting form on GitHub. The Security Response Committee is the only CVE Numbering Authority (CNA) for both projects. The Problem The fundamental problem with Sorona’s program is lack of consent. To help someone, they have to want your help and participate with you in whatever you are doing. “Helping” someone without their consent is not helpful; it’s causing a problem. Project maintainers were not contacted by sorona.xyz prior to inclusion in their program. Furthermore,",
@@ -1579,16 +1589,6 @@
       "source": "Python Insider",
       "sourceUrl": "https://blog.python.org/2026/10/python-3151-3149-31317/",
       "publishedAt": "2026-10-21T00:00:00Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "4622528705e7449b29d9",
-      "title": "Why Is My Kubernetes Job Still Pending? Tracing Kueue Admission with Headlamp",
-      "summary": "You submit a Kubernetes Job and wait for its Pods to appear. A minute passes. Then another. The Job is still suspended, there are no application logs, and there may not even be a Pod to inspect. In a cluster managed by Kueue , this can be completely normal. Kueue may still be deciding whether the Job can use the requested resources. The useful question is not only “Why is the Pod pending?” It is first “Has Kueue admitted the Workload?” The Kueue plugin for Headlamp brings that investigation into the Headlamp UI. Instead of reconstructing the admission path from several commands and large YAML objects, you can begin with the Workload, read its condition message, and follow links through the LocalQueue, ClusterQueue, ResourceFlavor, and Cohort. This article follows that Headlamp-first path. The command line appears only in a short optional section for reproducing the example. Before you begin You need a Kubernetes cluster with Kueue installed , a Headlamp installation , and the 0.1.0-alp",
-      "category": "DevOps",
-      "source": "Kubernetes Blog",
-      "sourceUrl": "https://kubernetes.io/blog/2026/10/14/tracing-kueue-admission-with-headlamp/",
-      "publishedAt": "2026-10-14T18:35:00Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
