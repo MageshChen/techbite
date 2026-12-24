@@ -1,6 +1,36 @@
 {
-  "fetchedAt": "2026-12-24T13:32:17Z",
+  "fetchedAt": "2026-12-24T22:36:56Z",
   "articles": [
+    {
+      "id": "ca3e3b3700e6b093127f",
+      "title": "Amazon EC2 M8a instances now available in the Europe (London) Region",
+      "summary": "Starting today, general-purpose Amazon EC2 M8a instances are available in the AWS Europe (London) Region. M8a instances are powered by 5th Gen AMD EPYC processors (formerly code named Turin) with a maximum frequency of 4.5 GHz, deliver up to 30% higher performance, and up to 19% better price-performance compared to M7a instances. M8a instances deliver 45% more memory bandwidth compared to M7a instances, making these instances ideal for even latency sensitive workloads. M8a instances deliver even higher performance gains for specific workloads. M8a instances are up to 60% faster for GroovyJVM benchmark, and up to 39% faster for Cassandra benchmark compared to Amazon EC2 M7a instances. M8a instances are SAP-certified and offer 12 sizes including 2 bare metal sizes. This range of instance sizes allows customers to precisely match their workload requirements. M8a instances are built using the latest sixth generation AWS Nitro Cards and ideal for applications that benefit from high performa",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/",
+      "publishedAt": "2026-12-24T18:09:00Z",
+      "fetchedAt": "2026-12-24T22:36:56Z"
+    },
+    {
+      "id": "e20edaf650e929268a7b",
+      "title": "Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+      "summary": "Amazon Relational Database Service (Amazon RDS) for SQL Server now supports the latest Cumulative Updates (CU) and General Distribution Release (GDR) updates for Microsoft SQL Server. This release includes support for Microsoft SQL Server 2017 CU31+GDR KB5132746 (RDS version 14.00.3570.2.v1), SQL Server 2019 CU32+GDR KB5132745 (RDS version 15.00.4510.2.v1), SQL Server 2022 CU28 KB5125472 (RDS version 16.00.4325.4.v1) and SQL Server 2025 CU11 KB5129223 (RDS version 17.00.5065.9.v1). For additional information on the improvements and fixes included in these updates, see Microsoft documentation for KB5132746, KB5132745, KB5125472 and KB5129223. We recommend that you upgrade your Amazon RDS for SQL Server instances to apply these updates using Amazon RDS Management Console, or by using the AWS SDK or CLI. You can learn more about upgrading your database instance in the Amazon RDS SQL Server User Guide for upgrading your RDS Microsoft SQL Server DB engine .",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/",
+      "publishedAt": "2026-12-24T08:30:00Z",
+      "fetchedAt": "2026-12-24T22:36:56Z"
+    },
+    {
+      "id": "65dc5e2d194556a46adf",
+      "title": "Spring for Apache Kafka 4.2.1, 4.1.4, and 4.0.10 Available",
+      "summary": "On behalf of the team and everyone who contributed, I'm happy to announce that Spring for Apache Kafka 4.2.1 , 4.1.4 and 4.0.10 are available in Maven Central. All three releases contain bug fixes, a CVE fix and dependency upgrades. Note that 4.0.10 is the last OSS release of the 4.0.x generation . CVE fixed in these releases CVE-2026-59498: In Spring for Apache Kafka, listener denial of service via exponential-time classification of deeply nested exception causes ExceptionMatcher , used by DefaultErrorHandler and the other error handlers to decide whether a failed record should be retried, re-walked the rest of the cause chain for every cause it visited. With deeply nested causes and no classified type, the classification time doubled with each level, which could stall the consumer thread beyond max.poll.interval.ms and trigger repeated rebalances. The cause traversal is now linear. Applications that consume from topics an attacker can produce to, and whose listeners can raise excepti",
+      "category": "Spring",
+      "source": "Spring Blog",
+      "sourceUrl": "https://spring.io/blog/2026/12/24/spring-kafka-4",
+      "publishedAt": "2026-12-24T00:00:00Z",
+      "fetchedAt": "2026-12-24T22:36:56Z"
+    },
     {
       "id": "b6cf8bef552a2027137b",
       "title": "Amazon ECS Service Connect now supports FIPS mode for service-to-service communication",
@@ -719,26 +749,6 @@
       "source": "GitHub Changelog",
       "sourceUrl": "https://blog.github.com/changelog/2026-12-21-issue-timeline-preview-on-by-default-and-draft-issue-status/",
       "publishedAt": "2026-12-21T18:07:50Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "5cf89091d808cff20fcf",
-      "title": "What’s new in AI infrastructure and orchestration in December",
-      "summary": "In the final weeks of the year, the pace of Google Cloud’s AI infrastructure and orchestration news didn’t slow down one bit. Whether it was launching a million reinforcement learning sandboxes in under 28 seconds, scaling GKE clusters to 5,000 nodes on demand, or tightening agent governance, observability, and controls across the stack, we showed you concrete and actionable ways to implement AI workloads that deliver the performance, security, and authority that you need to bring them to production. Here’s everything we announced in December. Product, technology, and tools updates Agentic RL at million-sandbox scale: We expanded Agent Substrate on GKE for large-scale agentic reinforcement learning (RL) and evaluations, alongside the new open-source env-rl rollout stack. In burst benchmarks on a single standard GKE cluster, Agent Substrate launched 1 million concurrent sandboxes in under 28 seconds with zero failures — 1.9x faster than the nearest public benchmark — while a durable mul",
-      "category": "Cloud",
-      "source": "Google Cloud Blog",
-      "sourceUrl": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
-      "publishedAt": "2026-12-21T17:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "6a7a7c2d20ea1836565c",
-      "title": "Cloud CISO Perspectives: 3 cloud security lessons from 2026",
-      "summary": "Welcome to the second Cloud CISO Perspectives for December 2026. Today, Chris Betz looks back at how 2026 changed cybersecurity, and what that means for the year ahead. As with all Cloud CISO Perspectives, the contents of this newsletter are posted to the Google Cloud blog . If you’re reading this on the website and you’d like to receive the email version, you can subscribe here . aside_block ), ('btn_text', 'Visit the hub'), ('href', 'https://cloud.google.com/solutions/security/board-of-directors?utm_source=cgc-site&utm_medium=et&utm_campaign=FY26-Q2-GLOBAL-GCP39634-email-dl-dgcsm-CISOP-NL-177159&utm_content=-&utm_term=-'), ('image', None)])]> Three cloud security lessons from 2026 By Chris Betz, CISO, Google Cloud Chris Betz, CISO, Google Cloud This has been a demanding year for CISOs, cybersecurity professionals, and the organizations that rely on us. Heading into the holidays, we owe a special thank you to engineering and security teams who are defending all of us while attackers d",
-      "category": "Cloud",
-      "source": "Google Cloud Blog",
-      "sourceUrl": "https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-3-cloud-security-lessons-from-2026/",
-      "publishedAt": "2026-12-21T17:00:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
