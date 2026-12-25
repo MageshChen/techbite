@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-25T13:22:53Z",
+  "fetchedAt": "2026-12-25T22:37:54Z",
   "articles": [
+    {
+      "id": "4bf24697db00fc7b1cb7",
+      "title": "A Bootiful Podcast: Circle CI SVP Randy Shoup",
+      "summary": "Hi, Spring fans! Happy holidays! If you want to see why the basics of software delivery matter more than ever, this conversation with Randy Schoup connects decades of distributed systems, architecture, and culture to the realities of AI-assisted development today. From Xerox PARC, FPGAs, and sharding at eBay to continuous delivery, trunk-based development, and the latest CircleCI data showing top teams moving 10x to 100x faster than the median, it’s packed with hard-won insights you can use. Read, watch, or listen to discover how small, disciplined practices can unlock major change - and then dive in now. #continuousdelivery #agents #ai #microservices #cloudnative",
+      "category": "Spring",
+      "source": "Spring Blog",
+      "sourceUrl": "https://spring.io/blog/2026/12/25/a-bootiful-podcast-randy-shoup",
+      "publishedAt": "2026-12-25T00:00:00Z",
+      "fetchedAt": "2026-12-25T22:37:54Z"
+    },
     {
       "id": "ca3e3b3700e6b093127f",
       "title": "Amazon EC2 M8a instances now available in the Europe (London) Region",
