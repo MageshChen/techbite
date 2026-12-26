@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-26T05:15:01Z",
+  "fetchedAt": "2026-12-26T12:41:50Z",
   "articles": [
+    {
+      "id": "3744e2e4b8c2d0990d98",
+      "title": "What’s happening with Project Amber?",
+      "summary": "An exploration of five experimental Java language features for deconstruction, reconstruction, patterns, and conversion.",
+      "category": "Java",
+      "source": "Inside Java",
+      "sourceUrl": "https://inside.java/2026/12/26/project-amber-whats-happening/",
+      "publishedAt": "2026-12-26T00:00:00Z",
+      "fetchedAt": "2026-12-26T12:41:50Z"
+    },
     {
       "id": "4bf24697db00fc7b1cb7",
       "title": "A Bootiful Podcast: Circle CI SVP Randy Shoup",
