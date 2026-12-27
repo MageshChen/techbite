@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-27T12:53:40Z",
+  "fetchedAt": "2026-12-27T21:59:09Z",
   "articles": [
+    {
+      "id": "8dea521fff24edcb2da5",
+      "title": "Modernising speed.python.org",
+      "summary": "What happened to the benchmark results on the Python Speed Center homepage?",
+      "category": "Python",
+      "source": "Python Insider",
+      "sourceUrl": "https://blog.python.org/2026/12/spe-refresh/",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "fetchedAt": "2026-12-27T21:59:09Z"
+    },
     {
       "id": "3744e2e4b8c2d0990d98",
       "title": "What’s happening with Project Amber?",
@@ -1969,16 +1979,6 @@
       "source": "Python Insider",
       "sourceUrl": "https://blog.python.org/2026/08/python-3150-rc1/",
       "publishedAt": "2026-08-04T00:00:00Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "a68b9d61a5a9a5e1268e",
-      "title": "Get Ready: 2026 Python Packaging Council Nominations Opening Soon!",
-      "summary": "The inaugural Python Packaging Council election nomination period opens on Tuesday, July 28th, 2:00 pm UTC and closes on Tuesday, August 11th, 2:00 pm UTC.",
-      "category": "Python",
-      "source": "Python Insider",
-      "sourceUrl": "https://blog.python.org/2026/07/2026-packaging-council-nominations/",
-      "publishedAt": "2026-07-23T00:00:00Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
