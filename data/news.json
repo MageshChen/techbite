@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T01:37:09Z",
+  "fetchedAt": "2026-12-29T14:45:42Z",
   "articles": [
     {
       "id": "1665c8f33717611d57ac",
@@ -210,6 +210,36 @@
       "sourceUrl": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
       "publishedAt": "2026-12-28T08:00:00Z",
       "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "dbc8f9f48ba4e72559d9",
+      "title": "CVE-2026-155261: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+      "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "fetchedAt": "2026-12-29T14:45:42Z"
+    },
+    {
+      "id": "a2fa8fbec07ef3e30a3a",
+      "title": "CVE-2026-152654: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "fetchedAt": "2026-12-29T14:45:42Z"
+    },
+    {
+      "id": "674d14e64a2fc0504b0f",
+      "title": "CVE-2026-139968: Six Apart Movable Type Code Injection Vulnerability",
+      "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "fetchedAt": "2026-12-29T14:45:42Z"
     },
     {
       "id": "8dea521fff24edcb2da5",
@@ -489,36 +519,6 @@
       "source": "GitHub Security Advisories",
       "sourceUrl": "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw",
       "publishedAt": "2026-12-22T22:45:48Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "1f41f6ccaa2906f125af",
-      "title": "OpenClaw : Cron tool could accept mixed-case command payloads",
-      "summary": "### Summary Cron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job. This advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Direct CLI and authorized Gateway scheduling surfaces remain trusted operator controls. ### Impact An actor able to steer a tool-enabled agent could create a persistent cron job that executed attacker-selected commands with the OpenClaw process user's privileges. Practical impact includes access to host files, credentials, and scheduled service availability. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, remove the `cron` tool from agents exposed to lower-trust content and inspect scheduled jobs for command payloads.",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
-      "publishedAt": "2026-12-22T22:45:16Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "f99399446fc5264161ef",
-      "title": "OpenClaw : message.action could trust spoofed requester provenance",
-      "summary": "### Summary `message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender's identifier to channel authorization checks. This advisory is scoped to Gateway authentication modes that honor caller identity and narrower operator scopes. Shared-secret token and password callers are full trusted operators under OpenClaw's security model. ### Impact A write-scoped caller could invoke a channel action under spoofed requester identity and reach operations that the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, action, and target account permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, restrict `message.action` access to administrators in identity-bearing deployments and disable sensitive channel actions that rely on requeste",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4",
-      "publishedAt": "2026-12-22T22:44:44Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "11ce003449f360a91313",
-      "title": "OpenClaw: Trusted-host DNS checks could admit unspecified addresses",
-      "summary": "### Summary Trusted-host DNS checks could admit unspecified addresses. In affected versions, a trusted hostname that resolved to `0.0.0.0` or `::` could connect to a loopback service despite OpenClaw's SSRF destination checks. This advisory is scoped to fetches that use the trusted-host DNS recheck. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed. ### Impact When an attacker could influence DNS for an allowed hostname, a guarded fetch could reach a service bound only to loopback and disclose its response. Practical impact depends on the reachable service and the data it returns. ### Patched Versions The first stable patched version is `2026.8.1`. ### Mitigations upgrade to `openclaw@2026.8.1` or later. Before upgrading, avoid trusting hostnames whose DNS answers are outside the operator's co",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-72p2-79fg-pvph",
-      "publishedAt": "2026-12-22T22:44:16Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
