@@ -1,155 +1,365 @@
 {
-  "fetchedAt": "2026-12-29T14:45:42Z",
+  "fetchedAt": "2026-12-29T23:17:16Z",
   "articles": [
     {
-      "id": "1665c8f33717611d57ac",
-      "title": "Forge: Restrictions of an issuer in the CA store are not enforced by verifyCertificateChain()",
-      "summary": "### Summary `pki.verifyCertificateChain()` ignored the basicConstraints and keyUsage extensions of a certificate in the CA store if it issued the last certificate of a chain and was not in the chain itself. Certificates issued by a certificate that is not a CA, or below a CA whose pathLenConstraint was exceeded, were accepted. Fixed in node-forge 1.5.0. ### Details The checks for CA certificates were only applied to certificates in the chain. A TLS peer normally doesn't send the root certificate, and can also leave out any other certificate that is in the CA store of the application. If the same certificate was sent, the chain was rejected. RFC 5280, section 6.2, leaves it to the implementation which information in a trust anchor certificate is used. node-forge already applied its name constraints. OpenSSL and Node.js apply these checks to trust anchors too. With the fix, such an issuer is rejected if its basicConstraints extension doesn't have the cA flag, if its keyUsage extension do",
+      "id": "235c730129a6b9e6da44",
+      "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
+      "summary": "### Summary Bun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources. Bun 1.4.4 updates brotli to 1.2.1, which contains the fix. This is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes on October 21, 2026. ### Details The bug is in the brotli decoder. Affected versions of brotli are 1.0.3 to 1.2.0, except the fixed releases 1.0.10 and 1.1.1. Bun 1.4.3 bundles brotli 1.2.0. These Bun APIs pass data to the decoder: - `fetch`. It sends `Accept-Encoding: gzip, deflate, br, zstd` by default and decodes a response with `Content-Encoding: br` automatically. A server that an application connects to can therefore send data to the decoder. - `node:zlib`, including `brotliDecompress`, `bro",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-j9p8-jr9h-jf4f",
-      "publishedAt": "2026-12-28T21:49:22Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
+      "publishedAt": "2026-12-29T23:16:53Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "10d4742cf0ba3dda1ae5",
-      "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
-      "summary": "### Summary The default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0. ### Details Name constraints apply to the CN only if a certificate has no DNS names in subjectAltName. `pki.verifyCertificateChain()` follows this rule, like OpenSSL. The default `verify` callback of `forge.http.createClient()`, which `forge.xhr` uses too, didn't. A certificate with the CN `victim.example` and the DNS name `x.attacker.example`, issued by a CA that is constrained to `x.attacker.example`, was valid and accepted for `https://victim.example`. The `forge.tls` client example in the README had the same check. Applications that copied it are affected in the same way. With the fix, the host is compared with the DNS names in subjectAltName, with support for wildcards, and with the CN only if",
+      "id": "4364ee051abc48fdac39",
+      "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
+      "summary": "The regular expression patterns used to recognize the `Naver` InApp browser and `Archos` devices can take a very long time to process certain specially crafted User-Agent strings, which can keep a server busy for a long time. Only server-side use of UAParser.js is affected, and the impact is availability only. When UAParser.js runs in a browser, an attacker can only slow down their own page. The fixes are in these commits: - https://github.com/faisalman/ua-parser-js/commit/40a3b94f5e751c16ab5683c31fd0ca0df7e6e6a3 - https://github.com/faisalman/ua-parser-js/commit/66ec1c94fc77926a3c850671def8b5dcbea3576d Please upgrade to one of these versions: - `0.7.42` - `1.0.42` - `2.0.11`",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
-      "publishedAt": "2026-12-28T21:48:26Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-xmcr-vgrj-vxj8",
+      "publishedAt": "2026-12-29T23:15:30Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "ffd1b85041357bac5b5c",
-      "title": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
-      "summary": "### Summary `util.decode64()` decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6. ### Details `util.decode64()`, which is also used for PEM, didn't check for a \"=\" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers use the whole character. If a certificate has an explicit `cA` value of FALSE in its basicConstraints extension at a suitable position, it could be read as TRUE. `pki.verifyCertificateChain()` then accepted certificates that were issued with the key of that certificate. The modulus of a public key and the signature value could also be read differently. With the fix, the result is always a",
+      "id": "5a30ddb4fc1281c0cdcf",
+      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
+      "summary": "### Summary The OpenTelemetry Go OTLP exporters can place a string containing invalid UTF-8 into a protobuf string field. Protobuf marshaling then rejects the entire export request. In a reproduced trace configuration, an unauthenticated HTTP request supplies the malformed string through its `User-Agent` header. When the resulting span shares a batch with spans from other requests, none of the spans in that batch reach the collector. Repeated malformed requests can cause continuing trace loss while the application continues serving requests. ### Affected configuration and attacker capability The reporter reproduced this with `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` v0.72.0, OpenTelemetry Go SDK and OTLP/HTTP trace exporter v1.47.0, and a `BatchSpanProcessor`. The HTTP endpoint accepted requests without authentication. The attacker controls request metadata bytes, such as `User-Agent`; they need no collector credentials, application account, or cooperation from an",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
-      "publishedAt": "2026-12-28T21:29:37Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-49pp-h3pg-v763",
+      "publishedAt": "2026-12-29T23:14:59Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "ebd08584b8726cca1e0f",
-      "title": "Forge: X.509 name constraints bypass via multi-valued RDNs in directory names",
-      "summary": "### Summary `pki.verifyCertificateChain()` compared directory names with name constraints without the boundaries of their relative distinguished names (RDNs). A certificate with a name outside of a permitted subtree, or inside of an excluded one, could be accepted. Fixed in node-forge 1.4.6. ### Details An RDN can have more than one attribute, such as `O=Good+OU=Evil`. The attributes of all RDNs were compared as one list. RFC 5280, section 7.1, requires that two matching RDNs have the same attributes, in any order. - With a permitted subtree of `O=Good`, the subject `O=Good+OU=Evil` was accepted. - With an excluded subtree of `O=Evil+OU=X`, a subject with the same attributes in another order was accepted. With the fix, names are compared by RDN. For excluded subtrees, an RDN with additional attributes also matches, as before. ### Patches Fixed in node-forge 1.4.6. ### Workarounds None. ### Proof of concept See Details. Regression tests are in tests/unit/x509.js (\"directoryNames with mu",
+      "id": "3cf78d6c418dcf24d5f8",
+      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
+      "summary": "## Summary A retryable OTLP response can make the exporter retry loop bypass `RetryConfig.MaxElapsedTime`. In current HTTP exporter releases, a parseable `Retry-After` value of at least 9,223,372,037 seconds, or a sufficiently distant HTTP date, becomes `math.MaxInt64` as a `time.Duration`. The loop checks `elapsed + throttle > maxElapsedTime`; that addition overflows, so it starts an effectively 292-year wait instead of rejecting a delay beyond the retry budget. With OpenTelemetry Go v1.47.0's HTTP exporters, a synchronous trace export without a caller deadline can therefore block `span.End()` after one crafted response. This is a conditional availability issue in the SDK and its host application, not a vulnerability reachable through arbitrary telemetry input. ## Affected component and configuration The affected released Go module paths below all start with `go.opentelemetry.io/otel/exporters/otlp/`. The first affected version is the first published version in which a collector-contr",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-cr65-7wx4-q5vw",
-      "publishedAt": "2026-12-28T21:28:48Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-fjhj-hvgg-j937",
+      "publishedAt": "2026-12-29T23:13:48Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "5808085e73d5b33b3411",
-      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
-      "summary": "### Problem Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form. If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be **actively exploited**. ### Solution Update to TYPO3 version 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS or 14.3.12 LTS that fix the problem described. Installations are advise",
+      "id": "a8db7dfbb63d972e8481",
+      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
+      "summary": "## Summary During OTLP exporter configuration, malformed header settings can place credentials in diagnostic output. In `otlploggrpc` and `otlploghttp`, one malformed entry in `OTEL_EXPORTER_OTLP_HEADERS` or `OTEL_EXPORTER_OTLP_LOGS_HEADERS` causes an error containing the **entire raw header setting**, including otherwise valid credential headers. The default OpenTelemetry error handler writes that error to stderr. The metric and trace exporters report the malformed entry or value, rather than the complete setting. ## Affected components and configuration The affected Go modules have the prefix `go.opentelemetry.io/otel/exporters/otlp/`. The affected released versions are: | Module suffix | Affected versions | | --- | --- | | `otlplog/otlploggrpc` | `0.5.0` through `0.23.0` | | `otlplog/otlploghttp` | `0.2.0-alpha` through `0.23.0` | | `otlpmetric/otlpmetricgrpc`, `otlpmetric/otlpmetrichttp` | `0.34.0` through `1.47.0` | | `otlptrace/otlptracegrpc`, `otlptrace/otlptracehttp` | `1.11.2`",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
-      "publishedAt": "2026-12-28T21:27:59Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-g3pw-h497-xqr9",
+      "publishedAt": "2026-12-29T23:12:04Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "b4ff5b3741eb1cf587b5",
-      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
-      "summary": "### Impact When the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or Saxon-PE or",
+      "id": "c62b8dfc52d2e13f941b",
+      "title": "HTML Minifier: Cross-site scripting via decoded CSS escapes in minified `style` elements",
+      "summary": "### Summary With `minifyCSS` enabled (including the comprehensive preset and the CLI’s `--zero` mode), CSS escapes in strings and `url()` values are decoded by Lightning CSS and the result is written back into `style` elements unchecked. CSS that spells ` ` only through escapes (e.g., `\\3c /style>`) ends the element early after minification, letting following text be parsed as markup. In inline SVG, decoded ` < ` is written as markup, and with `minifySVG` the style sheet can be wrapped in a CDATA section that an escaped or HTML-escaped `]]>` closes. ### Impact Cross-site scripting where pages place untrusted values into CSS inside `style` elements (e.g., via a template engine’s CSS escaping) and are minified with `minifyCSS`. Default options and the conservative preset are not affected. ### Patches Fixed in html-minifier 5.5.1 (html-minifier-next 9.1.3). ### Workarounds Disable `minifyCSS`, or don’t place untrusted values in `style` elements. ### Credit Chris Purcell (L3Digital LLC), f",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
-      "publishedAt": "2026-12-28T20:30:37Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-82cr-xv6r-xmmx",
+      "publishedAt": "2026-12-29T23:10:45Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "d13e21a5a6ce3cc2c779",
-      "title": "Forge: Certificates can be issued for a different name if a name has characters above 0xFF",
-      "summary": "### Summary If a subject, issuer or alternative name had a character above 0xFF, node-forge wrote only the low byte of that character to a certificate. For example, a certificate for \"adm\\u0169n\" was issued for \"admin\". Fixed in node-forge 1.4.6. ### Details `cert.setSubject()` and `cert.setIssuer()` write a value without a `valueTagClass` as a PrintableString, with one byte per character. The value was not checked, so the high bits of a character above 0xFF were lost. The same applied to DNS names, e-mail addresses and URIs in the subjectAltName, issuerAltName and cRLDistributionPoints extensions. Depending on the position of the character, the signature of the certificate was valid for the changed name. With the fix, subject and issuer values with such characters are written as UTF8Strings. In alternative names, they are encoded as UTF-8. These names never become other ASCII names. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Reject names with characters above 0xFF, or set",
+      "id": "aaeaa92a2300a3c44622",
+      "title": "node-tar ignores the ustar path prefix when the version field isn't '00', unlike GNU tar and Python",
+      "summary": "## Summary node-tar joins the 155-byte ustar `prefix` field onto the entry name only when the magic+version bytes exactly equal `ustar\\0` + ASCII `00`. A version field of two NUL bytes (`ustar\\0\\0\\0`) — which GNU tar 1.35 and Python `tarfile` both accept as valid ustar and for which they both honor the prefix — causes node-tar to skip the entire prefix-join block, so the path becomes just the short `name` and the attacker-controlled 155-byte prefix (which can carry directory components or `../` traversal) is silently dropped. All three parsers read the archive cleanly; node-tar is the lone outlier against BOTH references. ## Root Cause `src/header.ts:154`: `if (decodeUtf8(buf, off + 257, off + 265) === 'ustar\\u000000')` gates the prefix-join block (header.ts:173-181) on an exact magic+version match. For version bytes `\\0\\0` the string is `'ustar\\0'` which is not equal to the required `'ustar\\u000000'`, so the prefix is never joined. The checksum still validates (version bytes are insid",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-v27q-xm59-5w47",
-      "publishedAt": "2026-12-28T20:08:10Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-8282-h5g3-523j",
+      "publishedAt": "2026-12-29T23:09:30Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "cda853b7a7fea8613151",
-      "title": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
-      "summary": "### Summary A client that can reach the relay port can stop the relay process without signing in, ending every session on it. ### Impact Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an `'error'` event with no listener into an uncaught exception. The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication. The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated. The `tapflow` CLI runs this relay (`tapflow start`, `tapflow relay start`), and so does the Docker image. A related crash through malformed WebSocket frames, fixed",
+      "id": "c74291ddac89c9d6a81a",
+      "title": "node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfile",
+      "summary": "## Summary node-tar aborts only when a GNU long-name/long-link entry follows a PAX header (the direction fixed in commit `e14c074`). The symmetric order — a GNU `L`/`K` entry *then* a PAX `x` header for the same entry — is not guarded. node-tar prefers the PAX value (agreeing with GNU tar), but Python `tarfile` (3.13/3.14) prefers the GNU-long value, producing a clean entry-name and symlink-linkpath differential. The maintainer's own `e14c074` commit message asserts \"a PAX header after a GNU long name is read, because all the programs agree on it\" — empirically false on Python 3.14. ## Root Cause `src/parser.ts:402` aborts only when `this.#ex && type.startsWith('NextFile')` (PAX-then-GNU). For the GNU-then-PAX order the `x` header is consumed with `type === 'ExtendedHeader'`, so the guard is skipped. At `parser.ts:329-333`, `ex.path ??= longPath` / `ex.linkpath ??= longLinkpath` leave the already-set PAX value winning (`??=` does not overwrite). ## Impact Interpretation differential (C",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
-      "publishedAt": "2026-12-28T19:09:33Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-844h-fxvq-x544",
+      "publishedAt": "2026-12-29T23:08:20Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "ce50c5f02d41879415fd",
-      "title": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
-      "summary": "### Vendor advisory **Fixed in python-arango-async 1.2.4.** Affected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4). ### Details `StandardCollection._build_filter_conditions` in `arangoasync/collection.py` writes each key of the caller's `filters` dict into the AQL query text: ```python for k, v in filters.items(): field = k if \".\" in k else f\"`{k}`\" conditions.append(f\"doc.{field} == {self.serializer.dumps(v)}\") ``` A backtick inside a key closes the quoted identifier, and the rest of the key is parsed as AQL. An application that passes untrusted input as a filter field name lets that input rewrite the `FILTER`, which can return every document of the collection (`find`) or update, replace or delete every document (`update_match`, `replace_match`, `delete_match`) with the permissions of the application's database user. At 1.2.4 every field name is passed as a bind parameter (`doc[@",
+      "id": "8f315225352475b27f9f",
+      "title": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
+      "summary": "## Summary When a ustar header declares typeflag `0` (regular file) but has a name ending in `/`, node-tar reclassifies it to a Directory and then force-zeros its size, discarding the non-zero native ustar size field. The parser then interprets the bytes the header declared as its body as the NEXT header blocks, surfacing entries that both GNU tar and Python `tarfile` hide. Because npm extracts packages with node-tar, a supply-chain audit scanner built on GNU tar or Python sees a benign archive while `npm install` (node-tar) extracts the smuggled files. ## Root Cause In `src/header.ts`: - Lines 140-141: `if (this.#type === '0' && this.path.slice(-1) === '/') { this.#type = '5' }` coerces a trailing-slash regular file to Directory. - Lines 149-151: `if (this.#type === '5') { this.size = 0 }` force-zeros the size, discarding the native ustar size field. The abort guard in `src/parser.ts:361-366` — `(size && noBodyTypes.has(type)) || (type === 'Directory' && ex?.size)` — only fires on a *",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-x376-cmxx-85c7",
-      "publishedAt": "2026-12-28T19:07:13Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-p4w4-63wp-74wq",
+      "publishedAt": "2026-12-29T23:01:11Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "d00676056166f7bd2f71",
-      "title": "MantisBT: Authorization bypass in mc_issue_note_update due to boolean coercion of Integer threshold",
-      "summary": "The mc_issue_note_update() function in the SOAP API has a broken authorization check. The code retrieves _bugnote_user_edit_threshold_ using config_get() as an integer, then uses it in a boolean context with `!$t_user_can_update_own_bugnote`, which always evaluates to false so the access denial condition never triggers. This is similar to CVE-2026-42070 (GHSA-pq86-j2c2-47f6). ### Impact Any authenticated user can edit their own bugnotes through the SOAP API, regardless of the _bugnote_user_edit_threshold_ configuration. ### Patches - https://github.com/mantisbt/mantisbt/commit/b7cd66ce0f866ef330dc69d1932c8351a719dd1f ### Workarounds None ### Credits MantisBT thanks the following security researchers for discovering and responsibly reporting the issue: - Vishal Shukla (@shukla304) - Psalms Christopher Matovu (@byteoverride) - Michael Holmquist (@mtholmquist)",
+      "id": "e5baa9458b99d21846c7",
+      "title": "node-tar: Oversized PAX header is silently ignored, causing a parser differential that hides archive entries from other tar implementations",
+      "summary": "### Summary When a PAX extended header (`x`) is larger than `maxMetaEntrySize` (1 MiB by default), node-tar silently ignores it and continues. If that header carried a `size` record for the next entry, node-tar uses the ustar `size` field instead, so it frames the archive differently from GNU tar and Python `tarfile`. Bytes that those tools treat as the *content* of one file are parsed by node-tar as *additional archive entries* and extracted. The result is a tarball whose contents differ depending on the tool that reads it: a reviewer or scanner using GNU tar / Python sees a harmless package, while `npm install` (which uses node-tar) writes different files, including replacements for files that appeared earlier in the archive. This still reproduces on tar 8.0.3 (latest) and on tar 7.5.22 as bundled in npm 11.19.1. It looks related to GHSA-qv2w-fc3h-pm27 / GHSA-vmf3-w455-68vh / GHSA-p96f-8xj2-g85p, but those fixes do not cover this case. ### Details - `maxMetaEntrySize` defaults to 1 M",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-6x7h-hm8p-xch9",
-      "publishedAt": "2026-12-28T19:06:08Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-5mp5-f8vr-fwgg",
+      "publishedAt": "2026-12-29T22:58:20Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "32d81c11d51a3de53b00",
-      "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
-      "summary": "### Summary A low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public. Hidden parent notes are also copied into the child issue, creating additional metadata leakage through child-issue history, even though the copied private note remains hidden. ### Details file_copy_attachments() function copies every row from the *bug_file* table belonging to the source issue, and re-inserts each row without the bugnote_id column. This is a distinct code path from CVE-2026-42071 (Issue [#36985](https://mantisbt.org/bugs/view.php?id=36985), [GHSA-pw5x-2mf9-3xc8](https://github.com/mantisbt/mantisbt/security/advisories/GHSA-pw5x-2mf9-3xc8)). ### Proof of concept 1. Fresh MantisBT 2.28.4 with default configuration. 2. Create users: * _attacker_ = REPORTER member of project P; * _victim_dev_ = DEVELOPER; * _victim_viewer_ = VIEWER.",
+      "id": "b9d2101d98fc14e6ba1b",
+      "title": "node-tar: After a header the parser refuses, its body is read as headers and its PAX fields go to the next entry",
+      "summary": "### Summary The README says that the parser reads archives in the same way as GNU tar and bsdtar, \"Thus an archive cannot show different entries to this package than to GNU tar or bsdtar\" (README.md, \"What extract() does\"). There is one exception in the code. When the parser refuses a header as TAR_ENTRY_INVALID (\"linkpath forbidden\" or \"linkpath required\"), it moves on by one 512-byte block. The size in that header is not used to skip the body, so the body is read as more headers. The pending PAX and GNU long name fields of the refused header are also not cleared, so they apply to the next header that is valid. GNU tar 1.35, bsdtar 3.7.2 and Python tarfile all read these headers as normal entries. On the same archives, list(), extract() and extractSync() of tar 8.0.2 show and write other entries. That includes an entry that the three other programs do not list. tar 7.5.15 does the same on every row. ### Classification - Type: interpretation conflict between tar readers. The parser fra",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf",
-      "publishedAt": "2026-12-28T19:05:10Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-qm2x-gh7j-rqqf",
+      "publishedAt": "2026-12-29T22:58:02Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "0121677dd54599ffd2ee",
-      "title": "MantisBT: Unauthorized attachments deletion by owner without access to the Issue",
-      "summary": "Because of incorrect access checks, when *$g_allow_delete_own_attachments* configuration is ON, an attachment's owner (i.e. the user who uploaded it) is able to delete their file, even after having lost access to the parent Issue (e.g. if it has been made private or moved to another project). The vulnerability exists in the SOAP API's via the **mc_issue_attachment_delete** endpoint, as well as in the Web UI using crafted requests to **bug_file_delete.php**. REST API is not affected. ### Impact Data loss; actual impact depends on the importance of the attachment being deleted. ### Patches - https://github.com/mantisbt/mantisbt/commit/0b504b0a939e04427130a3d5ba9e07892db04432 ### Workarounds Set `$g_allow_delete_own_attachments = OFF;` in config_inc.php. ### Credits MantisBT thanks Vishal Shukla (@shukla304) and [360 Alpha Lab](https://github.com/360AlphaLab) for discovering and responsibly reporting the issue.",
+      "id": "8cedbc86edd024b80a56",
+      "title": "WooCommerce: Blind SQL Injection in Authenticated Webhook Search API",
+      "summary": "### Impact This vulnerability impacts all WooCommerce sites running 3.3.0 or later of the WooCommerce plugin. Malicious actors (already) having admin access, or API keys to the WooCommerce site can exploit vulnerable endpoints of `/wp-json/wc/v3/webhooks`, `/wp-json/wc/v2/webhooks` and other webhook listing API. Read-only SQL queries can be executed using this exploit, while data will not be returned, by carefully crafting `search` parameter information can be disclosed using timing and related attacks. ### Patches ```diff diff --git a/includes/data-stores/class-wc-webhook-data-store.php b/includes/data-stores/class-wc-webhook-data-store.php index 7feed6e4cc..0815e28fe0 100644 --- a/includes/data-stores/class-wc-webhook-data-store.php +++ b/includes/data-stores/class-wc-webhook-data-store.php @@ -277,7 +277,7 @@ class WC_Webhook_Data_Store implements WC_Webhook_Data_Store_Interface { $limit = -1 < $args['limit'] ? $wpdb->prepare( 'LIMIT %d', $args['limit'] ) : ''; $offset = 0 < $args['",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-9p8q-vwgp-hx32",
-      "publishedAt": "2026-12-28T19:03:59Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-7vx5-x39w-q24g",
+      "publishedAt": "2026-12-29T22:57:15Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "2b81d3112b33899ab719",
-      "title": "MantisBT: Custom-field write-access control bypass via group actions",
-      "summary": "The bulk group-action handler *bug_actiongroup.php* processes custom field update action (`CUSTOM`) without verifying that the actor has write access to the targeted custom field, allowing any user to overwrite the value of any custom field attached to any issue they have read access to, including those restricted to higher access levels. ### Impact Loss of data integrity. Actual impact and severity depends on the custom field's usage. ### Patches - https://github.com/mantisbt/mantisbt/commit/68eb1d3ba3ce706151982743a37e244b1c8c3e33 ### Workarounds None ### Credits MantisBT thanks Vishal Shukla (@shukla304) and Kanokwut Thanadkarn (@kanokwut) for discovering and responsibly reporting the issue.",
+      "id": "6e01ba8030aba23dc66f",
+      "title": "Uproot: Code Injection via TStreamerInfo Metadata",
+      "summary": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`. An attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. When uproot generates and invokes the corresponding reader method, the injected Python expression executes in the context of the process using uproot. ## Impact Arbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths. ## Patches Uproot [v5.7.5](https://github.com/scikit-hep/uproot5/releases/tag/v5.7.5) contains the patch. Users of packages that depend on Uproot, such as Coffea, should update Uproot too. ## References - https://nvd.nist.gov/vuln/detail/CVE-2026-9147 - https://www.vulncheck.com/advisories/uproot-and-before-",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-5xh9-366r-7965",
-      "publishedAt": "2026-12-28T18:46:24Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-6946-mq52-g438",
+      "publishedAt": "2026-12-29T20:59:43Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "c3b17065be31e3d18b66",
-      "title": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
-      "summary": "### Summary POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding. ### Details `RelayServer.registerRoutes()` maps the login route to `handleLogin()` (`packages/relay/src/RelayServer.ts:563`). `handleLogin()` calls `readJson()` before checking credentials or consulting the login rate limiter (`packages/relay/src/api/auth.ts:21-31`). `readJson()` calls `readBody()` (`packages/relay/src/router.ts:79-82`). `readBody()` stores every request chunk in an array and calls `Buffer.concat()` when the request ends, without enforcing a byte limit (`packages/relay/src/router.ts:70-77`). The existing `readBodyLimited()` is not used by `readJson()` (`packages/relay/src/router.ts:88-102`). An unauthenticated network client therefore controls how much memory the relay allocates before any id",
+      "id": "5a3259a64fd41cd3e264",
+      "title": "LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
+      "summary": "### Summary The device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device's SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in the single-SLA view but missed the list view in the same file. Confirmed on 26.10.2 (latest). ### Details File: `includes/html/pages/device/slas.inc.php` (master @ b3b2822d) Lines 110-117 (list view) concatenate raw values: ```php $name .= ': ' . $sla['tag']; $name .= ' (Owner: ' . $sla['owner'] . ')'; ``` Lines 120-124: for rtt_type `jitter`, `icmpjitter`, `IcmpEcho`, `IcmpTimeStamp`, `icmpAppl`, `$name` is wrapped in an ` ` tag without escaping (other types go through `htmlentities()`). Line 142 (sink): ```php echo ' ' . $name . ' ``` Lines 7 and 11 (single view, same file) already use `e($sl",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
-      "publishedAt": "2026-12-28T18:43:56Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
+      "publishedAt": "2026-12-29T20:30:07Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
-      "id": "1d14c16155d6d342ccc4",
-      "title": "Tapflow: Authenticated users can exhaust relay disk space through unbounded recording uploads",
-      "summary": "### Summary Any signed-in user, including a Viewer, can upload recordings of unlimited size to the relay, and no upload route checks the free space left on the data volume. Repeated uploads can fill the volume that also holds the SQLite database, after which writes such as creating an app or uploading a recording fail until the files are removed. Severity is Moderate: an account is required, reads and sign-in keep working, and deleting the files restores service without a restart. ### Details POST /api/v1/recordings/upload is handled by handleUploadRecording (packages/relay/src/api/recordings.ts:16-60 in v0.32.0). It only requires authentication, so every role, Viewer included, can reach it. It creates its Busboy parser without limits, unlike every other upload route (builds 500 MB, comment attachments 5 MB, avatars 2 MB), and hands each file stream to pipeUpload (packages/relay/src/lib/uploads.ts:27-48), which writes it to disk without counting bytes. Recordings are stored under /reco",
+      "id": "4ed52591be45570b5403",
+      "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
+      "summary": "### Summary In `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`. ### Where - `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92) - `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L95-L97) Same code in 8.0.0 through 8.1.",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-jj96-5xwq-j8mx",
-      "publishedAt": "2026-12-28T18:43:11Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
+      "publishedAt": "2026-12-29T20:14:48Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "c6f3bd1949808f905282",
+      "title": "node-tar: A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show",
+      "summary": "### Summary The parser reads the 8-byte checksum field of a tar header as 12 bytes. A checksum of 8 octal digits with no end byte is valid for bsdtar, GNU tar, and Python `tarfile`. This package reads the digits and then the type byte after the field. If the type is a digit, such as `0` for a file, the value is 8 times too large, and the header fails with a `checksum failure` warning. The parser then reads the body of that entry as headers. An attacker can put a complete entry in that body. This package shows and extracts that entry. bsdtar, GNU tar, and Python read the same archive with no error and no warning, and they show only the outer entry. ### Details `src/header.ts` has `this.cksum = decNumber(buf, off + 148, 12)`. The field is 8 bytes. `decSmallNumber` reads octal digits until a byte that is not an octal digit, so it reads the type byte at offset 156 when the field has 8 digits. Archive layout: 1. A header for the file `carrier`, with a size of 1024, type `0`, and a checksum",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-2h56-6pjq-xv8m",
+      "publishedAt": "2026-12-29T20:11:29Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "9c233889511ec3aafb24",
+      "title": "node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) enables O(N^2) CPU-amplification DoS from untrusted archive bytes",
+      "summary": "## Summary `node-tar` re-encodes tar entry headers without any bound on path length or depth. `Header.encode()` unconditionally calls `splitPrefix()`, whose component-splitting loop re-normalizes the entire growing path string on every iteration, giving O(N^2) CPU cost in the path length. A crafted archive containing one entry with an extreme-depth path (delivered via a GNU long-name meta entry, comfortably under the 1 MiB meta cap) forces this quadratic loop whenever the archive is re-packed. A 62 KB archive burns ~24 seconds of blocking CPU per retained entry; scaling the path toward the meta cap extrapolates to minutes-to-hours per entry. ## Root Cause `splitPrefix()` (src/header.ts) walks one path component per iteration and, in the fallback branch, recomputes `join(basename(prefix), pp)` — a full `normalize()` (`split('/')` + `join('/')`) over the whole growing string — plus two UTF-8 length scans over near-full-length strings, each pass. For a path of depth N this is ~N iteration",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-5vw7-xqq4-x9hg",
+      "publishedAt": "2026-12-29T20:03:51Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "45a949a37786da00efc0",
+      "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
+      "summary": "## Summary In tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory, such as other uploads, tokens or keys. ## Cause `concat()` handles the single-part case with `parts[0].slice()`, under the comment \"Copy the parts into one new array\": https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/concat.ts#L2-L3 That's a copy for a plain `Uint8Array`. But `Buffer.prototype.slice` returns a view of the same memory. Body parts are `chunk.subarray(...)` of the input chunk, so they're Buffers whenever the input chunks are Buffers: https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/parser.ts#L275-L278 That co",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
+      "publishedAt": "2026-12-29T20:03:27Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "15b0eb49a46e101e2b92",
+      "title": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
+      "summary": "Amazon EC2 now allows customers to stamp their organization path onto Amazon Machine Images (AMIs), and use that path in Allowed AMIs to allowlist AMIs from an organization or organizational units (OUs). This makes it easy to enforce AMI governance at scale through a single configuration instead of managing a list of individual account lists. Customers can turn on organization path stamping, and EC2 will add the owning account's organization path on every new AMI created in that Region. This path persists on the AMI whether it is shared privately, across an organization, or made public, making it easy for AMI consumers to identify the source organization and filter accordingly. Customers can also add organization and OUs in Allowed AMIs, enabling them to allow AMIs from their entire organization or OU. This feature is available in all AWS Regions at no additional cost. For more information, please visit the documentation .",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
+      "publishedAt": "2026-12-29T19:50:00Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "4be7c3614a3edcd8d339",
+      "title": "node-tar does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks, causing an entry-framing differential",
+      "summary": "### Summary Affected package: npm tar (node-tar). Runtime-tested: 4.4.19, 5.0.11, 6.1.15, 8.1.0 (HEAD d91968321ecaed7a2d014465a919a16898beb627). When an old-GNU sparse header (typeflag 'S') has isextended = 1 (offset 482), GNU tar places one or more 512-byte sparse-map continuation blocks between the header and the stored data; node-tar ignores isextended and reads the body immediately after the header by size, so it parses 512*N bytes too early and can surface a tar header embedded in the stored data as an extra entry. ### Details Tested commit: d91968321ecaed7a2d014465a919a16898beb627 (v8.1.0). - src/types.ts:110 maps 'S' → 'SparseFile' (type union at :49). - src/parser.ts:353 meta = metaTypes.has(type) and :375 noBodyTypes.has(type) — SparseFile is in neither set. - src/parser.ts:406-407 (and the second branch at :466-467): #remain = size; #blockRemain = 512 * Math.ceil(size / 512) — body starts at the block immediately after the 512-byte header. - No reference to isextended (offset",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-hjrx-998g-jwmr",
+      "publishedAt": "2026-12-29T19:44:34Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "56bf0522463e17ae8b54",
+      "title": "node-tar: PAX record key with leading whitespace is honored by GNU tar but ignored by node-tar, causing an entry-name differential",
+      "summary": "## Summary node-tar matches PAX record keys with an exact `switch(k)` after stripping only a `SCHILY.(dev|ino|nlink)` prefix; it never trims surrounding whitespace. A record `19 path=LEADSPACE\\n` (key = `\" path\"`, leading space) matches no `case` and is ignored, so node-tar (and Python `tarfile`) fall back to the ustar name, while GNU tar 1.35 trims the keyword and applies `LEADSPACE`. This is a clean entry-name differential between node-tar and GNU tar. ## Root Cause `src/pax.ts` `parseKVLine`: `const k = r.replace(/^SCHILY\\.(dev|ino|nlink)/, '$1')` then `switch (k) { case 'path': ... }`. With a leading space the key is `\" path\"`, which matches no case, so the record is dropped and `set` is unchanged. Verified present on the latest release (v8.1.2). ## Impact Interpretation differential (CWE-436) between node-tar and GNU tar. A GNU-tar-based component writes `LEADSPACE`; a node-tar/Python scanner records the ustar name `hdrname`. Affects a node-tar/Python-scanner < -> GNU-extractor pi",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-9pfw-68pj-348w",
+      "publishedAt": "2026-12-29T18:48:51Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "cefae63d93deee5c835e",
+      "title": "Forge: Prototype pollution in forge.form.serialize() via form field names",
+      "summary": "### Summary `forge.form.serialize()` built its result object from form field names without own-property checks, so a field named `__proto__[x]` or `constructor[prototype][x]` set `x` on `Object.prototype`. Someone who can add a named input to a form that a page serializes with `forge.form` can change the page's application logic. Fixed in node-forge 1.4.5. ### Details `forge.form.serialize(form, sep, dict)` (`lib/form.js`) turns each field name into a path, split on the separator (default `.`) and on square brackets, and walks the result object along it. `_addField()` tested `if(obj[name])` and descended with `obj = obj[name]`, which follow inherited properties, and looked up names in the `dict` argument with `in`. As a result: - `__proto__[x]`, `__proto__.x` or `a[__proto__][x]` set `x` on `Object.prototype`; - `constructor[prototype][x]` reached `Object.prototype` through `Object`, and `constructor[x]` set `x` on `Object`; - a `dict` entry mapping a name to `__proto__` did the same.",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf",
+      "publishedAt": "2026-12-29T18:48:06Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "dca0c4668f2e67ef4635",
+      "title": "Forge: TLS crash on resuming a session whose handshake did not complete",
+      "summary": "### Summary A `forge.tls` connection with a `sessionCache` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes `connection.process()` throw an uncaught `TypeError`. A TLS client can use this to terminate a Node.js process that runs a `forge.tls` server, before any authentication. Fixed in node-forge 1.4.5. ### Details `c.close()` in `lib/tls.js` saves the connection's session (ID, version and security parameters) to `sessionCache` whenever the connection hasn't failed. It does not check that the handshake completed. A server creates the session when it handles the ClientHello; the master secret is only set later. A `close_notify` alert during the handshake calls `c.close()` without failing the connection, so a session without a master secret is cached. When a later ClientHello resumes that session, `tls.generateKeys()` calls the PRF with a `null` master secret and `connection.process()` throws `TypeError: Cannot read p",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-7748-3pxh-4r6r",
+      "publishedAt": "2026-12-29T18:47:15Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "fa15213089f910ae5992",
+      "title": "Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV",
+      "summary": "### Summary A `forge.tls` client on a TLS 1.1 connection throws an uncaught `Error` from `connection.process()` when it receives an encrypted record shorter than 16 bytes, before the record's MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed in node-forge 1.4.5. ### Details In TLS 1.1 each AES-CBC record starts with a 16-byte explicit IV. `decrypt_aes_cbc_sha1()` in `lib/aesCipherSuites.js` reads it with `record.fragment.getBytes(16)` without checking the fragment length. For a fragment of 0 to 15 bytes the IV is short, and `cipher.start()` throws `Error('Invalid IV length; got N bytes and expected 16 bytes.')`. The exception is raised before the MAC check and propagates out of `connection.process()`. The record header isn't authenticated, so an on-path attacker can inject the 5-byte record `17 03 02 00 00` into an established TLS 1.1 connection, and a server can send it directly. A fake server doesn't need the real server's pr",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc",
+      "publishedAt": "2026-12-29T18:43:35Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "6ae1c0e32ea7d2219cdd",
+      "title": "Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty",
+      "summary": "### Summary The AES-GCM mode of `forge.cipher` accepted an empty IV, and read IVs of unsupported types (such as arrays of bytes, numbers or `undefined`) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such messages share one keystream. Fixed in node-forge 1.4.5. ### Details `modes.gcm.prototype.start()` in `lib/cipherModes.js` checked only that an `iv` option was present, then converted it with `forge.util.createBuffer()`. It did not check the length, and `createBuffer()` reads any type other than a string, ArrayBuffer, typed array or forge byte buffer as an empty buffer. NIST SP 800-38D (section 5.2.1.1) requires an IV of at least one bit; Node.js and Web Crypto reject an empty GCM IV. With an empty IV, the pre-counter block J0 is the GHASH of a single all-zero length block, which is zero. The tag of an empty message with no additional data is then E_K(0^128) = H, the GHASH key. With H and one messa",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-x728-49rf-gm68",
+      "publishedAt": "2026-12-29T18:40:44Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "8bf97152bd333356d2d3",
+      "title": "Forge: X.509 name constraints bypass via directoryName string types",
+      "summary": "### Summary `pki.verifyCertificateChain()` compared directoryName attribute values without decoding them by their ASN.1 string type, so a name in a UniversalString, or a non-ASCII name in a BMPString or TeletexString, never matched a name constraint for the same name in a UTF8String, and was not excluded. URIs with a backslash in the authority were also checked against a different host than WHATWG URL parsers read. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks certificate names against name constraints, and names that can't be evaluated are meant to fail closed. directoryName values were compared after whitespace and case normalization, but without decoding them by string type: node-forge keeps UTF8String and UniversalString values as encoded bytes, while BMPString values are decoded when parsed. As a result: - A subject attribute such as `O=Evil` encoded as a UniversalString (UCS-4) never matched an excluded subtree `O=",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-fx9c-v7fv-x2gr",
+      "publishedAt": "2026-12-29T18:38:17Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "0c69e0e278b3534be045",
+      "title": "Forge: X.509 name constraints bypass via the deprecated subjectAltName extension OID",
+      "summary": "### Summary `pki.verifyCertificateChain()` checks only the names in subjectAltName extensions with the OID `2.5.29.17` against name constraints, but node-forge also parses the deprecated OID `2.5.29.7` as `subjectAltName`, and `cert.getExtension('subjectAltName')` can return it. A name-constrained CA can issue a certificate whose subjectAltName, as applications read it, was never checked. Fixed in node-forge 1.4.5. ### Details node-forge maps the deprecated extension OID `2.5.29.7` to the name `subjectAltName` (`lib/oids.js`) and decodes its `altNames` like those of `2.5.29.17`. `cert.getExtension('subjectAltName')` returns the first extension with that name. The name constraint check added in 1.4.3 for GHSA-3cc4-3294-vgjf (`_getConstrainedNames()` in `lib/x509.js`) read only extensions with the id `2.5.29.17`. A name-constrained CA can therefore issue a leaf with a `2.5.29.7` extension holding a name outside its permitted subtrees, or inside its excluded subtrees, placed before a `2.5",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-3749-gxg9-4qm7",
+      "publishedAt": "2026-12-29T18:33:08Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "b480d5077c88c41e0295",
+      "title": "Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate",
+      "summary": "### Summary `pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's constraints. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks each certificate's names against the nameConstraints of every CA certificate above it in the chain and of the trust anchor in the CA store that issued the last certificate. The anchor's constraints were collected only when the last certificate was not self-issued (subject equal to issuer), on the assumption that a self-issued last certificate is the anchor itself. A different certificate with the anchor's name, signed by the anchor, is also self-issued, so the anchor's constraints were skipped, while the verification loop still found the anchor in the store by name and ver",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-m29p-c7xq-xwj3",
+      "publishedAt": "2026-12-29T18:06:34Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "3bf645753558ac4cc76a",
+      "title": "Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()",
+      "summary": "### Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. ### Details RFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates. A CA that copies the extensions requested in a certificate signing request and then appends its own, as the \"set extensions from a csr\" example in the node-forge README does, can issue a certificate whose",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2",
+      "publishedAt": "2026-12-29T18:04:57Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "b26526291ee26f526380",
+      "title": "Nginx UI: Debug request-trace endpoints leak plaintext credentials to read-only (api:read) personal access tokens",
+      "summary": "### Summary Nginx UI mounted the cosy debug router under `/api/debug`, which any authenticated caller could reach, including `api:read` service tokens. It served an in-memory trace store of audited requests and responses, and pprof. The audit sanitizer only redacted login and second-factor bodies. Credentials submitted elsewhere stayed in plain text in that store and in the configured audit log sink: password changes, user creation, settings, DNS and notifier credentials, and certificate keys. ### Impact A holder of a read-only `api:read` token could read credentials that administrators submitted while the token was valid, and use them to take over accounts or DNS provider accounts. ### Patches Fixed in v3.0.0 (d29d549d04, e9c97f2e47). `/api/debug` is no longer served. Audit logs now redact credential-bearing routes, credential-like headers, query parameters and JSON fields, and private keys, from a per-request snapshot. ### Workarounds Until you upgrade, revoke `api:read` tokens held",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-r7jh-phfh-fm3q",
+      "publishedAt": "2026-12-29T18:02:22Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "c3b7e8c044bfb02a5dcb",
+      "title": "Amazon Connect Customer now lets you disable after contact work for individual agents",
+      "summary": "Amazon Connect Customer now lets contact center administrators disable After Contact Work (ACW) for individual agents, so an agent moves straight to the next contact as soon as one ends and the contact center runs leaner operations. Previously, ACW applied to every contact, with no way to skip it or let agents enter it only when needed. Administrators can now also let agents manually request ACW with a configurable timeout when follow-up work is needed. For example, an agent handling routine, high-volume calls can move straight to the next contact, while an agent handling complex contacts can request ACW to finish their notes first. Administrators apply these settings per channel to tailor after contact work configuration based on agent's role. The ability to disable after contact work or let agents request it on demand is available in all AWS commercial and AWS GovCloud (US-West) regions where Amazon Connect Customer is offered. To learn more, see Configure agent settings in the Amazo",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
+      "publishedAt": "2026-12-29T18:00:00Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "18eb6f37ff26dc20fdf0",
+      "title": "SmallVec: Safe Cow::Owned conversion leaves SmallVec owning freed memory",
+      "summary": "## Details `From > for SmallVec ` adopts the pointer, length, and capacity of the `Cow::Owned` Vec, then returns. It does not stop that Vec from being dropped. The Vec frees the allocation and drops its elements before the returned SmallVec can be used or dropped. Ordinary use of the returned SmallVec can read freed memory; dropping it can free the same allocation again. Affected source in the published tag: https://github.com/smallvec/smallvec/blob/v2.0.0-beta.5/src/conversions.rs#L333-L351 The existing `From > for SmallVec ` implementation handles ownership transfer and capacity invariants. Changing the owned arm to `Cow::Owned(vector) => vector.into()` made the saved test pass. This is a suggested direction, not a complete upstream fix review. ## Reproduction Add this as `tests/cow_owned_transfer.rs` to the unmodified `v2.0.0-beta.5` source, then run `cargo test --test cow_owned_transfer -- --nocapture`. The test uses `ManuallyDrop` so it can observe the premature element drops with",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-q7pr-3hx6-cgc4",
+      "publishedAt": "2026-12-29T17:56:59Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "3253d75357bb701487dc",
+      "title": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime",
+      "summary": "Amazon Relational Database Service (Amazon RDS) Blue/Green Deployments now support encrypting the green environment with a different AWS Key Management Service (KMS) key than the blue environment. You can use this to encrypt an unencrypted database with an AWS managed key or a customer managed key, or to change an encrypted database from one KMS key to another. Previously, changing the encryption configuration of a production database meant taking a snapshot and restoring it with a different KMS key, which required extended downtime and manual coordination. Now you can create a Blue/Green deployment with your target KMS key, let the green environment stay in sync with the blue environment through replication, and switch over with minimal downtime. This feature is available for Amazon Aurora MySQL-Compatible Edition, Amazon Aurora PostgreSQL-Compatible Edition, Amazon RDS for MySQL, Amazon RDS for PostgreSQL, and Amazon RDS for MariaDB in all AWS Regions. To get started, use the AWS Man",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+      "publishedAt": "2026-12-29T17:00:13Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "2270658696fa7f50e7b7",
+      "title": "60 of our biggest announcements in 2026",
+      "summary": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals",
+      "category": "AI",
+      "source": "Google AI Blog",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "publishedAt": "2026-12-29T15:00:00Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "3a38614c1e110685cf66",
+      "title": "The latest AI news we announced in December 2026",
+      "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+      "category": "AI",
+      "source": "Google AI Blog",
+      "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "publishedAt": "2026-12-29T15:00:00Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "f2c6637ca1c90bd5cd29",
+      "title": "Episode 79 “String Templates Are Hard” [AtA]",
+      "summary": "An exploration of the surprisingly complex challenges of introducing a usable, safe, powerful, and performant string templating mechanism",
+      "category": "Java",
+      "source": "Inside Java",
+      "sourceUrl": "https://inside.java/podcast/79/",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
       "id": "d779f74739792e5225fb",
@@ -159,26 +369,6 @@
       "source": "AWS What's New",
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/",
       "publishedAt": "2026-12-28T18:31:00Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
-    },
-    {
-      "id": "66349668c6ddecb9a8c9",
-      "title": "Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names",
-      "summary": "### Summary `pki.verifyCertificateChain()` didn't apply rfc822Name name constraints to mail addresses in SmtpUTF8Mailbox names in subjectAltName. A CA that is constrained to some mail domains could issue certificates for addresses in others. Fixed in node-forge 1.5.0. ### Details SmtpUTF8Mailbox (RFC 9598) is a kind of otherName for internationalized mail addresses. RFC 9598, section 6, extends rfc822Name constraints to these names. node-forge only checked rfc822Name entries and emailAddress attributes of the subject against such constraints, and ignored SmtpUTF8Mailbox names. OpenSSL rejects these certificates. With the fix, the address is checked like an rfc822Name. If there is an rfc822Name constraint, a SmtpUTF8Mailbox name that is malformed, or whose domain has non-ASCII characters, is rejected. node-forge 1.4.3 was the first version to check name constraints. ### Patches Fixed in node-forge 1.5.0. ### Workarounds Don't use SmtpUTF8Mailbox names (`altNames` entries of type 0 with",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-8vcw-c7rf-mfwq",
-      "publishedAt": "2026-12-28T18:16:54Z",
-      "fetchedAt": "2026-12-29T01:37:09Z"
-    },
-    {
-      "id": "ec0120c0e90a924fedee",
-      "title": "Forge: Certificates can be changed without invalidating their signature through another encoding",
-      "summary": "### Summary node-forge verified the signature of a certificate over a new DER encoding of the parsed certificate instead of the received bytes. Without any key, an attacker could change the encoding of a certificate, including its `serialNumber`, while the signature still verified. Fixed in node-forge 1.5.0. ### Details `cert.verify()` and `pki.verifyCertificateChain()` converted the parsed TBSCertificate to DER and hashed the result. For example, a serial number that was changed from 05 to 0005 was converted back to 05, so the signature was valid, but `cert.serialNumber` was '0005'. Lengths that are not minimal had no effect on the hash either. In addition, the `signatureAlgorithm` field, which is not signed, was not compared with the signed `signature` field. RFC 5280, section 4.1.1.2, requires that they are the same. With the fix, the received bytes are hashed, and a certificate with different algorithm fields fails to verify. The same applies to the encoding of certification reques",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-4f24-j528-49r3",
-      "publishedAt": "2026-12-28T17:00:10Z",
       "fetchedAt": "2026-12-29T01:37:09Z"
     },
     {
@@ -210,36 +400,6 @@
       "sourceUrl": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
       "publishedAt": "2026-12-28T08:00:00Z",
       "fetchedAt": "2026-12-29T01:37:09Z"
-    },
-    {
-      "id": "dbc8f9f48ba4e72559d9",
-      "title": "CVE-2026-155261: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
-      "summary": "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) contains a missing authentication for critical function vulnerability that could allow a remote, unauthenticated attacker to use the vulnerable application as a proxy to establish TCP connections via WebSocket to any address accessible by the application, including otherwise unreachable networks and hosts.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
-      "publishedAt": "2026-12-28T00:00:00Z",
-      "fetchedAt": "2026-12-29T14:45:42Z"
-    },
-    {
-      "id": "a2fa8fbec07ef3e30a3a",
-      "title": "CVE-2026-152654: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-      "summary": "SonicWall SMA1000 Appliances contain an authentication bypass using an alternate path or channel in the management console REST API vulnerability. A remote unauthenticated attacker with access to the management interface can read appliance configuration and modify security-relevant settings; when SSH is reachable, exploitation may enable takeover of the underlying operating system.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
-      "publishedAt": "2026-12-28T00:00:00Z",
-      "fetchedAt": "2026-12-29T14:45:42Z"
-    },
-    {
-      "id": "674d14e64a2fc0504b0f",
-      "title": "CVE-2026-139968: Six Apart Movable Type Code Injection Vulnerability",
-      "summary": "Six Apart Movable Type contains a code injection vulnerability that may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
-      "publishedAt": "2026-12-28T00:00:00Z",
-      "fetchedAt": "2026-12-29T14:45:42Z"
     },
     {
       "id": "8dea521fff24edcb2da5",
@@ -312,16 +472,6 @@
       "fetchedAt": "2026-12-24T05:30:24Z"
     },
     {
-      "id": "8ad782552624b9cb6a6d",
-      "title": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
-      "summary": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-wm65-64rq-rh8r",
-      "publishedAt": "2026-12-23T22:00:01Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
       "id": "f0c964929710eeccb089",
       "title": "Upgrade Bring Your Own License (BYOL) WorkSpaces in place",
       "summary": "AWS announces in-place upgrades for Windows 11 Bring Your Own License (BYOL) WorkSpaces, so customers can move to a newer Windows version in place. Users keep their apps and data during the upgrade. The benefit for customers is a direct path to a current Windows release on the WorkSpaces they already run. Upgrades happen in place as new Windows versions arrive, keeping pace with Microsoft's release cadence. Users keep their apps and data during the upgrade, and user profiles and D: drive data are preserved so the work users have done stays with them. The in-place upgrade capability is available in all regions where Amazon WorkSpaces is available. For Windows 11 24H2 and later, you can use standard Microsoft-supported upgrade methods, such as Windows Update, SCCM, or an ISO. The legacy in-place process is optional. Customers who prefer it can still use it, for example to choose whether user profiles are restored to drive C or drive D after the upgrade. For details, see Upgrade Windows B",
@@ -330,16 +480,6 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/upgrade-windows-11-byol-workspaces/",
       "publishedAt": "2026-12-23T20:37:00Z",
       "fetchedAt": "2026-12-24T05:30:24Z"
-    },
-    {
-      "id": "48247ad521faed858ae6",
-      "title": "Novu: Environment-scoped API keys can read sibling-environment workflows",
-      "summary": "### Summary An environment-scoped API key can read a workflow that belongs to a different environment in the same organization by passing that environment's id in a query parameter. The workflow read path checks only that the environment belongs to the caller's organization, and does not apply the environment-scope guard that the integrations endpoints enforce. So a Development key can read a Production workflow's full configuration. The 3.17.0 hardening added that guard to integrations, environment variables, and environments, but the workflows read and the environments diff were missed. Confirmed at runtime on 3.17.0. ### Details novu scopes an API key to a single environment. The intended control is `assertEnvironmentScopedAccess` at `apps/api/src/app/shared/utils/auth.utils.ts:10-25`, which throws Forbidden when an API-key caller targets a different `_environmentId`, with the message \"API key authentication is scoped to a single environment and cannot target a different `_environme",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-f37j-mqhm-fvh9",
-      "publishedAt": "2026-12-23T19:16:05Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
       "id": "01cf51a8012da2f8086a",
@@ -392,16 +532,6 @@
       "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
-      "id": "51c31facac43593c3ca3",
-      "title": "line/liff: DOM-based cross-site scripting",
-      "summary": "### Summary LIFF SDK versions 2.20.0 through 2.31.0 contain a DOM-based cross-site scripting (XSS) vulnerability. If a user opens a specially crafted URL in an external browser, arbitrary JavaScript may execute in the origin of the affected LIFF application's endpoint. ### Impact Depending on the application's state and implementation, an attacker may be able to: - Read authentication tokens or other sensitive data accessible to JavaScript in the application's origin. - Read localStorage data or cookies accessible to JavaScript. Cookies marked HttpOnly cannot be read directly through JavaScript. - Perform unauthorized actions using the user's session, subject to the application's authorization controls. - Modify the application's displayed content or redirect the user to a phishing page. Token disclosure depends on whether the token is present and accessible to the injected script. ### Patches The vulnerability is fixed in LIFF SDK version 2.31.1. Upgrade affected applications to versi",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-wppr-qmp4-w627",
-      "publishedAt": "2026-12-23T16:07:59Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
       "id": "51a55f59a1ebf7c0ec5c",
       "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
       "summary": "We're excited to announce that Anthropic's Claude Fable 5.2 and Claude Mythos 5.2 are now available on Amazon Bedrock with Europe (EU) geographic cross-Region inference. Customers with European data residency requirements, including those in financial services, healthcare, and the public sector, can now use these models at scale while keeping inference within Europe. Claude Fable 5.2 brings stronger coding, reasoning, and vision capabilities for demanding technical work. Claude Mythos 5.2 is the same underlying model, offered to organizations approved through Anthropic's Cyber and Life Sciences Verification Programs. Requests sent to the EU inference profiles are routed only to EU Regions, and global cross-Region inference remains available for workloads without residency requirements. See the Claude Fable 5.2 and Claude Mythos 5.2 model cards. For the most current information about model availability in each Region, see Regional availability by models in the Amazon Bedrock User Guide.",
@@ -450,76 +580,6 @@
       "sourceUrl": "https://openai.com/index/animating-worlds",
       "publishedAt": "2026-12-23T00:00:00Z",
       "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
-      "id": "025bbad29178c3f749b8",
-      "title": "CVE-2026-156442: Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
-      "summary": "Quantum CatDV Server contains an improper neutralization of special elements used in an SQL command vulnerability that allows a highly privileged authenticated user to impact application confidentiality and integrity over the network.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
-      "publishedAt": "2026-12-23T00:00:00Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
-      "id": "14f24e2aa01b6ca88c99",
-      "title": "CVE-2026-156441: Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
-      "summary": "Quantum CatDV Server contains a missing authentication for critical function vulnerability that allows a remote unauthenticated attacker to create a user account, including an administrator account, and use the account to obtain authenticated access to the application.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-156441",
-      "publishedAt": "2026-12-23T00:00:00Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
-      "id": "eafd46639432bf7bec4f",
-      "title": "CVE-2026-144980: Six Apart Movable Type Observable Discrepancy Vulnerability",
-      "summary": "Six Apart Movable Type contains an observable discrepancy vulnerability in its Data API that allows a remote, unauthenticated attacker to obtain sensitive information through list endpoints.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144980",
-      "publishedAt": "2026-12-23T00:00:00Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
-      "id": "c42400269a65447abc05",
-      "title": "CVE-2026-125615: Six Apart Movable Type OS Command Injection Vulnerability",
-      "summary": "Six Apart Movable Type contains an OS command injection vulnerability in mt-wizard.cgi that allows an unauthenticated remote attacker to execute arbitrary operating system commands by sending a specially crafted request.",
-      "category": "Security",
-      "source": "CISA KEV Catalog",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
-      "publishedAt": "2026-12-23T00:00:00Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
-    },
-    {
-      "id": "75354b93fe253f684821",
-      "title": "OpenClaw : Workspace dotenv files could override provider credentials",
-      "summary": "### Summary Workspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary. This advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed. ### Impact When the affected feature is enabled and reachable, this could expose data or credentials that should have remained within the trusted boundary. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path. ### Patched Versions The first stable patched version is `2026.5.28`. ### Mitigations Upgrade to OpenClaw `2026.5.28` or later. Before upgrading, restrict the affected feature to trusted operators",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-4pqj-3c56-5fqq",
-      "publishedAt": "2026-12-22T22:46:54Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "4cfc19ee7273799c1b76",
-      "title": "OpenClaw : OpenShell filesystem mutations could race path validation",
-      "summary": "### Summary OpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check. This advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox. ### Impact An attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, disable OpenShell filesystem mutation operations for lower-trust workloads and avoid concurrent changes to mirror paths.",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-crg9-c62w-j2p5",
-      "publishedAt": "2026-12-22T22:46:23Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "323697ca4f2743522789",
-      "title": "OpenClaw: Group activation changes could omit owner authorization",
-      "summary": "### Summary Group activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation. This advisory is scoped to persistent `/activation` policy changes. It does not make session presence or conversation ownership a security boundary; the failed control is the documented owner requirement for changing channel trigger policy. ### Impact A non-owner sender could make the agent respond more broadly in a group or suppress expected activation behavior. This could expose responses to additional group traffic or reduce availability until an owner restored the intended setting. ### Patched Versions The first stable patched version is `2026.7.1`. ### Mitigations upgrade to `openclaw@2026.7.1` or later. Before upgrading, disable activation-setting commands in shared channels and verify group activation configuration after untrusted command activity.",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw",
-      "publishedAt": "2026-12-22T22:45:48Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
       "id": "aec60bddfdd2fbd319d0",
@@ -722,26 +782,6 @@
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
-      "id": "2994e65661c99dacc0ae",
-      "title": "AWS Deadline Cloud now includes idle worker costs in usage explorer and budget manager",
-      "summary": "AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Deadline Cloud is a fully managed service that helps teams run compute-intensive workloads for visual effects, animation, product design, simulation, and gaming. Previously, Deadline Cloud cost reporting captured only compute costs during active job sessions. Now, render farm administrators and finance teams can see idle worker costs separately from in-session costs in the Deadline Cloud usage explorer. The Deadline Cloud budget manager also counts these costs toward budget spend and threshold alerts. This gives teams a more complete view of what their fleets cost, so they can plan and control spend with confidence. Idle worker cost tracking is available in all AWS Regions where Deadline Cloud is available. To learn more, visit the AWS Deadline Cloud documentation .",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-idle-worker-costs/",
-      "publishedAt": "2026-12-21T23:12:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "3da18ca81be2171b9553",
-      "title": "AWS Network Security Manager is now available in AWS GovCloud (US) Regions",
-      "summary": "Today, AWS announces the general availability of AWS Network Security Manager in AWS GovCloud (US). Network Security Manager features always-on security deployment automation that applies AWS WAF, and AWS Shield security protection to Internet facing assets like AWS Application Load Balancer. This automated approach helps security teams deploy and manage WAF rules and AWS Shield Advanced protections efficiently, ensuring consistent security posture across targeted accounts and resources. Teams can centrally manage security policies, automatically detect configuration drift, and apply remediation by reducing the operational overhead of manual security management while maintaining comprehensive protection. To see which regions AWS Network Security Manager is available in, visit the AWS Region Table . For pricing information, visit the AWS Network Security Manager Pricing page .",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud",
-      "publishedAt": "2026-12-21T23:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
       "id": "650244d1ea43abf16dbb",
       "title": "Email notification fixes on github.com",
       "summary": "We’ve fixed several issues affecting notification emails on github.com, including updating email headers and the \"Pull Request pushes\" email setting. The post Email notification fixes on github.com appeared first on The GitHub Blog .",
@@ -759,16 +799,6 @@
       "source": "GitHub Changelog",
       "sourceUrl": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
       "publishedAt": "2026-12-21T22:00:36Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "9dd6f24c06806fa35472",
-      "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)",
-      "summary": "AWS now offers Claude Sonnet 5.6 and Claude Opus 5.6, the latest Claude models for everyday coding and professional work, on Amazon Bedrock in the AWS GovCloud (US-West) and AWS GovCloud (US-East) Regions. Claude Sonnet 5.6 is generally available, and Claude Opus 5.6 is available for eligible customers. Claude Opus 5.6 is the most intelligent Claude Opus model for complex coding and professional work. It can work for hours, understand large codebases, and create higher quality visual artifacts for work. Claude Opus 5.6 improves on Claude Opus 5.5 across coding, knowledge work, building visual artifacts, and physical engineering. It takes on complex engineering work such as auditing large codebases and tracing outages to their root cause. Anthropic says improved vision and spatial awareness make Claude Opus 5.6 its strongest Claude Opus model for physical simulations and engineering, animated explainers, 3D development, and video creation. Claude Sonnet 5.6 is a better Sonnet for everyd",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
-      "publishedAt": "2026-12-21T20:25:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
@@ -1199,26 +1229,6 @@
       "source": "Kubernetes Blog",
       "sourceUrl": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
       "publishedAt": "2026-12-16T00:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "4e15380ee7ce05b52ce0",
-      "title": "The judgement bubble",
-      "summary": "Hemanth Asirvatham and Elliott Mokski explore why the cost of taking advice leaves room for human judgement, even with superintelligent AI.",
-      "category": "AI",
-      "source": "OpenAI News",
-      "sourceUrl": "https://openai.com/index/the-judgement-bubble",
-      "publishedAt": "2026-12-15T18:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "e86aae62215a24bc76a7",
-      "title": "Dynamic Weird Machine Programming",
-      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
-      "category": "AI",
-      "source": "OpenAI News",
-      "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming",
-      "publishedAt": "2026-12-15T18:00:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
