@@ -1,6 +1,216 @@
 {
-  "fetchedAt": "2026-12-28T15:57:08Z",
+  "fetchedAt": "2026-12-29T01:37:09Z",
   "articles": [
+    {
+      "id": "1665c8f33717611d57ac",
+      "title": "Forge: Restrictions of an issuer in the CA store are not enforced by verifyCertificateChain()",
+      "summary": "### Summary `pki.verifyCertificateChain()` ignored the basicConstraints and keyUsage extensions of a certificate in the CA store if it issued the last certificate of a chain and was not in the chain itself. Certificates issued by a certificate that is not a CA, or below a CA whose pathLenConstraint was exceeded, were accepted. Fixed in node-forge 1.5.0. ### Details The checks for CA certificates were only applied to certificates in the chain. A TLS peer normally doesn't send the root certificate, and can also leave out any other certificate that is in the CA store of the application. If the same certificate was sent, the chain was rejected. RFC 5280, section 6.2, leaves it to the implementation which information in a trust anchor certificate is used. node-forge already applied its name constraints. OpenSSL and Node.js apply these checks to trust anchors too. With the fix, such an issuer is rejected if its basicConstraints extension doesn't have the cA flag, if its keyUsage extension do",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-j9p8-jr9h-jf4f",
+      "publishedAt": "2026-12-28T21:49:22Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "10d4742cf0ba3dda1ae5",
+      "title": "Forge: Host name check of forge.http ignores the names in subjectAltName",
+      "summary": "### Summary The default certificate check of `forge.http` compared the host of a URL only with the subject's common name (CN), and ignored subjectAltName. A CA with name constraints could issue a certificate that was accepted for a host outside of its constraints. Fixed in node-forge 1.5.0. ### Details Name constraints apply to the CN only if a certificate has no DNS names in subjectAltName. `pki.verifyCertificateChain()` follows this rule, like OpenSSL. The default `verify` callback of `forge.http.createClient()`, which `forge.xhr` uses too, didn't. A certificate with the CN `victim.example` and the DNS name `x.attacker.example`, issued by a CA that is constrained to `x.attacker.example`, was valid and accepted for `https://victim.example`. The `forge.tls` client example in the README had the same check. Applications that copied it are affected in the same way. With the fix, the host is compared with the DNS names in subjectAltName, with support for wildcards, and with the CN only if",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-9qhm-wq3j-j774",
+      "publishedAt": "2026-12-28T21:48:26Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "ffd1b85041357bac5b5c",
+      "title": "Forge: Certificates can be changed without invalidating their signature through a misplaced \"=\" in base64 data",
+      "summary": "### Summary `util.decode64()` decoded a misplaced \"=\" to a character that is not a byte. By changing the PEM data of a certificate, without any key, an attacker could change what node-forge reads while the signature still verified. Fixed in node-forge 1.4.6. ### Details `util.decode64()`, which is also used for PEM, didn't check for a \"=\" at the start of a group of four characters. It returned a character from 0x100 to 0x103 instead of a byte from 0x00 to 0x03. The SHA-1 and SHA-2 functions drop the high bits of such a character at some positions, so the hash was that of the original data. The parsers use the whole character. If a certificate has an explicit `cA` value of FALSE in its basicConstraints extension at a suitable position, it could be read as TRUE. `pki.verifyCertificateChain()` then accepted certificates that were issued with the key of that certificate. The modulus of a public key and the signature value could also be read differently. With the fix, the result is always a",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-q5xr-2c22-5qfr",
+      "publishedAt": "2026-12-28T21:29:37Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "ebd08584b8726cca1e0f",
+      "title": "Forge: X.509 name constraints bypass via multi-valued RDNs in directory names",
+      "summary": "### Summary `pki.verifyCertificateChain()` compared directory names with name constraints without the boundaries of their relative distinguished names (RDNs). A certificate with a name outside of a permitted subtree, or inside of an excluded one, could be accepted. Fixed in node-forge 1.4.6. ### Details An RDN can have more than one attribute, such as `O=Good+OU=Evil`. The attributes of all RDNs were compared as one list. RFC 5280, section 7.1, requires that two matching RDNs have the same attributes, in any order. - With a permitted subtree of `O=Good`, the subject `O=Good+OU=Evil` was accepted. - With an excluded subtree of `O=Evil+OU=X`, a subject with the same attributes in another order was accepted. With the fix, names are compared by RDN. For excluded subtrees, an RDN with additional attributes also matches, as before. ### Patches Fixed in node-forge 1.4.6. ### Workarounds None. ### Proof of concept See Details. Regression tests are in tests/unit/x509.js (\"directoryNames with mu",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-cr65-7wx4-q5vw",
+      "publishedAt": "2026-12-28T21:28:48Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "5808085e73d5b33b3411",
+      "title": "TYPO3 CMS: Information Disclosure in Form Framework",
+      "summary": "### Problem Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system's length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server's temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form. If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be **actively exploited**. ### Solution Update to TYPO3 version 10.4.63 ELTS, 11.5.57 ELTS, 12.4.52 ELTS, 13.4.40 LTS or 14.3.12 LTS that fix the problem described. Installations are advise",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-98gj-8653-gqjx",
+      "publishedAt": "2026-12-28T21:27:59Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "b4ff5b3741eb1cf587b5",
+      "title": "Validator has remote code execution in the checker service through request-supplied schemas",
+      "summary": "### Impact When the checker runs as a web service — `nu.validator.servlet.Main`, `vnu.war`, or the Docker image — an unauthenticated request can run arbitrary commands on the server, as the user the checker runs as. It can also read any file that user can read. The service’s `schema` and `preset` request parameters took arbitrary schema URLs, `data:` URLs included, and the checker fetched and compiled any schema named that way. A Schematron schema got compiled to XSLT and run by the bundled Saxon 9.1, which has reflexive Java extension functions enabled — so XPath expressions in the schema could call any Java method, `java.lang.Runtime.exec()` included. And calls to `unparsed-text()` in such a schema could read local files, since Saxon resolves them without the URI resolver the checker installs. The Java calls need a Saxon edition that supports reflexive extension functions: the Saxon 9.1 that `vnu.jar`, `vnu.war`, the `vnu-jar` npm package, and the Docker image bundle, or Saxon-PE or",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-h42g-x9f9-rgvr",
+      "publishedAt": "2026-12-28T20:30:37Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "d13e21a5a6ce3cc2c779",
+      "title": "Forge: Certificates can be issued for a different name if a name has characters above 0xFF",
+      "summary": "### Summary If a subject, issuer or alternative name had a character above 0xFF, node-forge wrote only the low byte of that character to a certificate. For example, a certificate for \"adm\\u0169n\" was issued for \"admin\". Fixed in node-forge 1.4.6. ### Details `cert.setSubject()` and `cert.setIssuer()` write a value without a `valueTagClass` as a PrintableString, with one byte per character. The value was not checked, so the high bits of a character above 0xFF were lost. The same applied to DNS names, e-mail addresses and URIs in the subjectAltName, issuerAltName and cRLDistributionPoints extensions. Depending on the position of the character, the signature of the certificate was valid for the changed name. With the fix, subject and issuer values with such characters are written as UTF8Strings. In alternative names, they are encoded as UTF-8. These names never become other ASCII names. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Reject names with characters above 0xFF, or set",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-v27q-xm59-5w47",
+      "publishedAt": "2026-12-28T20:08:10Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "cda853b7a7fea8613151",
+      "title": "Tapflow: Unauthenticated relay crash from a truncated multipart upload",
+      "summary": "### Summary A client that can reach the relay port can stop the relay process without signing in, ending every session on it. ### Impact Upload handlers listened for errors on the multipart parser but not on each file's stream. A request body that ends inside a file part makes the parser destroy that stream with an error, and Node turns an `'error'` event with no listener into an uncaught exception. The invitation-accept endpoint takes uploads without a session, so this needs no sign-in. Profile, settings, comments, builds and recordings uploads had the same pattern behind authentication. The relay listens on all interfaces by default, so anyone on the LAN can reach it, and with a tunnel configured so can anyone on the internet. No data is read or changed. The relay stops until it is restarted, and the crash can be repeated. The `tapflow` CLI runs this relay (`tapflow start`, `tapflow relay start`), and so does the Docker image. A related crash through malformed WebSocket frames, fixed",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-9q7f-p82q-6r7x",
+      "publishedAt": "2026-12-28T19:09:33Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "ce50c5f02d41879415fd",
+      "title": "python-arango-async: AQL injection via unsanitized filter field names in find, update_match, replace_match and delete_match",
+      "summary": "### Vendor advisory **Fixed in python-arango-async 1.2.4.** Affected: python-arango-async 0.0.1 through 1.2.3. This is the same defect as GHSA-p3g4-mcgr-866r in python-arango (affected 7.6.1 through 8.3.3, fixed in 8.3.4). ### Details `StandardCollection._build_filter_conditions` in `arangoasync/collection.py` writes each key of the caller's `filters` dict into the AQL query text: ```python for k, v in filters.items(): field = k if \".\" in k else f\"`{k}`\" conditions.append(f\"doc.{field} == {self.serializer.dumps(v)}\") ``` A backtick inside a key closes the quoted identifier, and the rest of the key is parsed as AQL. An application that passes untrusted input as a filter field name lets that input rewrite the `FILTER`, which can return every document of the collection (`find`) or update, replace or delete every document (`update_match`, `replace_match`, `delete_match`) with the permissions of the application's database user. At 1.2.4 every field name is passed as a bind parameter (`doc[@",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-x376-cmxx-85c7",
+      "publishedAt": "2026-12-28T19:07:13Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "d00676056166f7bd2f71",
+      "title": "MantisBT: Authorization bypass in mc_issue_note_update due to boolean coercion of Integer threshold",
+      "summary": "The mc_issue_note_update() function in the SOAP API has a broken authorization check. The code retrieves _bugnote_user_edit_threshold_ using config_get() as an integer, then uses it in a boolean context with `!$t_user_can_update_own_bugnote`, which always evaluates to false so the access denial condition never triggers. This is similar to CVE-2026-42070 (GHSA-pq86-j2c2-47f6). ### Impact Any authenticated user can edit their own bugnotes through the SOAP API, regardless of the _bugnote_user_edit_threshold_ configuration. ### Patches - https://github.com/mantisbt/mantisbt/commit/b7cd66ce0f866ef330dc69d1932c8351a719dd1f ### Workarounds None ### Credits MantisBT thanks the following security researchers for discovering and responsibly reporting the issue: - Vishal Shukla (@shukla304) - Psalms Christopher Matovu (@byteoverride) - Michael Holmquist (@mtholmquist)",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-6x7h-hm8p-xch9",
+      "publishedAt": "2026-12-28T19:06:08Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "32d81c11d51a3de53b00",
+      "title": "MantisBT: Private Bugnote Files Disclosure via Issue Cloning or Bulk Copying",
+      "summary": "### Summary A low-privileged user can clone a public issue, copying attachments linked to private notes on the parent issue that they do not have access to. These copied attachments lose their association with the private note and become public. Hidden parent notes are also copied into the child issue, creating additional metadata leakage through child-issue history, even though the copied private note remains hidden. ### Details file_copy_attachments() function copies every row from the *bug_file* table belonging to the source issue, and re-inserts each row without the bugnote_id column. This is a distinct code path from CVE-2026-42071 (Issue [#36985](https://mantisbt.org/bugs/view.php?id=36985), [GHSA-pw5x-2mf9-3xc8](https://github.com/mantisbt/mantisbt/security/advisories/GHSA-pw5x-2mf9-3xc8)). ### Proof of concept 1. Fresh MantisBT 2.28.4 with default configuration. 2. Create users: * _attacker_ = REPORTER member of project P; * _victim_dev_ = DEVELOPER; * _victim_viewer_ = VIEWER.",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-jpf2-wjmq-x6cf",
+      "publishedAt": "2026-12-28T19:05:10Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "0121677dd54599ffd2ee",
+      "title": "MantisBT: Unauthorized attachments deletion by owner without access to the Issue",
+      "summary": "Because of incorrect access checks, when *$g_allow_delete_own_attachments* configuration is ON, an attachment's owner (i.e. the user who uploaded it) is able to delete their file, even after having lost access to the parent Issue (e.g. if it has been made private or moved to another project). The vulnerability exists in the SOAP API's via the **mc_issue_attachment_delete** endpoint, as well as in the Web UI using crafted requests to **bug_file_delete.php**. REST API is not affected. ### Impact Data loss; actual impact depends on the importance of the attachment being deleted. ### Patches - https://github.com/mantisbt/mantisbt/commit/0b504b0a939e04427130a3d5ba9e07892db04432 ### Workarounds Set `$g_allow_delete_own_attachments = OFF;` in config_inc.php. ### Credits MantisBT thanks Vishal Shukla (@shukla304) and [360 Alpha Lab](https://github.com/360AlphaLab) for discovering and responsibly reporting the issue.",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-9p8q-vwgp-hx32",
+      "publishedAt": "2026-12-28T19:03:59Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "2b81d3112b33899ab719",
+      "title": "MantisBT: Custom-field write-access control bypass via group actions",
+      "summary": "The bulk group-action handler *bug_actiongroup.php* processes custom field update action (`CUSTOM`) without verifying that the actor has write access to the targeted custom field, allowing any user to overwrite the value of any custom field attached to any issue they have read access to, including those restricted to higher access levels. ### Impact Loss of data integrity. Actual impact and severity depends on the custom field's usage. ### Patches - https://github.com/mantisbt/mantisbt/commit/68eb1d3ba3ce706151982743a37e244b1c8c3e33 ### Workarounds None ### Credits MantisBT thanks Vishal Shukla (@shukla304) and Kanokwut Thanadkarn (@kanokwut) for discovering and responsibly reporting the issue.",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-5xh9-366r-7965",
+      "publishedAt": "2026-12-28T18:46:24Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "c3b17065be31e3d18b66",
+      "title": "Tapflow: Unauthenticated memory exhaustion via POST /api/v1/auth/login: the request body has no size limit",
+      "summary": "### Summary POST /api/v1/auth/login reads the complete request body into memory before checking credentials, without a body size limit. In a test with a 768 MiB memory limit, an unauthenticated request caused the relay process to be killed and its HTTP endpoint to stop responding. ### Details `RelayServer.registerRoutes()` maps the login route to `handleLogin()` (`packages/relay/src/RelayServer.ts:563`). `handleLogin()` calls `readJson()` before checking credentials or consulting the login rate limiter (`packages/relay/src/api/auth.ts:21-31`). `readJson()` calls `readBody()` (`packages/relay/src/router.ts:79-82`). `readBody()` stores every request chunk in an array and calls `Buffer.concat()` when the request ends, without enforcing a byte limit (`packages/relay/src/router.ts:70-77`). The existing `readBodyLimited()` is not used by `readJson()` (`packages/relay/src/router.ts:88-102`). An unauthenticated network client therefore controls how much memory the relay allocates before any id",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-3rhv-q43w-vpjg",
+      "publishedAt": "2026-12-28T18:43:56Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "1d14c16155d6d342ccc4",
+      "title": "Tapflow: Authenticated users can exhaust relay disk space through unbounded recording uploads",
+      "summary": "### Summary Any signed-in user, including a Viewer, can upload recordings of unlimited size to the relay, and no upload route checks the free space left on the data volume. Repeated uploads can fill the volume that also holds the SQLite database, after which writes such as creating an app or uploading a recording fail until the files are removed. Severity is Moderate: an account is required, reads and sign-in keep working, and deleting the files restores service without a restart. ### Details POST /api/v1/recordings/upload is handled by handleUploadRecording (packages/relay/src/api/recordings.ts:16-60 in v0.32.0). It only requires authentication, so every role, Viewer included, can reach it. It creates its Busboy parser without limits, unlike every other upload route (builds 500 MB, comment attachments 5 MB, avatars 2 MB), and hands each file stream to pipeUpload (packages/relay/src/lib/uploads.ts:27-48), which writes it to disk without counting bytes. Recordings are stored under /reco",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-jj96-5xwq-j8mx",
+      "publishedAt": "2026-12-28T18:43:11Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "d779f74739792e5225fb",
+      "title": "AWS IoT Core now supports P-384 server certificates for custom domains",
+      "summary": "AWS IoT Core now supports server certificates that use the Elliptic Curve Digital Signature Algorithm (ECDSA) P-384 keys for custom domains . With custom domains, your devices connect to AWS IoT Core through a domain name you own, using a server certificate you provide. P-384 certificates improve the security posture of your custom domains, helping you better protect device connections and meet security and compliance requirements that call for P-384. When your devices or other clients connect to an AWS IoT Core endpoint over TLS, AWS IoT Core presents a certificate chain that the devices use to verify that they're communicating with AWS IoT Core and not a server impersonating it. Until now, custom domains have accepted server certificates with RSA 2048 and ECDSA P-256 keys, which provide 112-bit and 128-bit security strength respectively. The newly added P-384 certificates offer 192-bit security strength for stronger protection of your device connections. You can get started by creati",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/",
+      "publishedAt": "2026-12-28T18:31:00Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "66349668c6ddecb9a8c9",
+      "title": "Forge: X.509 name constraints are not applied to SmtpUTF8Mailbox names",
+      "summary": "### Summary `pki.verifyCertificateChain()` didn't apply rfc822Name name constraints to mail addresses in SmtpUTF8Mailbox names in subjectAltName. A CA that is constrained to some mail domains could issue certificates for addresses in others. Fixed in node-forge 1.5.0. ### Details SmtpUTF8Mailbox (RFC 9598) is a kind of otherName for internationalized mail addresses. RFC 9598, section 6, extends rfc822Name constraints to these names. node-forge only checked rfc822Name entries and emailAddress attributes of the subject against such constraints, and ignored SmtpUTF8Mailbox names. OpenSSL rejects these certificates. With the fix, the address is checked like an rfc822Name. If there is an rfc822Name constraint, a SmtpUTF8Mailbox name that is malformed, or whose domain has non-ASCII characters, is rejected. node-forge 1.4.3 was the first version to check name constraints. ### Patches Fixed in node-forge 1.5.0. ### Workarounds Don't use SmtpUTF8Mailbox names (`altNames` entries of type 0 with",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-8vcw-c7rf-mfwq",
+      "publishedAt": "2026-12-28T18:16:54Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "ec0120c0e90a924fedee",
+      "title": "Forge: Certificates can be changed without invalidating their signature through another encoding",
+      "summary": "### Summary node-forge verified the signature of a certificate over a new DER encoding of the parsed certificate instead of the received bytes. Without any key, an attacker could change the encoding of a certificate, including its `serialNumber`, while the signature still verified. Fixed in node-forge 1.5.0. ### Details `cert.verify()` and `pki.verifyCertificateChain()` converted the parsed TBSCertificate to DER and hashed the result. For example, a serial number that was changed from 05 to 0005 was converted back to 05, so the signature was valid, but `cert.serialNumber` was '0005'. Lengths that are not minimal had no effect on the hash either. In addition, the `signatureAlgorithm` field, which is not signed, was not compared with the signed `signature` field. RFC 5280, section 4.1.1.2, requires that they are the same. With the fix, the received bytes are hashed, and a certificate with different algorithm fields fails to verify. The same applies to the encoding of certification reques",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-4f24-j528-49r3",
+      "publishedAt": "2026-12-28T17:00:10Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "bb655b0433d72ed23b91",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "summary": "Animation with varying color backgrounds and \"2027\". Instead of the 0 there are different products, one at a time, and a Google search bar over each product",
+      "category": "AI",
+      "source": "Google AI Blog",
+      "sourceUrl": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+      "publishedAt": "2026-12-28T16:00:00Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "041dfa4ee26b6f1fc946",
+      "title": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)",
+      "summary": "AWS Quick Flows, research, and upgraded chat agents are now available in the AWS GovCloud (US-West) Region. This launch builds on the dashboards, chat agents, and data Q&A that Quick customers in AWS GovCloud (US-West) already use. With Flows, you describe a process in chat and Quick builds an automation you can run on demand or on a schedule. Research turns a single question into an in-depth report with citations drawn from many sources. Chat agents can now work together on complex tasks, apply skills that teach Quick how your team handles a specific task, and keep working after you close your browser. Chat modes let you balance speed and depth for each request, using models available through Amazon Bedrock, and BI teams can now generate analyses and edit dashboards by asking in plain language. With Microsoft 365 GCC High connectivity (Microsoft's environment for US government data), teams can bring their Outlook, Word, OneDrive, and SharePoint content into this work, moving from a qu",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "publishedAt": "2026-12-28T15:00:00Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
+    {
+      "id": "982ceb0380ccdf5329a8",
+      "title": "Celebrating our Google Intelligent Endpoints Champions and Partners",
+      "summary": "Organizations around the world are redefining modern work, security, and productivity with Google Intelligent Endpoints . From safeguarding sensitive data in heavily regulated industries to mobilizing frontline workforces at scale, our enterprise customers and partners are constantly pushing boundaries. Together, we are building solutions and devices that aren’t just improving daily workflows, they’re setting new standards for entire industries. Read on to learn about the customers and partners leading the charge! Celebrating our enterprise customer champions Decathlon: Sébastien Morier challenged retail IT norms by replacing legacy devices with ChromeOS and Android Enterprise across store teammates— championing their cloud-first storefront and secure browsing blueprint with peers. FBI: Represented by David Waters, the Federal Bureau of Investigation set the gold standard for Android in the public sector, proving the power and security of Android Enterprise and Pixel devices across the",
+      "category": "Cloud",
+      "source": "Google Cloud Blog",
+      "sourceUrl": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners/",
+      "publishedAt": "2026-12-28T08:00:00Z",
+      "fetchedAt": "2026-12-29T01:37:09Z"
+    },
     {
       "id": "8dea521fff24edcb2da5",
       "title": "Modernising speed.python.org",
@@ -312,16 +522,6 @@
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
-      "id": "54ad809b5972ff060113",
-      "title": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
-      "summary": "### Summary Workspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python. This advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail setup flow. ### Impact A crafted `CLOUDSDK_PYTHON_ARGS` value could make the trusted Python interpreter execute attacker-supplied code when Gmail setup ran `gcloud`. The code ran with the OpenClaw host user's permissions and could read credentials, modify files, or start other processes. ### Patched Versions The first stable patched version is `2026.8.1`. ### Mitigations Upgrade to `openclaw@2026.8.1` or later. Before upgrading, run Gmail setup only from trusted workspaces and clear inherited `CLOUDSDK_*` variables before invoking it.",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv",
-      "publishedAt": "2026-12-22T22:43:47Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
       "id": "aec60bddfdd2fbd319d0",
       "title": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions",
       "summary": "You can now stream rows directly into Apache Iceberg tables in Amazon S3 Tables in 9 additional AWS Regions: US West (N. California), Canada (Central), Asia Pacific (Hong Kong, Hyderabad, Malaysia, Osaka, Thailand), and Europe (Milan, Spain). With direct streaming ingestion, your applications, devices, and services can write rows to Iceberg tables with a single API call, without running ingestion infrastructure. For workloads that require near real-time data freshness, the PutRows API can lower costs by up to 80% compared to building and managing your own streaming ingestion. You can send rows in JSON or Avro OCF format, and any number of producers can write to the same table at once. S3 Tables validate every row against your table schema, write your rows into Parquet format, and compact files automatically. Rows become queryable in about a minute by any Iceberg-compatible engine, including Amazon Athena, Amazon Redshift, Apache Spark, and DuckDB. To see where direct streaming ingestio",
@@ -330,166 +530,6 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/",
       "publishedAt": "2026-12-22T20:00:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "ee29563623f623d4c5c2",
-      "title": "zeep: XML Signature Wrapping in WS-Security signature verification",
-      "summary": "### Summary zeep's WS-Security signature verification (`zeep.wsse.signature.Signature`, `MemorySignature`, `BinarySignature` and `verify_envelope()`) is vulnerable to XML Signature Wrapping (XSW). Verification checked that the signature was cryptographically valid for the elements it referenced, but not that those elements were the ones the application processes. An attacker holding any message signed by the trusted party can make zeep accept a message with an arbitrary, unsigned SOAP Body. ### Details For every `ds:Reference` in the signature, zeep looked up the first element anywhere in the document with a matching `wsu:Id` and let xmlsec verify the digest over it. It never checked that the SOAP Body (the direct child of the Envelope) was among the signed elements, nor that the referenced `wsu:Id` was unique. An attacker can move the original, signed Body into another part of the envelope (e.g. a bogus header element) and insert their own Body: ... ... Alice Charlie This message pass",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-26xg-pprf-xrpv",
-      "publishedAt": "2026-12-22T19:48:55Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "3bf4d0f296c9ba7eaf48",
-      "title": "domutils: Nested feed items multiply media objects in getFeed()",
-      "summary": "### Impact Applications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent. ### Affected versions `>= 2.8.0, < = 4.0.2`. `getFeed()` was added in 2.8.0. ### Patches Fixed in 4.1.0, which treats an item nested in another item as part of that item. ### Workarounds Reject feeds that have an `item` or `entry` element inside another one before calling `getFeed()`. ###",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-67qx-9g9r-35qr",
-      "publishedAt": "2026-12-22T19:48:52Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "2302d4ac89efa685901a",
-      "title": "@enclave-vm/core: Sidecar policy allowComposites: false can be bypassed",
-      "summary": "### Summary With the reference sidecar enabled and `allowComposites: false` (the default at `STRICT` and `SECURE`), a script could still make the host resolve a composite of stored references. The policy was applied where a composite is built by the `+` operator, not where it is resolved. ### Details All references are to v2.18.0, `libs/core/src/sidecar/reference-resolver.ts`. The sidecar keeps large tool results on the host and gives the script a reference. Concatenating references produces a composite handle that the host expands when the value is passed to a tool. `allowComposites: false` forbids that: the concatenation helper refuses to build one. `resolve()` did not look at the policy. A composite handle is plain data of a known shape, so an object of that shape written by the script was expanded like one the operator had built. The fix: `resolve()` applies the policy, so a hand-written handle is refused like the operator that would have built it. ### Proof of concept No reproduct",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-5hp9-7522-fv96",
-      "publishedAt": "2026-12-22T19:48:45Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "9281121ab405e2b71300",
-      "title": "sanitize-html: SMIL attributeName extra-colon bypass (e.g. \"xlink:href:x\") allows javascript: URI injection (XSS); incomplete fix of GHSA-374f-7chj-9948",
-      "summary": "### Summary sanitize-html 2.18.0 and 2.18.1 (latest) still let a SMIL ` ` or ` ` element animate a link's `xlink:href` to a `javascript:` URL when `attributeName` has an extra colon, for example `attributeName=\"xlink:href:x\"`. The 2.18.0 fix (GHSA-374f-7chj-9948) removes animate/set when `attributeName` is `href` or `xlink:href`, but the extra-colon spelling is kept together with `values=\"javascript:...\"`, and Chrome resolves it to `xlink:href`. Clicking the link then runs the script. This looks like an incomplete fix of GHSA-374f-7chj-9948. ### Affected configurations Default options are **not** affected (svg/animate are not allowed, and the payload is stripped). It affects configurations that allow SVG animation elements: - allow-all: `{ allowedTags: false, allowedAttributes: false, allowedSchemes: ['http', 'https'] }` - an allowlist on top of the defaults that adds `svg`, `animate` (or `set`), `a`, and allows the animate attributes `href`, `attributename`, `values` - the documented",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-8g6g-w2rq-xcmc",
-      "publishedAt": "2026-12-22T19:47:59Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "7efa3cd1c9332b1c4c9f",
-      "title": "OpenDJ isInternalAddress IPv6 Transition Address Bypass",
-      "summary": "### Impact The DSMLv2 gateway (`opendj-dsml-servlet`) can fetch `xsd:anyURI` values server-side. Since 5.1.2 this feature is disabled by default, and when it is enabled the gateway refuses URIs whose host resolves to a loopback, link-local, private or reserved address (GHSA-68r5-9hpg-7qw9). That check is incomplete: some IPv6 address forms that carry an IPv4 address inside them are not recognized as internal. A DSML client allowed to send add or modify requests to the gateway can use such an address to make the gateway connect to internal hosts and services, including a cloud metadata endpoint, that the check is meant to keep out of reach. The fetched content is stored as the attribute value of the request, so a client that can read the entry back can read the response. Whether an internal target can actually be reached depends on the network of the host running the gateway: there must be a route that translates or tunnels these IPv6 addresses to IPv4. Only deployments that meet both o",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-97x5-8pm7-xfp7",
-      "publishedAt": "2026-12-22T19:47:34Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "5963d360fbcda6b2a26e",
-      "title": "OpenAM: Stored/pre-auth SSRF bypass via IPv6 transition addresses (NAT64/6to4/Teredo)",
-      "summary": "## Summary OpenAM 16.1.2 added a URL validator that is meant to stop server-side request forgery (SSRF) through URLs that OpenAM fetches on a client's behalf: the `sector_identifier_uri` supplied during OpenID Connect dynamic client registration (CVE-2026-63467) and the callback URL registered through the entitlement listener REST endpoint (CVE-2026-63484). The address check in that validator is incomplete. A specially crafted URL passes validation and still makes OpenAM connect to an internal, loopback or link-local destination that the 16.1.2 fix was meant to block. The two original issues are therefore not fully fixed in 16.1.2. This advisory is published ahead of the fixed release so that operators can apply the workarounds below. Technical details of the bypass are deliberately withheld until OpenAM 16.1.3 is available. ## Impact An attacker who can make OpenAM fetch a URL — anyone able to register an OpenID Connect client (unauthenticated when *Allow Open Dynamic Client Registrat",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-xq25-2x9w-94w9",
-      "publishedAt": "2026-12-22T19:47:24Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "802ff11f780a3d51d3db",
-      "title": "OpenAM: unauthenticated federation-management operations via Liberty ID-FF endpoints",
-      "summary": "## Summary OpenAM's legacy Liberty ID-FF (Liberty Alliance 1.x) federation endpoints — the SOAP receiver and the HTTP-Redirect binding servlets — accept federation-management requests without authenticating the caller. With the default configuration these requests are not required to be signed, so nothing verifies that a request really comes from the circle-of-trust partner it claims to come from, and there is no check that the caller is entitled to act on the targeted user. This advisory is published ahead of the fixed release so that operators can apply the workarounds below. Technical details are deliberately withheld until OpenAM 16.1.3 is available. ## Impact An unauthenticated remote attacker who can reach the ID-FF endpoints of a hosted Liberty ID-FF provider and holds a targeted user's federation handle — which a malicious or compromised circle-of-trust partner has by design — can, on behalf of that user: - terminate the user's federation (persistent loss of the account linkage",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-qcqm-7432-wg7r",
-      "publishedAt": "2026-12-22T19:47:08Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "6b7de0111ecc0e7898c8",
-      "title": "OpenAM: arbitrary class loading and instantiation via the entitlement applications REST endpoint",
-      "summary": "## Summary The entitlement *applications* (policy set) REST endpoint under `/json/{realm}/applications` lets the caller configure several extension points of a policy set by Java class name. Before OpenAM 16.1.3 those class names are used as supplied: the named class is loaded, statically initialised and instantiated inside the OpenAM JVM before OpenAM checks that it actually implements the expected extension interface. As a result, any class on the server classpath with a public no-argument constructor can be forced to run its static initialiser and constructor, whether or not it has anything to do with entitlements. This advisory is published ahead of the fixed release so that operators can apply the workarounds below. Technical details are deliberately withheld until OpenAM 16.1.3 is available. ## Impact An authenticated caller holding the privilege to modify entitlement applications in a realm — the top-level administrator, or a delegated administrator with the `RealmAdmin`, `Polic",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-6jpj-522x-53vv",
-      "publishedAt": "2026-12-22T19:46:35Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "d0f76bc7553a5e6bc461",
-      "title": "Snowflake drivers: Workload identity attestation generated before login host validation",
-      "summary": "In affected Snowflake drivers, WORKLOAD_IDENTITY authentication requests a cloud workload-identity token and attaches it to the login request without verifying that the configured host is a Snowflake endpoint. An attacker who can modify the connection configuration can cause the driver to mint a fresh attestation and send it to a host they control. The captured token can be replayed to Snowflake for its remaining lifetime in accounts where that workload identity is already registered. On Azure, the token audience is also taken from connection configuration. Combined with an attacker-controlled host, the driver can request a Managed Identity access token scoped to a non-Snowflake Azure resource and deliver it to the attacker. That path is the only case in which impact extends beyond Snowflake; it is bounded by the token lifetime and the managed identity’s permissions. Successful exploitation requires WORKLOAD_IDENTITY authentication on a workload that already has an ambient cloud identi",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q57w-g8rw-8595",
-      "publishedAt": "2026-12-22T19:45:53Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "cbfb3dcd49884f20ce8f",
-      "title": "NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket",
-      "summary": "### Summary Any unprivileged local user can make the NetBird daemon read arbitrary files as root. The daemon socket at `/var/run/netbird.sock` accepts unauthenticated local requests. By setting an arbitrary path through `RegisterUILog` and then requesting a debug bundle, an attacker can cause the root-privileged daemon to include that file in the bundle and upload it to an attacker-controlled loopback endpoint. ### Details The issue is probably caused by the interaction between `RegisterUILog` and `DebugBundle`. `RegisterUILog` accepts a caller-controlled filesystem path without restricting it to a legitimate NetBird log file. `DebugBundle` later opens that path using the daemon’s privileges and adds its contents to the generated archive. The caller also controls the bundle upload endpoint. As a result, an unprivileged local process can point the UI log path at a root-only file, request a bundle, and receive the file contents over e.g. `127.0.0.1`. No NetBird account, administrative pr",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-28q5-j9qm-gx35",
-      "publishedAt": "2026-12-22T19:45:23Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "d0ae144487faa022eac3",
-      "title": "DevGuard may allow adding arbitrary users to an organization without their consent",
-      "summary": "### Impact The organization “change role” endpoint grants a role to any user ID passed in the URL path without verifying that the user was ever invited to, or is already a member of, the organization: ``` PUT /api/v1/organizations/{org}/members/{userID} ``` `OrgController.ChangeRole` (controllers/org_controller.go:282-316) immediately revokes and (re)grants the role for the supplied `userID`. It never checks for an existing invitation or membership. The legitimate join flow (`AcceptInvitation`, controllers/org_controller.go:212) requires the invited user to authenticate and to match the invitation email before any role is granted — this endpoint bypasses that. A user ID of an unrelated person can be obtained from readable members listing of a public organization and then added to the attacker's own organization. The application responds `200 OK` with no confirmation from, or notification to, the affected user. The victim subsequently sees the attacker's organization in their overview a",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-m62h-gqp7-9jrw",
-      "publishedAt": "2026-12-22T19:45:14Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "bf6910e3e92e2428b10f",
-      "title": "chrome-devtools-axi: DNS rebinding against the unauthenticated local bridge yields full control of the user's Chrome session via arbitrary CDP commands",
-      "summary": "### Summary `chrome-devtools-axi` runs a long-lived local \"bridge\" HTTP server (default `http://127.0.0.1:9224`) that proxies requests straight into `chrome-devtools-mcp`, which drives a real Chrome instance over the Chrome DevTools Protocol (CDP). The server's request handler dispatches purely on HTTP method and path: it performs **no `Host` header validation, no `Origin` validation, and no authentication of any kind** (no token, cookie, or secret) on any route — including `POST /call`, which executes arbitrary CDP tools such as `evaluate_script`, `navigate_page`, `take_screenshot`, `click`, and `fill`. Because the bridge is a persistent, unauthenticated, loopback HTTP service with a known port, it is a textbook DNS-rebinding target. Any web page the victim merely visits while a bridge is running can rebind its own attacker-controlled domain to `127.0.0.1` and then speak to the bridge from inside the victim's browser. With CDP tool access it can execute JavaScript in whatever pages th",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-x439-jhfh-v9x2",
-      "publishedAt": "2026-12-22T19:44:50Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "d9ae3cf0ef3733ada11d",
-      "title": "fastCRW: Admin and metrics routes are not covered by API key authentication, and CORS defaults to permissive",
-      "summary": "### Impact In `crw-server` before 0.26.1 the API key authentication layer was applied only to the API router. Three operational routes were mounted on the base router and therefore sat outside that boundary: - `POST /admin/breakers/reset` - `GET /metrics` - `GET /metrics/renderer-breakers` On a deployment that had API keys configured, these three routes were still reachable with no credential. The whole application was additionally wrapped in a permissive CORS layer, so they answered with `Access-Control-Allow-Origin: *` and could be driven cross-origin from any website an operator happened to visit. An unauthenticated caller could reset the renderer circuit breakers (availability tampering) and read internal telemetry. Deployments with no API keys configured were already fully open by design, which is documented behaviour, but the permissive CORS default widened that exposure to any web page in the operator's browser. This is not remote code execution, and the SSRF protections in `url",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-qq8c-fch4-cxq7",
-      "publishedAt": "2026-12-22T19:44:39Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "24bbcd15f35640b6dab6",
-      "title": "AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer",
-      "summary": "- Vulnerabilities and Impacts AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: - Vulnerability — pickle.loads() before signature verification (line 6797) CONFIRMED. The exact sequence is: message = pickle.loads(data) # line 6797 — deserializes first if not self._verify_signature(...): # line 6802 — verifies AFTER This is a real pre-auth deserialization vulnerability. Any attacker who can reach the socket can send crafted pickle data that executes arbitrary code BEFORE the signature is ever checked. - Patches The Problem Has been Patched, the underlying patches are: Fixed in 0.8.2: → Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES external IPs instead of allowing all → Startup validation warns about dangerous config combinations → Loopback (127.0.0.1) always permitted for local agent comms → DEVELOPMENT/STAGING retains allow-all behavior with explicit warning since local P2P testing requires it -> used json.load",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-cj6c-8r52-wgg4",
-      "publishedAt": "2026-12-22T19:44:18Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "128c33f0896fd7d22ee9",
-      "title": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer",
-      "summary": "- Vulnerabilities and Impacts AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: ✅ Vulnerability — allowed_ips empty = allow all (line 5714) CONFIRMED. The logic: if self.allowed_ips and ip not in self.allowed_ips: return False When allowed_ips is an empty set (default, line 5652), the condition short-circuits to False → return True → all IPs allowed. This is by design per the comment \"Empty = allow all\" but combined with claim 1, means ANY IP can trigger the unsafe deserialization. - Patches The Problem Has been Patched along with other related Vulnerabilities, the underlying patches are: Fixed in 0.8.2: → Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES external IPs instead of allowing all → Startup validation warns about dangerous config combinations → Loopback (127.0.0.1) always permitted for local agent comms → DEVELOPMENT/STAGING retains allow-all behavior with explicit warning since local P2P testing requir",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-38q3-4r84-crr8",
-      "publishedAt": "2026-12-22T19:43:09Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "4dc54cc248d3a99eaffb",
-      "title": "AbstractIntegratedModule: Unrestricted binding Security Vulnerability in the P2P Layer",
-      "summary": "### Vulnerabilities and Impacts - AbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes: - Vulnerability — binds to 0.0.0.0 (line 6010) CONFIRMED. No IP restriction at the bind level in beta version. - Patches The Problem Has been Patched along with other related Vulnerabilities, the underlying patches are: Fixed in 0.8.2: → Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES external IPs instead of allowing all → Startup validation warns about dangerous config combinations → Loopback (127.0.0.1) always permitted for local agent comms → DEVELOPMENT/STAGING retains allow-all behavior with explicit warning since local P2P testing requires it -> used json.loads encoded with utf-8 for better security. All users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities. - Workarounds AbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent thi",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-qmjv-pqjf-57mh",
-      "publishedAt": "2026-12-22T19:41:39Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
       "id": "485b3725f878d0a2ea3e",
@@ -732,42 +772,12 @@
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
-      "id": "7aa3339623b2611d1d57",
-      "title": "Amazon Connect Customer adds 50 new voices for agentic self-service",
-      "summary": "Amazon Connect Customer adds 50 new voices for agentic self-service across 36 existing locales, bringing the total to more than 200 voice options. With this launch, you can deliver natural conversations in the languages your customers prefer, with a wider range of human-sounding voices to reflect your brand. The expanded voice selection covers English (Ireland, New Zealand, Singapore, South Africa, and the United States), Spanish (Spain), French (Canada), German (Switzerland), Portuguese (Brazil and Portugal), Dutch (Belgium), Arabic (Saudi Arabia and the United Arab Emirates), Japanese, Indonesian, Malay, Thai, Vietnamese, Kannada, Marathi, Tamil, Telugu, Bulgarian, Croatian, Czech, Danish, Finnish, Greek, Hebrew, Hungarian, Norwegian, Polish, Romanian, Swedish, Turkish, and Ukrainian. To learn how to build voice AI experiences with Amazon Connect Customer’s agentic self-service capabilities, see the Conversational AI page . For supported languages and Region availability, see Support",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-50-new-voices/",
-      "publishedAt": "2026-12-21T20:13:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "70e2abf562108e02aaa8",
-      "title": "Amazon Connect Customer Profiles now supports Amazon Connect Customer Global Resiliency",
-      "summary": "Amazon Connect Customer Profiles supports global resiliency for your customer data stored within Amazon Connect Customer. You configure Customer Profiles once in the source Region, and the service copies the customer profile configuration, calculated attribute definitions, and layouts to the replica Region. Profile data replicates in both directions, so representatives in either Region have a consistent view of the same customer profiles in the agent workspace. For example, when a representative in US East (N. Virginia) updates a customer's contact information, that change is available to representatives in US West (Oregon). This consistency is maintained whether both Regions carry live traffic or one Region handles the full workload supporting business continuity. This feature is available in the US East (N. Virginia) and US West (Oregon) linked Regions. To get started, contact your AWS account team or an AWS representative. To learn more, see the Amazon Connect Administrator Guide an",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-profiles-global-resiliency/",
-      "publishedAt": "2026-12-21T20:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
       "id": "e669418c5b4349ccea2c",
       "title": "Kubernetes v1.38: kubectl user preferences (kuberc) are now stable",
       "summary": "Kubernetes has always been rather strict when it comes to backwards compatibility. You can read about it in the version skew policy or in the deprecation policy . On the one hand, this strong guarantee ensures that our users can always rely on kubectl's behavior to be consistent across versions. At the same time, this puts a lot of pressure on the kubectl maintainers to ensure that this statement remains true. Unfortunately, sometimes this means not being able to introduce breaking changes, even when they would protect users from unintentional deletions. kuberc solves this by letting each user opt into safer behavior, without breaking anyone else's scripts. That's why, on behalf of Kubernetes SIG CLI, I'm excited to announce that kubectl user preferences ( kuberc ) are graduating to stable in the 1.38 release. The functionality of kuberc can be divided into three main categories: Aliases let you create shorter alternatives to built-in kubectl commands, optionally with preset flags and",
       "category": "DevOps",
       "source": "Kubernetes Blog",
       "sourceUrl": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
-      "publishedAt": "2026-12-21T18:30:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "6bf0f779cf9dd455e162",
-      "title": "Amazon Connect Customer now supports four new locales for agentic voice experiences",
-      "summary": "Amazon Connect Customer now supports four new locales for agentic voice, with 18 new natural-sounding voices across Catalan (ca-ES), Basque (eu-ES), Galician (gl-ES), and Cantonese (zh-HK). With this launch, you can deliver natural, human-like voice AI experiences to a broader range of customers across more regions and languages. To learn about Amazon Connect Customer’s agentic self-service capabilities and how to deliver voice AI experiences in more languages, see the Conversational AI page . For supported languages and Region availability, see Supported languages and Availability of Connect Customer features by Region in the Connect Customer Administrator Guide. To learn more about Amazon Connect Customer, an agentic AI solution that helps enterprises deliver exceptional customer experiences, visit the Amazon Connect Customer website .",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-4-new-locales/",
       "publishedAt": "2026-12-21T18:30:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
@@ -1210,16 +1220,6 @@
       "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming",
       "publishedAt": "2026-12-15T18:00:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "472a13cd5b8ace52619d",
-      "title": "A more helpful creative agent in Google Flow",
-      "summary": "a video showing the flow launch film",
-      "category": "AI",
-      "source": "Google AI Blog",
-      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-      "publishedAt": "2026-12-15T18:00:00Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
       "id": "7d1cdba7924a167df817",
