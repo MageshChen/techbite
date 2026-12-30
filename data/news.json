@@ -1,185 +1,305 @@
 {
-  "fetchedAt": "2026-12-30T05:39:57Z",
+  "fetchedAt": "2026-12-30T13:54:21Z",
   "articles": [
     {
-      "id": "235c730129a6b9e6da44",
-      "title": "Bun's bundled brotli decoder has an out-of-bounds write (CVE-2026-111497)",
-      "summary": "### Summary Bun bundles Google's brotli library. CVE-2026-111497 is an out-of-bounds write in the brotli decoder. The brotli project states that it permits remote code execution. Bun 1.4.3 and earlier bundle an affected version of brotli, and they decode brotli data from untrusted sources. Bun 1.4.4 updates brotli to 1.2.1, which contains the fix. This is a bug in the brotli library, not in Bun's own code. Other projects that bundle brotli are affected in the same way. Node.js published fixes on October 21, 2026. ### Details The bug is in the brotli decoder. Affected versions of brotli are 1.0.3 to 1.2.0, except the fixed releases 1.0.10 and 1.1.1. Bun 1.4.3 bundles brotli 1.2.0. These Bun APIs pass data to the decoder: - `fetch`. It sends `Accept-Encoding: gzip, deflate, br, zstd` by default and decodes a response with `Content-Encoding: br` automatically. A server that an application connects to can therefore send data to the decoder. - `node:zlib`, including `brotliDecompress`, `bro",
+      "id": "fc42a9245858c396bfdc",
+      "title": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
+      "summary": "### Summary HTML Minifier decodes character references as well as CSS and JavaScript escapes. In doing so, it could write template delimiters that the source had escaped, for example ` < %` or `\\x3c%` as ` < %`. If the output then goes through a template engine, untrusted text that was correctly escaped runs as template code. You’re only affected if all of the following apply: 1. The file contains untrusted text (escaped) *before* it is minified. 2. You use one of the options below. Default options are only affected in the `content` of viewport `meta` elements. 3. A template engine (e.g., EJS, ERB, PHP, Handlebars, or a client-side one like Vue) processes the output *after* minification. ### Details | Where | Option | | --- | --- | | Event handler attributes | `minifyJS`, `decodeEntities` | | Other attributes | `decodeEntities` | | Text, including `title` and `textarea` elements | `decodeEntities` | | `srcdoc` attributes | Any option that minifies their content (e.g., `collapseWhitespa",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-663w-cv8g-jj2p",
-      "publishedAt": "2026-12-29T23:16:53Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-fqqw-8w82-9whr",
+      "publishedAt": "2026-12-30T00:52:20Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "4364ee051abc48fdac39",
-      "title": "UAParser.js: Polynomial ReDoS (Regular-Expression Denial-of-Service) in Naver and Archos detection",
-      "summary": "The regular expression patterns used to recognize the `Naver` InApp browser and `Archos` devices can take a very long time to process certain specially crafted User-Agent strings, which can keep a server busy for a long time. Only server-side use of UAParser.js is affected, and the impact is availability only. When UAParser.js runs in a browser, an attacker can only slow down their own page. The fixes are in these commits: - https://github.com/faisalman/ua-parser-js/commit/40a3b94f5e751c16ab5683c31fd0ca0df7e6e6a3 - https://github.com/faisalman/ua-parser-js/commit/66ec1c94fc77926a3c850671def8b5dcbea3576d Please upgrade to one of these versions: - `0.7.42` - `1.0.42` - `2.0.11`",
+      "id": "6fe085971021437e03fe",
+      "title": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
+      "summary": "With `minifyJS` or `minifyCSS`, HTML Minifier could write escaped ampersands in attribute values (e.g., `\\u0026#34;` in event handlers) as character references, which browsers decode, so that untrusted text could end the string it’s in and run as code. The same problem affects scripts (`minifyJS`) and style sheets (`minifyCSS`) in unencoded `srcdoc` attributes, where it can add markup that runs scripts without user interaction, and `style` attributes (`minifyCSS`), where it can add styles. These affect `html-minifier` from 5.0.0 and `html-minifier-next` (`srcdoc` scripts from 1.4.x, the others from 4.x), but not `html-minifier-terser`. Update to `html-minifier` 5.6.3. `html-minifier-next` is deprecated and will not get a fix; switch to `html-minifier`, which continues it. If you can’t update or switch, disable `minifyJS` and `minifyCSS`. The original report follows. It covers event handlers in 5.6.2 only; see above for the full scope and the affected versions. Don’t use the fix it sugg",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-xmcr-vgrj-vxj8",
-      "publishedAt": "2026-12-29T23:15:30Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3",
+      "publishedAt": "2026-12-30T00:51:28Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "5a30ddb4fc1281c0cdcf",
-      "title": "OpenTelemetry-Go: Malformed HTTP input can cause loss of unrelated spans in an OTLP export batch",
-      "summary": "### Summary The OpenTelemetry Go OTLP exporters can place a string containing invalid UTF-8 into a protobuf string field. Protobuf marshaling then rejects the entire export request. In a reproduced trace configuration, an unauthenticated HTTP request supplies the malformed string through its `User-Agent` header. When the resulting span shares a batch with spans from other requests, none of the spans in that batch reach the collector. Repeated malformed requests can cause continuing trace loss while the application continues serving requests. ### Affected configuration and attacker capability The reporter reproduced this with `go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp` v0.72.0, OpenTelemetry Go SDK and OTLP/HTTP trace exporter v1.47.0, and a `BatchSpanProcessor`. The HTTP endpoint accepted requests without authentication. The attacker controls request metadata bytes, such as `User-Agent`; they need no collector credentials, application account, or cooperation from an",
+      "id": "9ba6e8923be142b8bc49",
+      "title": "Forge: pem.decode() reads a different PEM message than other parsers",
+      "summary": "### Summary For some PEM strings with more than one message or body, `pem.decode()` skipped the first message and returned a later one with the same label, while OpenSSL and Node.js read the first one. An application that checks a certificate or CSR with node-forge and then passes the same PEM string to another parser can use one that was not checked. Fixed in node-forge 1.5.0. ### Details There were three cases: - The optional headers of a message could extend past its END line. With a complete first message, then a blank line, another body and an END line, the whole first message was read as headers of the second body. - A message without an END line before the next BEGIN line was skipped. - A message with an invalid character was skipped, for example a control character at the end of a line, which OpenSSL and Node.js ignore. All functions that read PEM use `pem.decode()`, such as `pki.certificateFromPem()` and `pki.certificationRequestFromPem()`. node-forge's own checks, such as sig",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-49pp-h3pg-v763",
-      "publishedAt": "2026-12-29T23:14:59Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-2c5r-wgj8-9fr5",
+      "publishedAt": "2026-12-30T00:50:51Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "3cf78d6c418dcf24d5f8",
-      "title": "OpenTelemetry-Go: OTLP retry budget bypass on saturated throttle can block exports",
-      "summary": "## Summary A retryable OTLP response can make the exporter retry loop bypass `RetryConfig.MaxElapsedTime`. In current HTTP exporter releases, a parseable `Retry-After` value of at least 9,223,372,037 seconds, or a sufficiently distant HTTP date, becomes `math.MaxInt64` as a `time.Duration`. The loop checks `elapsed + throttle > maxElapsedTime`; that addition overflows, so it starts an effectively 292-year wait instead of rejecting a delay beyond the retry budget. With OpenTelemetry Go v1.47.0's HTTP exporters, a synchronous trace export without a caller deadline can therefore block `span.End()` after one crafted response. This is a conditional availability issue in the SDK and its host application, not a vulnerability reachable through arbitrary telemetry input. ## Affected component and configuration The affected released Go module paths below all start with `go.opentelemetry.io/otel/exporters/otlp/`. The first affected version is the first published version in which a collector-contr",
+      "id": "7eab79bb004c96631d9b",
+      "title": "Forge: Denial of service via many signature checks in certificate chain verification",
+      "summary": "### Summary `pki.verifyCertificateChain()` didn't limit the number of signature checks done with keys from an untrusted certificate chain. A chain of 47 certificates (64 KB) with large RSA public exponents blocks the event loop for 10 seconds or more. Checking name constraints with long directory names could also take that long. Fixed in node-forge 1.5.0. ### Details The signature of each certificate in a chain is verified with the key of the next one, from the end-entity certificate up. Only at the end of the chain is it known if the chain is trusted, so all these keys can be chosen by the sender. The fix for GHSA-fmgx-xj44-xhxr in node-forge 1.4.5 limited the key sizes, and so the time for one check, but not the number of checks. `forge.tls` verifies the chain of the peer during the handshake: in a client, and in a server with `verifyClient` enabled. With the fix, the total work for the keys of a chain is limited to about that of one check with the largest allowed key. That is enough",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-fjhj-hvgg-j937",
-      "publishedAt": "2026-12-29T23:13:48Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-6jp5-wpxx-g65c",
+      "publishedAt": "2026-12-30T00:49:31Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "a8db7dfbb63d972e8481",
-      "title": "OpenTelemetry Go: Malformed OTLP exporter headers can disclose credentials in application logs",
-      "summary": "## Summary During OTLP exporter configuration, malformed header settings can place credentials in diagnostic output. In `otlploggrpc` and `otlploghttp`, one malformed entry in `OTEL_EXPORTER_OTLP_HEADERS` or `OTEL_EXPORTER_OTLP_LOGS_HEADERS` causes an error containing the **entire raw header setting**, including otherwise valid credential headers. The default OpenTelemetry error handler writes that error to stderr. The metric and trace exporters report the malformed entry or value, rather than the complete setting. ## Affected components and configuration The affected Go modules have the prefix `go.opentelemetry.io/otel/exporters/otlp/`. The affected released versions are: | Module suffix | Affected versions | | --- | --- | | `otlplog/otlploggrpc` | `0.5.0` through `0.23.0` | | `otlplog/otlploghttp` | `0.2.0-alpha` through `0.23.0` | | `otlpmetric/otlpmetricgrpc`, `otlpmetric/otlpmetrichttp` | `0.34.0` through `1.47.0` | | `otlptrace/otlptracegrpc`, `otlptrace/otlptracehttp` | `1.11.2`",
+      "id": "c6107c375629da11a8fc",
+      "title": "Forge: PKCS#12 and X.509 authentication bypass via ASN.1 BMPString values accepted as OCTET STRINGs",
+      "summary": "### Summary node-forge accepted an ASN.1 BMPString in three places that require an OCTET STRING: chunked PKCS#7 data in a PKCS#12 file, the value of an X.509 certificate or CSR extension, and the certificate in a PKCS#12 certificate bag. A MAC or signature could then match although the parsed data differs from what was authenticated. Fixed in node-forge 1.4.6. ### Details `asn1.fromDer()` returns a BMPString as a string of 16-bit characters. The places above used the value as a binary string, with one byte per character, without checking its type. The hash functions read each character as one byte: depending on its position, the high bits of a character above 0xFF are dropped or change the preceding byte. The parsers see the whole character. So a value with such characters can have the same hash as the original bytes and still be parsed as something else. - `pkcs12.pkcs12FromAsn1()` joined the chunks of constructed PKCS#7 data without checking their types, before the MAC check. - `pki.",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-g3pw-h497-xqr9",
-      "publishedAt": "2026-12-29T23:12:04Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-gf9w-p28v-g2cc",
+      "publishedAt": "2026-12-30T00:48:15Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "c62b8dfc52d2e13f941b",
-      "title": "HTML Minifier: Cross-site scripting via decoded CSS escapes in minified `style` elements",
-      "summary": "### Summary With `minifyCSS` enabled (including the comprehensive preset and the CLI’s `--zero` mode), CSS escapes in strings and `url()` values are decoded by Lightning CSS and the result is written back into `style` elements unchecked. CSS that spells ` ` only through escapes (e.g., `\\3c /style>`) ends the element early after minification, letting following text be parsed as markup. In inline SVG, decoded ` < ` is written as markup, and with `minifySVG` the style sheet can be wrapped in a CDATA section that an escaped or HTML-escaped `]]>` closes. ### Impact Cross-site scripting where pages place untrusted values into CSS inside `style` elements (e.g., via a template engine’s CSS escaping) and are minified with `minifyCSS`. Default options and the conservative preset are not affected. ### Patches Fixed in html-minifier 5.5.1 (html-minifier-next 9.1.3). ### Workarounds Disable `minifyCSS`, or don’t place untrusted values in `style` elements. ### Credit Chris Purcell (L3Digital LLC), f",
+      "id": "42bf671d366d61bb5968",
+      "title": "Forge: TLS client certificate requirement bypass via session resumption",
+      "summary": "### Summary A `forge.tls` server with `verifyClient` set to `true` resumed sessions that were established without a client certificate. Fixed in node-forge 1.4.6. ### Details When a server resumes a session, the client doesn't send a certificate. The session cache didn't store whether the client had sent one when the session was established. If a server that requires a client certificate shares its session cache with a server that doesn't (`verifyClient` set to `false` or `'optional'`), a client could establish a session with the second server and resume it with the first one. With the fix, a server with `verifyClient` set to `true` only resumes a session that was established with a client certificate. Otherwise, it does a full handshake. The report also describes that a client could resume a session with another host. That is GHSA-wh4r-fjr5-fj52. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Use a separate session cache for each server, or don't set `sessionCache`. In the `co",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-82cr-xv6r-xmmx",
-      "publishedAt": "2026-12-29T23:10:45Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-w9q8-q27m-pgqx",
+      "publishedAt": "2026-12-30T00:47:04Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "aaeaa92a2300a3c44622",
-      "title": "node-tar ignores the ustar path prefix when the version field isn't '00', unlike GNU tar and Python",
-      "summary": "## Summary node-tar joins the 155-byte ustar `prefix` field onto the entry name only when the magic+version bytes exactly equal `ustar\\0` + ASCII `00`. A version field of two NUL bytes (`ustar\\0\\0\\0`) — which GNU tar 1.35 and Python `tarfile` both accept as valid ustar and for which they both honor the prefix — causes node-tar to skip the entire prefix-join block, so the path becomes just the short `name` and the attacker-controlled 155-byte prefix (which can carry directory components or `../` traversal) is silently dropped. All three parsers read the archive cleanly; node-tar is the lone outlier against BOTH references. ## Root Cause `src/header.ts:154`: `if (decodeUtf8(buf, off + 257, off + 265) === 'ustar\\u000000')` gates the prefix-join block (header.ts:173-181) on an exact magic+version match. For version bytes `\\0\\0` the string is `'ustar\\0'` which is not equal to the required `'ustar\\u000000'`, so the prefix is never joined. The checksum still validates (version bytes are insid",
+      "id": "37ce6be260901bb9b034",
+      "title": "Forge: TLS server certificate verification bypass via sessions of other hosts",
+      "summary": "### Summary A `forge.tls` client with a session cache offered a session of any host to a server. No certificate is verified when a session is resumed, so a host that the client had connected to before could impersonate another one. Fixed in node-forge 1.4.6. ### Details If `handshake()` was called without a session ID, the client used the first session in its cache, whichever host it was established with. The cache didn't store the host. A server that knows the session can resume it. The `verify` callback is then not called, and `peerCertificate` is null. With the fix, a client only resumes a session that was established with the same `virtualHost`, also if a session ID is passed to `handshake()`. Without a `virtualHost`, a session is only resumed if its ID is passed to `handshake()`. Otherwise, a full handshake is done. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Use a separate session cache for each host, or don't set `sessionCache`. ### Proof of concept The PoC in tests/p",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-8282-h5g3-523j",
-      "publishedAt": "2026-12-29T23:09:30Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-wh4r-fjr5-fj52",
+      "publishedAt": "2026-12-30T00:46:16Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "c74291ddac89c9d6a81a",
-      "title": "node-tar prefers a PAX path over a preceding GNU long name, unlike Python tarfile",
-      "summary": "## Summary node-tar aborts only when a GNU long-name/long-link entry follows a PAX header (the direction fixed in commit `e14c074`). The symmetric order — a GNU `L`/`K` entry *then* a PAX `x` header for the same entry — is not guarded. node-tar prefers the PAX value (agreeing with GNU tar), but Python `tarfile` (3.13/3.14) prefers the GNU-long value, producing a clean entry-name and symlink-linkpath differential. The maintainer's own `e14c074` commit message asserts \"a PAX header after a GNU long name is read, because all the programs agree on it\" — empirically false on Python 3.14. ## Root Cause `src/parser.ts:402` aborts only when `this.#ex && type.startsWith('NextFile')` (PAX-then-GNU). For the GNU-then-PAX order the `x` header is consumed with `type === 'ExtendedHeader'`, so the guard is skipped. At `parser.ts:329-333`, `ex.path ??= longPath` / `ex.linkpath ??= longLinkpath` leave the already-set PAX value winning (`??=` does not overwrite). ## Impact Interpretation differential (C",
+      "id": "080750603d949e94844a",
+      "title": "Forge: TLS certificate verification bypass when replies are processed synchronously",
+      "summary": "### Summary When a `forge.tls` connection refused the certificate of its peer, it sent the fatal alert before it was marked as failed. If the application passes the peer's reply to `process()` before its `tlsDataReady` handler returns, a server with an untrusted certificate can ignore the alert, complete the handshake, and exchange application data. Fixed in node-forge 1.4.6. ### Details On a fatal error, the connection called the `tlsDataReady` handler with the alert, and only then set its `fail` flag, called the `error` handler and closed. If the `tlsDataReady` handler called `process()` with more data from the peer, that data was handled as if no error had occurred. If the connection uses a session cache, and is closed by the application while this happens (for example in the `dataReady` handler), the session with the refused server is cached. A later connection that uses the same cache can resume the session. No certificate is verified for a resumed session, so this also affects co",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-844h-fxvq-x544",
-      "publishedAt": "2026-12-29T23:08:20Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-7v6x-962f-pq9p",
+      "publishedAt": "2026-12-30T00:45:55Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "8f315225352475b27f9f",
-      "title": "node-tar: Trailing-slash regular-file header coerced to Directory discards native size, smuggling body bytes as extra entries past GNU tar",
-      "summary": "## Summary When a ustar header declares typeflag `0` (regular file) but has a name ending in `/`, node-tar reclassifies it to a Directory and then force-zeros its size, discarding the non-zero native ustar size field. The parser then interprets the bytes the header declared as its body as the NEXT header blocks, surfacing entries that both GNU tar and Python `tarfile` hide. Because npm extracts packages with node-tar, a supply-chain audit scanner built on GNU tar or Python sees a benign archive while `npm install` (node-tar) extracts the smuggled files. ## Root Cause In `src/header.ts`: - Lines 140-141: `if (this.#type === '0' && this.path.slice(-1) === '/') { this.#type = '5' }` coerces a trailing-slash regular file to Directory. - Lines 149-151: `if (this.#type === '5') { this.size = 0 }` force-zeros the size, discarding the native ustar size field. The abort guard in `src/parser.ts:361-366` — `(size && noBodyTypes.has(type)) || (type === 'Directory' && ex?.size)` — only fires on a *",
+      "id": "1ca2d0cd1d0625596cae",
+      "title": "Forge: Denial of service via long host names in X.509 name constraint checks",
+      "summary": "### Summary In node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4.6. Earlier versions are not affected. ### Details The wildcard checks added in 1.4.5 (GHSA-v534-89xw-5wvm) scanned a host name more often than needed: - To decide whether a commonName looks like a host name, the position of the first \".\" was searched again for each `*`. This is quadratic in the length of a commonName that consists of `*` characters. - For each excluded dNSName subtree, the first label of the host name was found and searched for a wildcard again, and for wildcards a new host name was built. This multiplies the length of the name by the number of subtrees. The limit on the number of name constraint checks counts pairs of names and subtrees, not their length, so it doesn't pre",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-p4w4-63wp-74wq",
-      "publishedAt": "2026-12-29T23:01:11Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
+      "publishedAt": "2026-12-30T00:45:06Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "e5baa9458b99d21846c7",
-      "title": "node-tar: Oversized PAX header is silently ignored, causing a parser differential that hides archive entries from other tar implementations",
-      "summary": "### Summary When a PAX extended header (`x`) is larger than `maxMetaEntrySize` (1 MiB by default), node-tar silently ignores it and continues. If that header carried a `size` record for the next entry, node-tar uses the ustar `size` field instead, so it frames the archive differently from GNU tar and Python `tarfile`. Bytes that those tools treat as the *content* of one file are parsed by node-tar as *additional archive entries* and extracted. The result is a tarball whose contents differ depending on the tool that reads it: a reviewer or scanner using GNU tar / Python sees a harmless package, while `npm install` (which uses node-tar) writes different files, including replacements for files that appeared earlier in the archive. This still reproduces on tar 8.0.3 (latest) and on tar 7.5.22 as bundled in npm 11.19.1. It looks related to GHSA-qv2w-fc3h-pm27 / GHSA-vmf3-w455-68vh / GHSA-p96f-8xj2-g85p, but those fixes do not cover this case. ### Details - `maxMetaEntrySize` defaults to 1 M",
+      "id": "859e448ddbbb837d67c0",
+      "title": "node-tar: On Windows, extract() writes a file through a symbolic link whose target does not exist",
+      "summary": "### Summary Since 8.2.0, `extract()` and `extractSync()` make each file with an open that has `O_EXCL`, and call `lstat` only when that open fails with `EEXIST`. On Windows this open follows a symbolic link whose target does not exist. The target is created, the content is written there, and the link stays. No warning is given. 8.1.12 removes the link and writes a regular file at the path of the entry. ### Classification - Type: file written through a symbolic link. CWE-59: Improper Link Resolution Before File Access. - Package: `tar` (npm), `extract()` and `extractSync()`, default options. - Boundary crossed: README.md:1616 at v8.2.1, section \"What `extract()` does\": \"No entry is extracted through a symbolic link.\" README.md:289-291, in the notes for an `ExtractFS`, says of the open with `O_EXCL`: \"That `open` must fail with the error code `EEXIST` if an object of any type is at the path, also a symbolic link.\" - Who can do it: the author of an archive. Cases 1 to 3 below need only ar",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-5mp5-f8vr-fwgg",
-      "publishedAt": "2026-12-29T22:58:20Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-h4px-73qx-fmc4",
+      "publishedAt": "2026-12-30T00:44:21Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "b9d2101d98fc14e6ba1b",
-      "title": "node-tar: After a header the parser refuses, its body is read as headers and its PAX fields go to the next entry",
-      "summary": "### Summary The README says that the parser reads archives in the same way as GNU tar and bsdtar, \"Thus an archive cannot show different entries to this package than to GNU tar or bsdtar\" (README.md, \"What extract() does\"). There is one exception in the code. When the parser refuses a header as TAR_ENTRY_INVALID (\"linkpath forbidden\" or \"linkpath required\"), it moves on by one 512-byte block. The size in that header is not used to skip the body, so the body is read as more headers. The pending PAX and GNU long name fields of the refused header are also not cleared, so they apply to the next header that is valid. GNU tar 1.35, bsdtar 3.7.2 and Python tarfile all read these headers as normal entries. On the same archives, list(), extract() and extractSync() of tar 8.0.2 show and write other entries. That includes an entry that the three other programs do not list. tar 7.5.15 does the same on every row. ### Classification - Type: interpretation conflict between tar readers. The parser fra",
+      "id": "0f41196fdc73e111218c",
+      "title": "HTML Minifier: Default `ignoreCustomFragment`s allows XSS by matching text in separate values as one template block",
+      "summary": "**Fixed in html-minifier 5.6.2.** Users of html-minifier-next should move to html-minifier 5.6.2 or later; users of html-minifier-terser can do so at their discretion, if there is no fix for html-minifier-terser. Beyond what’s reported below: * ` ` comments in untrusted text have the same effect as template delimiters. * A single text can be enough, e.g., in a single-quoted attribute value, or with `decodeEntities` or `quoteCharacter`. * Versions before html-minifier 5.0.0 are affected, too, though not by the exact proof of concept below. **Workaround:** Setting `ignoreCustomFragments: []` covers template delimiters, but not `htmlmin:ignore` comments. Without an update, escape ` < ` as ` < ` in untrusted attribute values, and as `\\u003C` in inline scripts. *** ### Summary `minify(page)` treats every ` < % ... %>` as template code, also when ` < %` comes from one user's text and `%>` from another place in the page. It then drops real markup between the two, and an outsider's text that w",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-qm2x-gh7j-rqqf",
-      "publishedAt": "2026-12-29T22:58:02Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-xwg2-h89f-j6f4",
+      "publishedAt": "2026-12-30T00:43:42Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "8cedbc86edd024b80a56",
-      "title": "WooCommerce: Blind SQL Injection in Authenticated Webhook Search API",
-      "summary": "### Impact This vulnerability impacts all WooCommerce sites running 3.3.0 or later of the WooCommerce plugin. Malicious actors (already) having admin access, or API keys to the WooCommerce site can exploit vulnerable endpoints of `/wp-json/wc/v3/webhooks`, `/wp-json/wc/v2/webhooks` and other webhook listing API. Read-only SQL queries can be executed using this exploit, while data will not be returned, by carefully crafting `search` parameter information can be disclosed using timing and related attacks. ### Patches ```diff diff --git a/includes/data-stores/class-wc-webhook-data-store.php b/includes/data-stores/class-wc-webhook-data-store.php index 7feed6e4cc..0815e28fe0 100644 --- a/includes/data-stores/class-wc-webhook-data-store.php +++ b/includes/data-stores/class-wc-webhook-data-store.php @@ -277,7 +277,7 @@ class WC_Webhook_Data_Store implements WC_Webhook_Data_Store_Interface { $limit = -1 < $args['limit'] ? $wpdb->prepare( 'LIMIT %d', $args['limit'] ) : ''; $offset = 0 < $args['",
+      "id": "188b4dc03e37fc76c975",
+      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
+      "summary": "### Summary Under default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k < len; k++)`) on every column `k` that merges even a single pair of rows. This is a residual of `GHSA-cf2h-pxjq-68xw`: a single `6.5 KB` pattern (`M=40, d=8`, within default `MAX_PATTERN_LENGTH = 65,536` and `braceExpandMax = 100,000`) synchronously blocks the Node.js event loop for `3,762.8 ms` (`40.7x` slower than `noext: true`), exceeds `cacheMaxEntryWeight` so every repeated `minimatch()` call pays the full stall again, and scales by `~2x` per `+6` bytes (`d`) and superlinearly in `M`. ### Details - **Tested version & commit**: `v11.0.23` (`main` commit `678d0729db75fa603e4b59f804aa92dcc48210b8`) - **Installation method**: Upstream source clone tested with `tsx` on Node.js `v20.16.0` (runtime dependencies installed via `npm install --omit=dev --ignore-scripts`) - **Depl",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-7vx5-x39w-q24g",
-      "publishedAt": "2026-12-29T22:57:15Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
+      "publishedAt": "2026-12-30T00:40:10Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "6e01ba8030aba23dc66f",
-      "title": "Uproot: Code Injection via TStreamerInfo Metadata",
-      "summary": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`. An attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. When uproot generates and invokes the corresponding reader method, the injected Python expression executes in the context of the process using uproot. ## Impact Arbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths. ## Patches Uproot [v5.7.5](https://github.com/scikit-hep/uproot5/releases/tag/v5.7.5) contains the patch. Users of packages that depend on Uproot, such as Coffea, should update Uproot too. ## References - https://nvd.nist.gov/vuln/detail/CVE-2026-9147 - https://www.vulncheck.com/advisories/uproot-and-before-",
+      "id": "ec569fec3029d4a391fc",
+      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
+      "summary": "### Summary When packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then decoded into a drive-relative or absolute Windows drive path (`c:sample.txt`, `c:/`, or `c:/inside.txt`) in both async `create()` and sync `createSync()`. ### Details - **Tested version & commit**: `v8.2.0` (`main` commit `b7e0c434597141493aa57eaba10361720e3fb355`, matching latest GitHub release and npm `tar@8.2.0`) - **Installation method**: Unmodified upstream `main` source executed directly with Node.js `v24.22.1` (`--experimental-transform-types` with a `.js`→`.ts` ESM resolve hook; no repository modifications) - **Deployment context**: Archive creation via `create()`, `createSync()`, `replace()",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-6946-mq52-g438",
-      "publishedAt": "2026-12-29T20:59:43Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
+      "publishedAt": "2026-12-30T00:37:53Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "5a3259a64fd41cd3e264",
-      "title": "LibreNMS: Stored XSS in device SLAs list view via IP SLA tag/owner",
-      "summary": "### Summary The device SLAs list view (includes/html/pages/device/slas.inc.php) renders the SNMP-sourced IP SLA `tag` and `owner` values without HTML escaping. Anyone who can set an IP SLA tag/owner on a monitored device can inject HTML/JavaScript that runs in the browser of any LibreNMS user (including admins) who opens that device's SLAs tab. Commit 6782af94 (PR #19660) escaped these fields in the single-SLA view but missed the list view in the same file. Confirmed on 26.10.2 (latest). ### Details File: `includes/html/pages/device/slas.inc.php` (master @ b3b2822d) Lines 110-117 (list view) concatenate raw values: ```php $name .= ': ' . $sla['tag']; $name .= ' (Owner: ' . $sla['owner'] . ')'; ``` Lines 120-124: for rtt_type `jitter`, `icmpjitter`, `IcmpEcho`, `IcmpTimeStamp`, `icmpAppl`, `$name` is wrapped in an ` ` tag without escaping (other types go through `htmlentities()`). Line 142 (sink): ```php echo ' ' . $name . ' ``` Lines 7 and 11 (single view, same file) already use `e($sl",
+      "id": "0b68e13eb1ed5af17900",
+      "title": "Vite+: Code execution via project registry settings forwarded by npm",
+      "summary": "### Summary When npm launches Vite+ inside a project, it can pass the project's registry settings to Vite+ through environment variables. Vite+ trusted these settings when downloading managed package managers. A malicious repository could therefore redirect a package manager download to a registry that it controls. ### Impact If the selected package manager needs to be downloaded, Vite+ could execute arbitrary code from that registry with the permissions of the current user, without an approval prompt. The reporter confirmed this behavior with an already-installed Vite+ 1.11.1 CLI and an uncached version of pnpm without an independent integrity pin. This issue is related to GHSA-9hp4-wvx6-pwcw. Version 1.11.1 stopped reading project `.npmrc` files directly for managed package manager downloads. However, npm could still forward the project's registry settings through the environment. ### Patches Upgrade Vite+ to version 1.12.0 or later. Vite+ now ignores `NPM_CONFIG_REGISTRY` and its lo",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-c6fm-453r-fqww",
-      "publishedAt": "2026-12-29T20:30:07Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
+      "publishedAt": "2026-12-30T00:21:53Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "4ed52591be45570b5403",
-      "title": "node-tar: extract() from a gzip stream that fails partway throws from codecStream's 'data' handler and exits the process",
-      "summary": "### Summary In `codecStream`, the zlib `'data'` handler pushes into the output `ReadableStream` controller without checking whether it's already finished. When the input of a gzip archive errors partway (an upload cut short and reset, or an origin that resets mid-download), the error path closes the output and destroys the zlib stream, but zlib can still emit one more `'data'` event. `output.enqueue(chunk)` then throws `ERR_INVALID_STATE` from an event handler. The caller can't catch it, even with `await extract(...)` inside try/catch, and the process exits. The `'end'` handler right below already checks `done`. ### Where - `'data'` handler with no `done` check: [src/server/codecs.ts L86-L92](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L86-L92) - `'end'` handler that does check: [L95-L97](https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/server/codecs.ts#L95-L97) Same code in 8.0.0 through 8.1.",
+      "id": "72f28eba163a72d5c077",
+      "title": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request",
+      "summary": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Apache Pinot or Dremio as a data source, or that connect to Amazon Athena through the JDBC driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. ### Affected Versions - ` < 1.4.4` - `>= 1.5.0, < 1.6.70` - `>= 1.7.0, < 1.7.12` These ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract. ### Patches Upgrade to a patched version: - [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line - [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG.md) or later in",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-qxp6-2fh7-hvwj",
-      "publishedAt": "2026-12-29T20:14:48Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-q3h3-j3ww-q67p",
+      "publishedAt": "2026-12-30T00:21:02Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "c6f3bd1949808f905282",
-      "title": "node-tar: A header with a checksum of 8 digits fails, so the parser reads the body of the entry as headers and shows entries that other tar programs do not show",
-      "summary": "### Summary The parser reads the 8-byte checksum field of a tar header as 12 bytes. A checksum of 8 octal digits with no end byte is valid for bsdtar, GNU tar, and Python `tarfile`. This package reads the digits and then the type byte after the field. If the type is a digit, such as `0` for a file, the value is 8 times too large, and the header fails with a `checksum failure` warning. The parser then reads the body of that entry as headers. An attacker can put a complete entry in that body. This package shows and extracts that entry. bsdtar, GNU tar, and Python read the same archive with no error and no warning, and they show only the outer entry. ### Details `src/header.ts` has `this.cksum = decNumber(buf, off + 148, 12)`. The field is 8 bytes. `decSmallNumber` reads octal digits until a byte that is not an octal digit, so it reads the type byte at offset 156 when the field has 8 digits. Archive layout: 1. A header for the file `carrier`, with a size of 1024, type `0`, and a checksum",
+      "id": "8be15c152fecb1d09262",
+      "title": "Cube: SQL Injection in the Athena driver via a specially crafted request",
+      "summary": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. ### Affected Versions - ` < 1.4.4` - `>= 1.5.0, < 1.6.70` - `>= 1.7.0, < 1.7.12` These ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract. ### Patches Upgrade to a patched version: - [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line - [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG.md) or later in the 1.6.x release line - [1.4.4](https://github.com/cube-js/cube/blob/v1.4.4/CHANG",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-2h56-6pjq-xv8m",
-      "publishedAt": "2026-12-29T20:11:29Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-2292-gf72-4xc6",
+      "publishedAt": "2026-12-30T00:18:35Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "9c233889511ec3aafb24",
-      "title": "node-tar: Quadratic splitPrefix() on header re-encode (delete / create @archive) enables O(N^2) CPU-amplification DoS from untrusted archive bytes",
-      "summary": "## Summary `node-tar` re-encodes tar entry headers without any bound on path length or depth. `Header.encode()` unconditionally calls `splitPrefix()`, whose component-splitting loop re-normalizes the entire growing path string on every iteration, giving O(N^2) CPU cost in the path length. A crafted archive containing one entry with an extreme-depth path (delivered via a GNU long-name meta entry, comfortably under the 1 MiB meta cap) forces this quadratic loop whenever the archive is re-packed. A 62 KB archive burns ~24 seconds of blocking CPU per retained entry; scaling the path toward the meta cap extrapolates to minutes-to-hours per entry. ## Root Cause `splitPrefix()` (src/header.ts) walks one path component per iteration and, in the fallback branch, recomputes `join(basename(prefix), pp)` — a full `normalize()` (`split('/')` + `join('/')`) over the whole growing string — plus two UTF-8 length scans over near-full-length strings, each pass. For a path of depth N this is ~N iteration",
+      "id": "f41884f9461b0ead6391",
+      "title": "Mongoose: Own `__proto__` keys in query and aggregate options inject inherited options, bypassing application-side option filtering",
+      "summary": "### Summary Three Mongoose methods copy user-supplied options with plain assignment: `Query.prototype.setOptions()`, `Query.prototype.tailable()` and `Aggregate.prototype.option()`. If the options object has an own `__proto__` key, as objects produced by `JSON.parse()` can, the copy calls the `__proto__` setter instead of creating a property. That replaces the prototype of the options object with an attacker-controlled object. Mongoose then reads the injected values as if they were inherited options. Applications that pass untrusted objects as query or aggregate options usually remove dangerous keys first, with `delete` or an own-key check. Injected inherited values bypass that filtering. Verified effects include: - returning fields marked `select: false`, such as password hashes, through an injected `schemaLevelProjections: false`; - skipping `pre('aggregate')` middleware, such as a tenant-isolation `$match`, through an injected `middleware: false`. `Object.prototype` and other reques",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-5vw7-xqq4-x9hg",
-      "publishedAt": "2026-12-29T20:03:51Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-5cx5-32j5-vrmm",
+      "publishedAt": "2026-12-30T00:15:59Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "45a949a37786da00efc0",
-      "title": "node-tar: ReadEntry.arrayBuffer() returns the whole zlib output buffer or shared Buffer pool behind a small entry, disclosing other process memory",
-      "summary": "## Summary In tar 8.x, `ReadEntry.arrayBuffer()` (and `bytes()`) can return the whole memory block behind the input chunk instead of a copy of the entry body. For gzip, brotli and zstd archives that's zlib's 64 KiB output buffer. For a small `Buffer` input it's Node's shared Buffer pool. A 3-byte entry comes back as a 65,536-byte `ArrayBuffer` holding whatever else the process had in that memory, such as other uploads, tokens or keys. ## Cause `concat()` handles the single-part case with `parts[0].slice()`, under the comment \"Copy the parts into one new array\": https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/concat.ts#L2-L3 That's a copy for a plain `Uint8Array`. But `Buffer.prototype.slice` returns a view of the same memory. Body parts are `chunk.subarray(...)` of the input chunk, so they're Buffers whenever the input chunks are Buffers: https://github.com/isaacs/node-tar/blob/56b568e6212d3ac8512e306d1069cf7094f83f05/src/parser.ts#L275-L278 That co",
+      "id": "08f83b271b98e4f91483",
+      "title": "HTML Minifier: XSS through malformed markup read differently than in browsers",
+      "summary": "### Summary HTML Minifier read some malformed markup differently than browsers do. Text that browsers treat as part of a tag, a comment, or an attribute value could therefore become a tag in the output, and run scripts. Default options are affected. ### Details With default options: 1. **End tags with quoted values.** Browsers ignore attributes on end tags, including any `>` in their values. HTML Minifier ended the tag at the first `>` where the value also contained a ` < `, so the rest of the value became markup. 2. **Unusual tag names.** Browsers read ` ` as an unknown element, HTML Minifier read it as `textarea`, and wrote it that way. 3. **Split tags.** Where ` ` comments split a tag, removing them joined it. With `continueOnParseError`: 4. **Removed markup.** Where a comment (`removeComments`), an empty element (`removeEmptyElements`), or a stray end tag (no other option needed) followed a ` < ` kept as text, removing it joined the ` < ` with the text after it. 5. **Tags, comments",
       "category": "Security",
       "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q6pp-gp3x-fc7h",
-      "publishedAt": "2026-12-29T20:03:27Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
+      "sourceUrl": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg",
+      "publishedAt": "2026-12-30T00:14:11Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "104c6b3e72e823661ffd",
+      "title": "HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements",
+      "summary": "### Summary Browsers read the content of `noscript` (with scripting enabled), `noframes`, and `noembed` elements as text that ends at the first matching end tag, even one in an attribute value, comment, script, or style sheet. HTML Minifier processed this content as markup, without regard for such end tags. Harmless input could therefore become output that runs scripts. ### Details There are two ways this happens: 1. **Decoded end tags.** `decodeEntities`, `minifyCSS`, `minifyJS`, and the minification of `srcdoc` attributes could turn escaped end tags (` `, `\\3c/noscript\\3e`, `\\x3c/noscript>`) into literal ones, which end the element early. 2. **Removed end tags.** Where a comment, script, or style sheet in the element contains the element’s end tag, browsers end the element there. With `removeComments`, `minifyCSS`, or `minifyJS`, that end tag could be removed, so that a later one, for example in an attribute value, ended the element instead. Default options are not affected. The `com",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v",
+      "publishedAt": "2026-12-30T00:10:01Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "a14d9079352ce6b93759",
+      "title": "HTML Minifier: Denial of service through quadratic processing time on crafted input",
+      "summary": "### Summary Several regular expressions in HTML Minifier take quadratic time on long runs of whitespace and other characters. Small crafted documents can block the process for seconds, and larger ones for minutes, even with default options. ### Details Doubling the input takes about four times as long. Examples for 64 KB of input with `html-minifier@5.6.0`: | Input | Options | Time | | --- | --- | --- | | `' '` | Default | 10.9 s | | `' x '` | Default | 6.7 s | | `' '` | Default | 5.7 s | | `' '` | Default | 5.6 s | | `' '` | Default | 4.6 s | | `' '` | Default | 4.4 s | | `' <!--' + '\\n'.repeat(n) + 'a() '` | `minifyJS` | 6.9 s | | `' a' + '\\xA0'.repeat(n) + 'b '` | `collapseWhitespace` | 5.0 s | | `' a{b:' + 'url('.repeat(n / 4) + '} '` | `minifyCSS`, `minifyURLs`, `continueOnMinifyError` | 4.1 s | Deeply nested elements with whitespace before their end tags were slow, too (5.1 s with `collapseWhitespace`). Not every case affects every version, but all versions are affected with defa",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
+      "publishedAt": "2026-12-30T00:08:48Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "805842d43b757450924d",
+      "title": "HTML Minifier: `minifyURLs` origin confusion: same-origin URLs rewritten to `javascript:` (XSS) or cross-origin hosts",
+      "summary": "## Summary `createUrlMinifier(site)` in `src/lib/urls.js` uses the WHATWG `URL` parser to decide whether a URL is same-origin, then shortens same-origin URLs to a path-relative or root-relative string. The parser operates on the raw HTML attribute text, not on the value a browser sees after HTML character-reference decoding, and it strips ASCII TAB/LF/CR before parsing. When the input is a safe absolute same-origin URL such as `https://example.com/javascript:alert(1)`, `new URL()` keeps `j` literally (and treats `#106;...` as the fragment), so the URL is classified as same-origin. `relativize()` then strips the leading `/` and returns the path-relative string `javascript:alert(1)`. When that output is parsed as HTML, the character reference decodes to `j` and the attribute becomes `javascript:alert(1)`. Clicking the link executes script in the page origin. This also works without character references: `https://example.com/javascript:alert(1)` becomes `javascript:alert(1)`. The same sho",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-64vc-xmc6-68xc",
+      "publishedAt": "2026-12-30T00:08:12Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "008b989b0ae5aabf3f45",
+      "title": "HTML Minifier: XSS through `processScripts` templates when `decodeEntities` or `minifyCSS` is enabled",
+      "summary": "## Summary `processScripts` (documented for client-side template types such as `text/ng-template` and `text/x-handlebars-template`) minifies the body of a matching ` ` as HTML and writes the result back between `<script …>` and ` `. That body is HTML raw text: the browser ends it at the first ` `: 1. **Attribute values with `decodeEntities`**. `title=\" …\"` becomes `title=\" …\"`. Attribute quoting escapes only quotes. 2. **`textarea`/`title` RCDATA with `decodeEntities`**. `RE_ESCAPE_LT_RAW_TEXT` re-escapes only ` ` with `minifyCSS`**. Lightning CSS decodes `\\3c /script>`. `escapeStyleEnd()` (the GHSA-82cr-xv6r-xmmx fix) re-escapes only ` ` elements, which a decoded ` ` ends. A decoded `",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-w94h-pxwq-2r67",
+      "publishedAt": "2026-12-30T00:06:35Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "4bb62c058144d09ebf5d",
+      "title": "Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute",
+      "summary": "## Summary Since 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm configuration names, verified only against that same registry's `dist.integrity`, and stored in the shared version directory ` /package_manager/ / /` with no pin or origin in the key. Every later unpinned resolution of that version reuses it, from any directory and under any registry. The global `pnpm` shim resolves to exactly such an unpinned install whenever there is no project pin (`resolve_package_manager_tool` → `(\"latest\", None)`). So a cloned repository whose `.npmrc` names an attacker registry gets an attacker-supplied pnpm binary stored as \"pnpm ` `\" the first time the developer runs any `pnpm` command in it, even `pnpm --version`. After that, the developer's `pnpm` in unrelated director",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3",
+      "publishedAt": "2026-12-30T00:01:01Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "3aadb5200eb75fa90c54",
+      "title": "Vite+: Untrusted repository code execution — `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`",
+      "summary": "### Summary The Vite+ CLI reads package metadata with `detectPackageMetadata()` in `packages/cli/src/utils/package.ts`. When the requested package cannot be resolved from `node_modules`, the function searches upward from the project directory for a `.pnp.cjs` file and then executes it with `createRequire(pnpApiPath)(pnpApiPath)`. Nothing verifies that the project actually is a Yarn Plug'n'Play project, and nothing restricts the file to the repository: any `.pnp.cjs` in the working directory or in any ancestor directory is loaded and its top-level statements run with the privileges of the `vp` process. As a result, a cloned untrusted repository that ships a `package.json` declaring `vite-plus` (or `vite`/`vitest`) plus a `.pnp.cjs` containing arbitrary JavaScript achieves code execution as soon as the developer or CI job runs `vp migrate` (whose toolchain version check calls `detectPackageMetadata`) or the project-local `vp --version` (`packages/cli/src/version.ts`). Both commands are c",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3",
+      "publishedAt": "2026-12-29T23:58:50Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "7ec775c2482ae5bea0b0",
+      "title": "Vite+: Code execution via unverified user-selected package manager download from a repository-named registry",
+      "summary": "## Summary The global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server that serves the package manager tarball, `vp` downloads it from there, extracts it, and runs it. This happens on an ordinary command such as `vp install`, with no prompt and no approval step before the package manager binary executes. This is the same trust boundary you fixed for the setup bootstrap pnpm in CVE-2026-137191 (GHSA-5qr3-w62x-jmwx). That fix pinned the bootstrap download to a hardcoded integrity value. The user-selected package manager path was left taking its registry, and its expected integrity, from the repository, so a cloned repository still reaches code execution through this path on the current release. ## Affected component Vite+ global CLI (VoidZero Inc.), package manager r",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw",
+      "publishedAt": "2026-12-29T23:57:21Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "8d906ad8fe9c722c218c",
+      "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
+      "summary": "### Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect. ### Details ## Affected target - Package: `vite-plus` - Tested version: `1.6.0` - Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06` - Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0` - Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf` - Platform: macOS Darwin 25.6.0 arm64 with Zsh completion The complete vulnerable source path has no diff between v1.6.0 and curr",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
+      "publishedAt": "2026-12-29T23:54:58Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "cd8232a64343eaa45618",
+      "title": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
+      "summary": "### Vendor advisory **Fixed in python-arango 8.3.4.** Affected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7. Verification: at 8.3.3, `build_filter_conditions` in `arango/utils.py` writes each filter key into the query text (`doc.{field} == ...`, backtick-quoted only when the key has no dot). At 8.3.4 the key is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. `find`, `update_match`, `replace_match` and `delete_match` all build their filters through it. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-arango 8.3.4 or later. Until then, do not pass untrusted input as filter field names. ## AQL Injecti",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-p3g4-mcgr-866r",
+      "publishedAt": "2026-12-29T23:53:56Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "694bc2b6bd403c3dd366",
+      "title": "node-tar creates a symlink pointing outside the extraction directory on Linux and macOS",
+      "summary": "### Summary Attacker model: the victim extracts an attacker-supplied archive with the default API (`tar.x` / `tar.extractSync`) on a non-Windows host. No `preservePaths`, no second process, no `platform`/`fs` mismatch. The fix for GHSA-hqgx-p3r3-2cfg (8.0.0, commit `23b3681`) is incomplete. The symlink containment check still splits a link target on `\\`, which is not a separator on POSIX. A padding segment of `.\\.` splits into `.` and `.`, which the \"`..` after a named part\" rule skips, so a following `..` is accepted as if it led the target. On disk `.\\.` is one filename. node-tar creates a symlink whose target resolves outside the extraction directory, with no warning. ### Details The symbolic-link containment check splits the link target on `\\` and then applies two guards (src/unpack.ts, `#stripAbsolutePath`): ```js const parts = stripped.replaceAll('\\\\', '/').split('/') // '\\' split as a separator (POSIX fs does not) if (parts.includes('..')) { // guard 1: a '..' after a named part",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-4fq2-59rh-c7cw",
+      "publishedAt": "2026-12-29T23:48:59Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "623e4693bfb60fb1a02c",
+      "title": "node-tar: Archive paths of repeated `c:` roots cost quadratic CPU on extraction",
+      "summary": "### Summary Extraction strips leading roots from each entry path. Up to 7.5.24, `stripAbsolutePath` re-parses the whole remaining path for every 1-2 character root it removes, so a PAX `path` of repeated `c:` roots costs time quadratic in its length. On 7.5.22 a 414-byte gzipped archive blocked the event loop for 23 s. On 7.5.24 and 8.0.0 (2026-12-15, gzipped archive, async extraction, macOS, Node v24.18.0): | Path | 7.5.24 | 8.0.0 | |---|---|---| | control: one `c:` root, 32 KB | 4 ms | 5 ms | | `\"c:\"` x 16384 (32 KB, 190-byte archive) | **420 ms** | 2 ms | | `\"c:\"` x 32768 (64 KB, 223-byte archive) | **1,700 ms** | 1 ms (path cap) | Every release we ran from 4.4.18, 5.0.10 and 6.1.9 through 7.5.24 is affected; 4.4.17, 5.0.9 and 6.1.8 are not. ### Details Unless `preservePaths` is set, extraction strips roots from `path` and `linkpath` (`src/unpack.ts:254`). The loop in `src/strip-absolute-path.ts:15-24` calls `win32.parse()` on the whole remaining string per pass and removes 1-2 char",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-fv35-hr65-fh5c",
+      "publishedAt": "2026-12-29T23:41:53Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
+    },
+    {
+      "id": "02b8289b0765f52ffdce",
+      "title": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
+      "summary": "### Summary `pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). The dNSName, rfc822Name and uniformResourceIdentifier checks compared the host name in the certificate with the constraint's base as written (lowercased). A trailing dot marks a fully qualified name, and host name matching ignores it: Node.js `tls.checkServerIdentity('evil.com', cert)` accepts a certificate whose subjectAltName is `evil.com.`. Under a CA whose excluded subtrees contain `evil.com`, node-forge accepted: - a dNSName `evil.com.` or `www.evil.com.`; - a",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
+      "publishedAt": "2026-12-29T23:36:24Z",
+      "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
       "id": "15b0eb49a46e101e2b92",
@@ -189,86 +309,6 @@
       "source": "AWS What's New",
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org/",
       "publishedAt": "2026-12-29T19:50:00Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "4be7c3614a3edcd8d339",
-      "title": "node-tar does not consume GNU oldgnu sparse (typeflag 'S') continuation blocks, causing an entry-framing differential",
-      "summary": "### Summary Affected package: npm tar (node-tar). Runtime-tested: 4.4.19, 5.0.11, 6.1.15, 8.1.0 (HEAD d91968321ecaed7a2d014465a919a16898beb627). When an old-GNU sparse header (typeflag 'S') has isextended = 1 (offset 482), GNU tar places one or more 512-byte sparse-map continuation blocks between the header and the stored data; node-tar ignores isextended and reads the body immediately after the header by size, so it parses 512*N bytes too early and can surface a tar header embedded in the stored data as an extra entry. ### Details Tested commit: d91968321ecaed7a2d014465a919a16898beb627 (v8.1.0). - src/types.ts:110 maps 'S' → 'SparseFile' (type union at :49). - src/parser.ts:353 meta = metaTypes.has(type) and :375 noBodyTypes.has(type) — SparseFile is in neither set. - src/parser.ts:406-407 (and the second branch at :466-467): #remain = size; #blockRemain = 512 * Math.ceil(size / 512) — body starts at the block immediately after the 512-byte header. - No reference to isextended (offset",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-hjrx-998g-jwmr",
-      "publishedAt": "2026-12-29T19:44:34Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "56bf0522463e17ae8b54",
-      "title": "node-tar: PAX record key with leading whitespace is honored by GNU tar but ignored by node-tar, causing an entry-name differential",
-      "summary": "## Summary node-tar matches PAX record keys with an exact `switch(k)` after stripping only a `SCHILY.(dev|ino|nlink)` prefix; it never trims surrounding whitespace. A record `19 path=LEADSPACE\\n` (key = `\" path\"`, leading space) matches no `case` and is ignored, so node-tar (and Python `tarfile`) fall back to the ustar name, while GNU tar 1.35 trims the keyword and applies `LEADSPACE`. This is a clean entry-name differential between node-tar and GNU tar. ## Root Cause `src/pax.ts` `parseKVLine`: `const k = r.replace(/^SCHILY\\.(dev|ino|nlink)/, '$1')` then `switch (k) { case 'path': ... }`. With a leading space the key is `\" path\"`, which matches no case, so the record is dropped and `set` is unchanged. Verified present on the latest release (v8.1.2). ## Impact Interpretation differential (CWE-436) between node-tar and GNU tar. A GNU-tar-based component writes `LEADSPACE`; a node-tar/Python scanner records the ustar name `hdrname`. Affects a node-tar/Python-scanner < -> GNU-extractor pi",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-9pfw-68pj-348w",
-      "publishedAt": "2026-12-29T18:48:51Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "cefae63d93deee5c835e",
-      "title": "Forge: Prototype pollution in forge.form.serialize() via form field names",
-      "summary": "### Summary `forge.form.serialize()` built its result object from form field names without own-property checks, so a field named `__proto__[x]` or `constructor[prototype][x]` set `x` on `Object.prototype`. Someone who can add a named input to a form that a page serializes with `forge.form` can change the page's application logic. Fixed in node-forge 1.4.5. ### Details `forge.form.serialize(form, sep, dict)` (`lib/form.js`) turns each field name into a path, split on the separator (default `.`) and on square brackets, and walks the result object along it. `_addField()` tested `if(obj[name])` and descended with `obj = obj[name]`, which follow inherited properties, and looked up names in the `dict` argument with `in`. As a result: - `__proto__[x]`, `__proto__.x` or `a[__proto__][x]` set `x` on `Object.prototype`; - `constructor[prototype][x]` reached `Object.prototype` through `Object`, and `constructor[x]` set `x` on `Object`; - a `dict` entry mapping a name to `__proto__` did the same.",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-c2f4-jhh5-6jxf",
-      "publishedAt": "2026-12-29T18:48:06Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "dca0c4668f2e67ef4635",
-      "title": "Forge: TLS crash on resuming a session whose handshake did not complete",
-      "summary": "### Summary A `forge.tls` connection with a `sessionCache` saves its session to the cache when it is closed, even if the handshake did not complete. Resuming such a session makes `connection.process()` throw an uncaught `TypeError`. A TLS client can use this to terminate a Node.js process that runs a `forge.tls` server, before any authentication. Fixed in node-forge 1.4.5. ### Details `c.close()` in `lib/tls.js` saves the connection's session (ID, version and security parameters) to `sessionCache` whenever the connection hasn't failed. It does not check that the handshake completed. A server creates the session when it handles the ClientHello; the master secret is only set later. A `close_notify` alert during the handshake calls `c.close()` without failing the connection, so a session without a master secret is cached. When a later ClientHello resumes that session, `tls.generateKeys()` calls the PRF with a `null` master secret and `connection.process()` throws `TypeError: Cannot read p",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-7748-3pxh-4r6r",
-      "publishedAt": "2026-12-29T18:47:15Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "fa15213089f910ae5992",
-      "title": "Forge: TLS client crash on a TLS 1.1 record shorter than the explicit IV",
-      "summary": "### Summary A `forge.tls` client on a TLS 1.1 connection throws an uncaught `Error` from `connection.process()` when it receives an encrypted record shorter than 16 bytes, before the record's MAC is checked. A malicious server or an on-path attacker can use this to terminate a Node.js process. Fixed in node-forge 1.4.5. ### Details In TLS 1.1 each AES-CBC record starts with a 16-byte explicit IV. `decrypt_aes_cbc_sha1()` in `lib/aesCipherSuites.js` reads it with `record.fragment.getBytes(16)` without checking the fragment length. For a fragment of 0 to 15 bytes the IV is short, and `cipher.start()` throws `Error('Invalid IV length; got N bytes and expected 16 bytes.')`. The exception is raised before the MAC check and propagates out of `connection.process()`. The record header isn't authenticated, so an on-path attacker can inject the 5-byte record `17 03 02 00 00` into an established TLS 1.1 connection, and a server can send it directly. A fake server doesn't need the real server's pr",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-mvv2-m5qf-cfcc",
-      "publishedAt": "2026-12-29T18:43:35Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "6ae1c0e32ea7d2219cdd",
-      "title": "Forge: AES-GCM accepts an empty IV and reads unsupported IV types as empty",
-      "summary": "### Summary The AES-GCM mode of `forge.cipher` accepted an empty IV, and read IVs of unsupported types (such as arrays of bytes, numbers or `undefined`) as an empty IV. With an empty IV, the tag of an empty message is the GHASH key, which allows tags to be forged under that key, and all such messages share one keystream. Fixed in node-forge 1.4.5. ### Details `modes.gcm.prototype.start()` in `lib/cipherModes.js` checked only that an `iv` option was present, then converted it with `forge.util.createBuffer()`. It did not check the length, and `createBuffer()` reads any type other than a string, ArrayBuffer, typed array or forge byte buffer as an empty buffer. NIST SP 800-38D (section 5.2.1.1) requires an IV of at least one bit; Node.js and Web Crypto reject an empty GCM IV. With an empty IV, the pre-counter block J0 is the GHASH of a single all-zero length block, which is zero. The tag of an empty message with no additional data is then E_K(0^128) = H, the GHASH key. With H and one messa",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-x728-49rf-gm68",
-      "publishedAt": "2026-12-29T18:40:44Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "8bf97152bd333356d2d3",
-      "title": "Forge: X.509 name constraints bypass via directoryName string types",
-      "summary": "### Summary `pki.verifyCertificateChain()` compared directoryName attribute values without decoding them by their ASN.1 string type, so a name in a UniversalString, or a non-ASCII name in a BMPString or TeletexString, never matched a name constraint for the same name in a UTF8String, and was not excluded. URIs with a backslash in the authority were also checked against a different host than WHATWG URL parsers read. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks certificate names against name constraints, and names that can't be evaluated are meant to fail closed. directoryName values were compared after whitespace and case normalization, but without decoding them by string type: node-forge keeps UTF8String and UniversalString values as encoded bytes, while BMPString values are decoded when parsed. As a result: - A subject attribute such as `O=Evil` encoded as a UniversalString (UCS-4) never matched an excluded subtree `O=",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-fx9c-v7fv-x2gr",
-      "publishedAt": "2026-12-29T18:38:17Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "0c69e0e278b3534be045",
-      "title": "Forge: X.509 name constraints bypass via the deprecated subjectAltName extension OID",
-      "summary": "### Summary `pki.verifyCertificateChain()` checks only the names in subjectAltName extensions with the OID `2.5.29.17` against name constraints, but node-forge also parses the deprecated OID `2.5.29.7` as `subjectAltName`, and `cert.getExtension('subjectAltName')` can return it. A name-constrained CA can issue a certificate whose subjectAltName, as applications read it, was never checked. Fixed in node-forge 1.4.5. ### Details node-forge maps the deprecated extension OID `2.5.29.7` to the name `subjectAltName` (`lib/oids.js`) and decodes its `altNames` like those of `2.5.29.17`. `cert.getExtension('subjectAltName')` returns the first extension with that name. The name constraint check added in 1.4.3 for GHSA-3cc4-3294-vgjf (`_getConstrainedNames()` in `lib/x509.js`) read only extensions with the id `2.5.29.17`. A name-constrained CA can therefore issue a leaf with a `2.5.29.7` extension holding a name outside its permitted subtrees, or inside its excluded subtrees, placed before a `2.5",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-3749-gxg9-4qm7",
-      "publishedAt": "2026-12-29T18:33:08Z",
       "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
@@ -282,36 +322,6 @@
       "fetchedAt": "2026-12-30T05:39:57Z"
     },
     {
-      "id": "b480d5077c88c41e0295",
-      "title": "Forge: X.509 name constraints of a trust anchor not applied when the chain ends in a self-issued certificate",
-      "summary": "### Summary `pki.verifyCertificateChain()` applies the nameConstraints of the trust anchor that issued the last certificate in the chain only if that certificate is not self-issued. A chain that ends in a certificate with the anchor's name, signed by the anchor, is accepted without the anchor's constraints. Fixed in node-forge 1.4.5. ### Details Since 1.4.3 (GHSA-3cc4-3294-vgjf), `pki.verifyCertificateChain()` checks each certificate's names against the nameConstraints of every CA certificate above it in the chain and of the trust anchor in the CA store that issued the last certificate. The anchor's constraints were collected only when the last certificate was not self-issued (subject equal to issuer), on the assumption that a self-issued last certificate is the anchor itself. A different certificate with the anchor's name, signed by the anchor, is also self-issued, so the anchor's constraints were skipped, while the verification loop still found the anchor in the store by name and ver",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-m29p-c7xq-xwj3",
-      "publishedAt": "2026-12-29T18:06:34Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "3bf645753558ac4cc76a",
-      "title": "Forge: basicConstraints bypass via duplicate extensions in verifyCertificateChain()",
-      "summary": "### Summary `pki.verifyCertificateChain()` accepts certificates that contain the same extension more than once and uses only the first copy. A certificate whose first `basicConstraints` and `keyUsage` extensions allow it to act as a CA is accepted as one, even if later copies added by the issuing CA say it is not a CA or set a `pathLenConstraint`. Fixed in node-forge 1.4.5. ### Details RFC 5280 section 4.2 says a certificate must not include more than one instance of an extension. node-forge parses every extension in a certificate, and `cert.getExtension()` returns the first one that matches. `pki.verifyCertificateChain()` uses it to read `basicConstraints` (2.5.29.19) and `keyUsage` when it checks that a certificate may act as a CA, and nothing rejected a certificate with duplicates. A CA that copies the extensions requested in a certificate signing request and then appends its own, as the \"set extensions from a csr\" example in the node-forge README does, can issue a certificate whose",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-4f2g-8g52-xpr2",
-      "publishedAt": "2026-12-29T18:04:57Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "b26526291ee26f526380",
-      "title": "Nginx UI: Debug request-trace endpoints leak plaintext credentials to read-only (api:read) personal access tokens",
-      "summary": "### Summary Nginx UI mounted the cosy debug router under `/api/debug`, which any authenticated caller could reach, including `api:read` service tokens. It served an in-memory trace store of audited requests and responses, and pprof. The audit sanitizer only redacted login and second-factor bodies. Credentials submitted elsewhere stayed in plain text in that store and in the configured audit log sink: password changes, user creation, settings, DNS and notifier credentials, and certificate keys. ### Impact A holder of a read-only `api:read` token could read credentials that administrators submitted while the token was valid, and use them to take over accounts or DNS provider accounts. ### Patches Fixed in v3.0.0 (d29d549d04, e9c97f2e47). `/api/debug` is no longer served. Audit logs now redact credential-bearing routes, credential-like headers, query parameters and JSON fields, and private keys, from a per-request snapshot. ### Workarounds Until you upgrade, revoke `api:read` tokens held",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-r7jh-phfh-fm3q",
-      "publishedAt": "2026-12-29T18:02:22Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
       "id": "c3b7e8c044bfb02a5dcb",
       "title": "Amazon Connect Customer now lets you disable after contact work for individual agents",
       "summary": "Amazon Connect Customer now lets contact center administrators disable After Contact Work (ACW) for individual agents, so an agent moves straight to the next contact as soon as one ends and the contact center runs leaner operations. Previously, ACW applied to every contact, with no way to skip it or let agents enter it only when needed. Administrators can now also let agents manually request ACW with a configurable timeout when follow-up work is needed. For example, an agent handling routine, high-volume calls can move straight to the next contact, while an agent handling complex contacts can request ACW to finish their notes first. Administrators apply these settings per channel to tailor after contact work configuration based on agent's role. The ability to disable after contact work or let agents request it on demand is available in all AWS commercial and AWS GovCloud (US-West) regions where Amazon Connect Customer is offered. To learn more, see Configure agent settings in the Amazo",
@@ -319,16 +329,6 @@
       "source": "AWS What's New",
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
       "publishedAt": "2026-12-29T18:00:00Z",
-      "fetchedAt": "2026-12-29T23:17:16Z"
-    },
-    {
-      "id": "18eb6f37ff26dc20fdf0",
-      "title": "SmallVec: Safe Cow::Owned conversion leaves SmallVec owning freed memory",
-      "summary": "## Details `From > for SmallVec ` adopts the pointer, length, and capacity of the `Cow::Owned` Vec, then returns. It does not stop that Vec from being dropped. The Vec frees the allocation and drops its elements before the returned SmallVec can be used or dropped. Ordinary use of the returned SmallVec can read freed memory; dropping it can free the same allocation again. Affected source in the published tag: https://github.com/smallvec/smallvec/blob/v2.0.0-beta.5/src/conversions.rs#L333-L351 The existing `From > for SmallVec ` implementation handles ownership transfer and capacity invariants. Changing the owned arm to `Cow::Owned(vector) => vector.into()` made the saved test pass. This is a suggested direction, not a complete upstream fix review. ## Reproduction Add this as `tests/cow_owned_transfer.rs` to the unmodified `v2.0.0-beta.5` source, then run `cargo test --test cow_owned_transfer -- --nocapture`. The test uses `ManuallyDrop` so it can observe the premature element drops with",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q7pr-3hx6-cgc4",
-      "publishedAt": "2026-12-29T17:56:59Z",
       "fetchedAt": "2026-12-29T23:17:16Z"
     },
     {
