@@ -1,6 +1,166 @@
 {
-  "fetchedAt": "2026-12-30T13:54:21Z",
+  "fetchedAt": "2026-12-30T23:25:27Z",
   "articles": [
+    {
+      "id": "df3ee6e83f078754d2b4",
+      "title": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
+      "summary": "### Summary SGLang's weight-transfer endpoints let an HTTP caller do two things: - enroll an address it controls as a member of the distributed process group, and then have the server broadcast every model weight to it; - push weights into the served model. Before 1.0.0 these endpoints needed no credential on servers started without API keys (the default), so anyone who could reach the HTTP port could use them. CVE-2026-15978 covers weight disclosure through the two broadcast endpoints. This advisory also covers related access to read and replace weights through three other endpoints fixed in the same release, which is why it includes an integrity impact. ### Details Affected endpoints: - `/init_weights_send_group_for_remote_instance` and `/send_weights_to_remote_instance` (from 0.5.3rc0; first stable release 0.5.3), which broadcast the weights to the enrolled address; - `/init_weights_update_group`, `/update_weights_from_distributed` and `/get_weights_by_name` (from 0.4.0), which read",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-cpqq-22v3-2wfm",
+      "publishedAt": "2026-12-30T21:44:40Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "7a2c07bb7797e7102c7d",
+      "title": "SGLang: `/server_info` discloses the configured API keys (CVE-2026-15977)",
+      "summary": "### Summary SGLang's `/server_info` and deprecated `/get_server_info` endpoints returned sensitive configuration values, including API keys and, when configured, the SSL key-file password. From 0.5.20, the response also included the original launch command, which could contain these credentials. Depending on the server configuration, clients could obtain credentials that granted them additional privileges. This is CVE-2026-15977. CVE-2026-105245 also covers this issue. ### Impact Disclosure of an admin key could give a client control over weight updates, LoRA loading, profiling and logging. ### Patches **1.0.0** is the first release to redact these credentials from server-info responses (#48518). It replaces secret values with ` `, including where they appear in the launch command. ### Workarounds - Block `/server_info` and `/get_server_info` at a reverse proxy. - If native gRPC is enabled, restrict its port (`--grpc-port` or `SGLANG_GRPC_PORT`) to trusted clients. Blocking the HTTP ro",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-r8xv-p3w3-58q4",
+      "publishedAt": "2026-12-30T21:36:24Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "eff55e36d9473780eabf",
+      "title": "Glob: includeChildMatches:false ignore pattern built from unescaped directory name leaks children and suppresses siblings",
+      "summary": "## Summary In glob 15.0.3, `src/walker.ts` `#matchEmit` builds the internal ignore pattern for `includeChildMatches:false` by interpolating the literal directory name without escaping glob magic: ```ts const ign = `${e.relativePosix()}/**` this.#ignore.add(ign) ``` A directory whose name contains glob magic therefore changes the meaning of the ignore pattern. ## Impact (Low) - Directories named `a[b]/` and `x{y,z}/`: their children (`child.txt`, `sub/deep.txt`) are still returned even though `includeChildMatches:false` promises no children of matches. - Sibling directories `ab/` and `xy/` are suppressed entirely, because `a[b]/**` / `x{y,z}/**` match them. - A directory named `!(y)/` produces ignore pattern `!(y)/**`, which suppresses almost all siblings (result is only `[\"!(y)\", \"y\"]`; `keep1`/`keep2` disappear). This affects file-enumeration integrity in applications that use `includeChildMatches:false` on trees whose directory names can be attacker-influenced (e.g. extracted archive",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-ph72-6qx5-m2gq",
+      "publishedAt": "2026-12-30T21:25:41Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "b54ff11bb184f0329cfa",
+      "title": "debug: Remote debugger cookie is not checked for some kinds of clients",
+      "summary": "### Impact When the remote debugger is opened with a connection cookie (`--cookie`, `RUBY_DEBUG_COOKIE`, or the `cookie:` option of `DEBUGGER__.open`), the cookie is not checked for some kinds of clients. Such a client can connect without the cookie and execute arbitrary Ruby code in the debuggee process. This issue is limited to the following situation. You are affected only if you rely on the cookie to keep other people out of the debugger, **and** one of these is true: * the debugger listens on TCP/IP, and users you do not trust can reach that port (for example, other users on the same host or on the same internal network); or * the debugger listens on TCP/IP on an interface reachable from outside (for example, an external network or the Internet). Most deployments are not affected: * The debugger does not accept remote connections unless it is explicitly opened (`rdbg --open`, `DEBUGGER__.open`, `RUBY_DEBUG_OPEN`, etc.). * The default UNIX domain socket is created in a directory wi",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-7r39-x8rp-x2hf",
+      "publishedAt": "2026-12-30T21:23:36Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "e63d40d9cb23e75174ae",
+      "title": "debug: Remote rdbg cookie can be bypassed by sending the unauthenticated '-' sentinel",
+      "summary": "### Impact When the remote debugger is opened with a connection cookie (`--cookie`, `RUBY_DEBUG_COOKIE`, or the `cookie:` option of `DEBUGGER__.open`), a client can connect without knowing the cookie because of an improper check of the greeting message. The connected client gets a full debugger session and can execute arbitrary Ruby code in the debuggee process. This issue is limited to the following situation. You are affected only if you rely on the cookie to keep other people out of the debugger, **and** one of these is true: * the debugger listens on TCP/IP, and users you do not trust can reach that port (for example, other users on the same host or on the same internal network); or * the debugger listens on TCP/IP on an interface reachable from outside (for example, an external network or the Internet). Most deployments are not affected: * The debugger does not accept remote connections unless it is explicitly opened (`rdbg --open`, `DEBUGGER__.open`, `RUBY_DEBUG_OPEN`, etc.). * T",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-wg5r-4h8f-3w25",
+      "publishedAt": "2026-12-30T21:22:44Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "4292e5bf03cbf862cce6",
+      "title": "ws: DoS via uncaught TypeError when parsing WebSocket frames",
+      "summary": "### Impact A peer can crash the other peer's process by sending properly timed frames that trigger a bug resulting in an uncaught `TypeError`. ### Proof of concept ```js import http from 'node:http'; import zlib from 'node:zlib'; import { Sender, WebSocketServer } from 'ws'; const wss = new WebSocketServer({ perMessageDeflate: true, port: 0 }); wss.on('connection', function (ws) { ws.on('error', console.error); }); wss.on('listening', function () { const request = http.request({ port: wss.address().port, headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Extensions': 'permessage-deflate', 'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==', 'Sec-WebSocket-Version': 13 } }); request.on('error', console.error); request.on('upgrade', function (response, socket) { const data = Buffer.alloc(15 * 1024 * 1024, 'a'); let payload = zlib.deflateRawSync(data, { finishFlush: zlib.constants.Z_SYNC_FLUSH }); payload = payload.subarray(0, -4); const options = { fin: true, rsv1: false,",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-w7p6-25gg-jppr",
+      "publishedAt": "2026-12-30T21:17:40Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "f29605a14536d9de01cb",
+      "title": "ws: Memory exhaustion DoS via retained backing buffers",
+      "summary": "### Impact A peer can send an incomplete message in fragments and force the other peer to retain a larger backing buffer for each fragment, of which only a few bytes count toward `maxPayload`, keeping those buffers alive until the message completes or memory is exhausted. ### Proof of concept ```js import http from 'node:http'; import { WebSocketServer } from 'ws'; const maxFragments = 16 * 1024; const wss = new WebSocketServer({ maxPayload: maxFragments, maxFragments, port: 0 }); wss.on('connection', function (ws) { ws.on('error', console.error); let pongCount = 0; ws.on('pong', function () { if (++pongCount === 500 * maxFragments) { setInterval(function () { console.log( 'ArrayBuffer memory usage (MiB): %d', Math.round(process.memoryUsage().arrayBuffers / 1048576) ); }, 1000); } }); }); wss.on('listening', function () { const request = http.request({ port: wss.address().port, headers: { Connection: 'Upgrade', Upgrade: 'websocket', 'Sec-WebSocket-Key': 'dGhlIHNhbXBsZSBub25jZQ==', 'Sec",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-rx28-c24h-x234",
+      "publishedAt": "2026-12-30T21:10:48Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "2759d94b9690e978c52c",
+      "title": "Glob: Absolute `ignore` pattern silently bypassed when the `root` path contains a literal backslash on POSIX",
+      "summary": "### Summary `glob` builds absolute `ignore` matchers by rewriting the resolved `root` path into a glob string and re-parsing it with minimatch. That rewrite unconditionally converts every `\\` in the root path to `/`. On POSIX, `\\` is a valid filename character, so a root path containing one is rewritten to a different path. The ignore matcher is compiled for the rewritten path and never matches the real path, so the exclusion is silently dropped and files the caller explicitly excluded are returned. ### Details Affected component: the `Ignore` class used for the `ignore` option, `src/ignore.ts` (glob 15.0.2). `src/ignore.ts:86-90` resolves the root and normalizes it before escaping: ```ts const slashRoot = cwd?.resolve(root ?? '/').fullpath() ?? '/' this.slashRoot = escape( slashRoot.replace(/\\\\/g, '/').replace(/\\/$/, ''), { magicalBraces: true, windowsPathsNoEscape }, ) ``` `src/ignore.ts:127-132` then composes the absolute matcher from that string, and `src/ignore.ts:168-175` matches",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-c2rc-mfgr-7g6v",
+      "publishedAt": "2026-12-30T21:09:16Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "271db1a9a24360f17945",
+      "title": "minimatch: Cache poisoning via `optionsKey()`: `JSON.stringify` maps `null`, `NaN`, and `±Infinity` to the same key for `maxGlobstarRecursion` and `braceExpandMax`",
+      "summary": "### Summary `minimatch()` keeps compiled `Minimatch` objects in a module-global cache keyed by the pattern and by `optionsKey(options)`. For a non-default `braceExpandMax` or `maxGlobstarRecursion`, `optionsKey()` returns `JSON.stringify(copyOptions(options))` (`src/index.ts:232`, `src/index.ts:277-286`). `JSON.stringify` serialises `NaN`, `Infinity`, `-Infinity`, and `null` all as `null`, so option sets with different matching behaviour receive the same cache key. The matcher reads the original values. `maxGlobstarRecursion: null` is the default 200 (`options.maxGlobstarRecursion ?? 200`, `src/index.ts:854`), while `Infinity` removes the cap. `braceExpandMax: null` produces zero expansions, while a non-finite value is treated by brace-expansion as no limit. A call whose options come from attacker-influenced JSON (`1e999` parses to `Infinity`) can therefore populate the cache entry that a later, independent call using `null` or `NaN` looks up. That later call receives a matcher built f",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-49wm-jrhm-7jr8",
+      "publishedAt": "2026-12-30T21:08:19Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "39fa1c8ecd9b45742737",
+      "title": "minimatch: Cache poisoning through `defaults()`: `optionsKey()`'s JSON key omits inherited options that `copyOptions()` passes to the matcher",
+      "summary": "## Summary 11.0.10 fixed GHSA-3924-r96c-gp9w by giving the matcher a null-prototype copy of the options. That closes the path where an object holding an own `__proto__` key goes to `minimatch()` directly. A function returned by `minimatch.defaults()` can still poison the module-global matcher cache. The attacker's options, from `JSON.parse`, pass through `ext()` first, and `ext()` turns their `__proto__` key into a real prototype. Then, when the options include one that `optionsKey()` keys as JSON, the key leaves out the inherited options while the cached matcher uses them. A later, independent caller that matches the same pattern with options giving the same key receives that matcher: for example, case-insensitive where it asked for case-sensitive. Like the original advisory, this does not modify `Object.prototype`. ## Root cause (11.0.10, `dist/esm/index.js`; the CommonJS build is the same) - `optionsKey(o)` walks `for (const k in o)`, which covers own and inherited keys. For a non-d",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-2mvf-44v5-7m6v",
+      "publishedAt": "2026-12-30T21:07:08Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "3e1243fcbb9eb0e62fc5",
+      "title": "Glob: Incomplete fix for CVE-2026-144291 still drops absolute ignore in bundled build when root has braces and windowsPathsNoEscape is set",
+      "summary": "## Summary The fix for GHSA-c6wh-w8c3-cv3g (CVE-2026-144291) is incomplete when `windowsPathsNoEscape` (or `allowWindowsEscape: false`) is set. An absolute `ignore` pattern is still silently dropped when the `root`/`cwd` path contains braces, so the excluded file is returned. `src/ignore.ts` now escapes the root with `escape(root, { magicalBraces: true, windowsPathsNoEscape })`. In `windowsPathsNoEscape` mode, `escape()` writes a literal brace as a class, `[{]` / `[}]`. brace-expansion doesn't know about `[...]` classes, though, so `a[{]7,8[}]` is still split at the comma when the ignore pattern is re-parsed. minimatch fixed this in 11.0.8 (784603e, \"properly escape escaped braces, leading ! and #\"): `braceExpand()` now rewrites `[{]` / `[}]` so that brace-expansion leaves them alone. But glob's lockfile pins **minimatch 11.0.5**, and `scripts/build.sh` bundles that version into `index.min.js`. The bundle is what `import 'glob'` and `require('glob')` load (the `\".\"` export). The bundle",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-hp5p-9wvv-f553",
+      "publishedAt": "2026-12-30T21:04:49Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "91bb271a2ffc3f3afb03",
+      "title": "js-yaml: Uncontrolled Resource Consumption",
+      "summary": "### Summary Unbounded CPU and memory amplification (quadratic in input size, leading to an uncatchable process crash) when loading a YAML document that uses alias fan-out inside complex (sequence) mapping keys. The key-normalization step stringifies such keys by joining the sequence, and the existing guard only rejects *nested* arrays, not repeated alias references inside a flat array. - **Affected (default configuration):** js-yaml 3.x (latest 3.14.0, via `safeLoad`) and 4.x (latest 4.3.2, via `load`) Measured with the one-command PoC package (3 consecutive green runs): js-yaml 4.3.2 load() retains a 3.4 GB heap from a 972 KB document (>3,500x amplification); 3.14.0 safeLoad() 1.38 GB from 480 KB. A 1.2 MB input against a 512 MB heap cap kills the process with V8 'FATAL ERROR: JavaScript heap out of memory' (exit 134) - uncatchable by try/catch, so a service cannot convert it into a handled 4xx. ### Details When a mapping key is a sequence (`? [ ... ]`), js-yaml converts it to a strin",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-2xrw-5p2q-h55j",
+      "publishedAt": "2026-12-30T21:02:36Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "a7db1539dd936d3a747d",
+      "title": "kamal-proxy has no client connection timeouts, allowing denial of service via slow or idle connections",
+      "summary": "### Impact kamal-proxy is the internet-facing edge proxy for Kamal 2 deployments. Through version 0.10.1, its HTTP and HTTPS listeners (and the optional metrics listener) set no timeouts on client connections. An unauthenticated remote client that stalls while sending request headers, completing a TLS handshake, or sending a request body keeps its connection open indefinitely. Idle keep-alive connections are also never reclaimed. Enough stalled connections exhaust the proxy's memory and file descriptors, and every application behind the proxy becomes unavailable. On a typical small Kamal host, a single client machine can do this. This weakness was first raised publicly in [discussion #196](https://github.com/basecamp/kamal-proxy/discussions/196) in February 2026. Affected: - kamal-proxy ` < = 0.10.1` - Kamal `>= 2.0.0.beta1, < = 2.12.0`. Every Kamal 2 release boots a vulnerable kamal-proxy by default. ### Patches kamal-proxy **0.10.2** ([basecamp/kamal-proxy #254](https://github.com/ba",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-g8jf-9mcc-x4f2",
+      "publishedAt": "2026-12-30T20:57:22Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "851ae38836455a3a4ee8",
+      "title": "Kamal Proxy: Path‑based routing bypass",
+      "summary": "### Summary kamal-proxy selects a backend service by matching the configured `--path-prefix` against the request path exactly as the client sent it. It performs no URI normalization first, and it forwards that same unnormalized path upstream. A request whose path contains empty segments (`//`) or dot segments (`.`, `..`, including percent-encoded forms such as `%2e%2e` in any case) can therefore be routed to a different service than the one its normalized path belongs to, and most upstream servers then normalize the path themselves. Separately, when `--strip-path-prefix` is in effect (the default when a path prefix is set), the prefix was removed from the decoded path and the result forwarded without its original encoding. Percent-encoded slashes in the rest of the path were turned into real ones, so `/ /..%2f..%2fx` reached the upstream as `/../../x`. ### Affected configurations Only hosts that route by path prefix, that is, where at least one service is deployed with `--path-prefix`",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-g5gj-723m-2f9x",
+      "publishedAt": "2026-12-30T20:43:24Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "75d1a49b090840410373",
+      "title": "Scala.js: java.util.UUID.randomUUID() uses an insecure PRNG",
+      "summary": "### Impact Generation of insufficiently random numbers in `java.util.UUID.randomUUID()` allows attackers to predict future generated UUIDs via observation of previously generated UUIDs (observing a single generated UUID may be sufficient). Depending on whether and how particular applications expose and use the generated UUIDs, the actual vector and impact vary. If an application uses `java.util.UUID.randomUUID()` to generate user-visible UUIDs, and predicting subsequent UUIDs poses a security risk to the application, it is affected. In addition, the underlying PRNG has only 48 bits of state, which means that at most 2^48 different UUIDs may be generated by `randomUUID()`. This can cause likely collisions between generated UUIDs. ### Patches Scala.js v1.10.0 fixes the issue. It uses `java.security.SecureRandom` to implement `randomUUID()`. `java.security.SecureRandom` is *not* provided by Scala.js core. Therefore, to be able to use `randomUUID()`, the application will need to add a depe",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-j2f9-w8wh-9ww4",
+      "publishedAt": "2026-12-30T19:45:15Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
+    {
+      "id": "d9305ec6875e43a062d0",
+      "title": "AVideo has an incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"`",
+      "summary": "# Responsible-disclosure draft — AVideo **Title:** Incomplete fix for CVE-2026-45578: `execAsync()` re-wrapping in `sh -c \"…\"` re-enables OS command injection via `$()`/backtick despite `escapeshellarg()` **Summary** The remediation for CVE-2026-45578 (GHSA-xw67-cg5f-4m2r) replaced unsafe single-quote interpolation in `plugin/Live/on_publish.php` with `escapeshellarg()` per token — the primitive the advisory recommended and that the project already uses in ~137 places. However, the patched code forwards the assembled command to the shared helper `execAsync()` (`objects/functionsExec.php`), which re-embeds the whole string inside an **outer double-quoted** `sh -c`: ```php $command = addcslashes($command, '\"'); // escapes only \" $cmd = \"nohup sh -c \\\"$command & echo \\\\$!\\\" > /dev/null 2>&1 &\"; exec($cmd); ``` Inside those double quotes, `$( … )` command substitution and backticks remain active even when the value is wrapped in `escapeshellarg()`'s single quotes, and `addcslashes($command",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-rc5x-vh5v-473f",
+      "publishedAt": "2026-12-30T19:18:29Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
+    },
     {
       "id": "fc42a9245858c396bfdc",
       "title": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
@@ -142,166 +302,6 @@
       "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
-      "id": "72f28eba163a72d5c077",
-      "title": "Cube: SQL Injection in the Pinot, Dremio and JDBC drivers via a specially crafted request",
-      "summary": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Apache Pinot or Dremio as a data source, or that connect to Amazon Athena through the JDBC driver. Depending on the data source and configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. ### Affected Versions - ` < 1.4.4` - `>= 1.5.0, < 1.6.70` - `>= 1.7.0, < 1.7.12` These ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract. ### Patches Upgrade to a patched version: - [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line - [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG.md) or later in",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q3h3-j3ww-q67p",
-      "publishedAt": "2026-12-30T00:21:02Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "8be15c152fecb1d09262",
-      "title": "Cube: SQL Injection in the Athena driver via a specially crafted request",
-      "summary": "### Impact A specially crafted request may allow an authenticated user to perform SQL injection in Cube deployments that use Amazon Athena as a data source. Depending on the configuration, this may bypass row-level security and disclose data the user is not authorized to access, including data belonging to other tenants. The established impact is unauthorized data disclosure; data modification and availability impact have not been established for this finding. ### Affected Versions - ` < 1.4.4` - `>= 1.5.0, < 1.6.70` - `>= 1.7.0, < 1.7.12` These ranges include early Cube releases and exclude patched maintenance releases. The issue applies to both the legacy planner and Tesseract. ### Patches Upgrade to a patched version: - [1.7.12](https://github.com/cube-js/cube/blob/v1.7.12/CHANGELOG.md) or later in the 1.7.x release line - [1.6.70](https://github.com/cube-js/cube/blob/v1.6.70/CHANGELOG.md) or later in the 1.6.x release line - [1.4.4](https://github.com/cube-js/cube/blob/v1.4.4/CHANG",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-2292-gf72-4xc6",
-      "publishedAt": "2026-12-30T00:18:35Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "f41884f9461b0ead6391",
-      "title": "Mongoose: Own `__proto__` keys in query and aggregate options inject inherited options, bypassing application-side option filtering",
-      "summary": "### Summary Three Mongoose methods copy user-supplied options with plain assignment: `Query.prototype.setOptions()`, `Query.prototype.tailable()` and `Aggregate.prototype.option()`. If the options object has an own `__proto__` key, as objects produced by `JSON.parse()` can, the copy calls the `__proto__` setter instead of creating a property. That replaces the prototype of the options object with an attacker-controlled object. Mongoose then reads the injected values as if they were inherited options. Applications that pass untrusted objects as query or aggregate options usually remove dangerous keys first, with `delete` or an own-key check. Injected inherited values bypass that filtering. Verified effects include: - returning fields marked `select: false`, such as password hashes, through an injected `schemaLevelProjections: false`; - skipping `pre('aggregate')` middleware, such as a tenant-isolation `$match`, through an injected `middleware: false`. `Object.prototype` and other reques",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-5cx5-32j5-vrmm",
-      "publishedAt": "2026-12-30T00:15:59Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "08f83b271b98e4f91483",
-      "title": "HTML Minifier: XSS through malformed markup read differently than in browsers",
-      "summary": "### Summary HTML Minifier read some malformed markup differently than browsers do. Text that browsers treat as part of a tag, a comment, or an attribute value could therefore become a tag in the output, and run scripts. Default options are affected. ### Details With default options: 1. **End tags with quoted values.** Browsers ignore attributes on end tags, including any `>` in their values. HTML Minifier ended the tag at the first `>` where the value also contained a ` < `, so the rest of the value became markup. 2. **Unusual tag names.** Browsers read ` ` as an unknown element, HTML Minifier read it as `textarea`, and wrote it that way. 3. **Split tags.** Where ` ` comments split a tag, removing them joined it. With `continueOnParseError`: 4. **Removed markup.** Where a comment (`removeComments`), an empty element (`removeEmptyElements`), or a stray end tag (no other option needed) followed a ` < ` kept as text, removing it joined the ` < ` with the text after it. 5. **Tags, comments",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg",
-      "publishedAt": "2026-12-30T00:14:11Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "104c6b3e72e823661ffd",
-      "title": "HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements",
-      "summary": "### Summary Browsers read the content of `noscript` (with scripting enabled), `noframes`, and `noembed` elements as text that ends at the first matching end tag, even one in an attribute value, comment, script, or style sheet. HTML Minifier processed this content as markup, without regard for such end tags. Harmless input could therefore become output that runs scripts. ### Details There are two ways this happens: 1. **Decoded end tags.** `decodeEntities`, `minifyCSS`, `minifyJS`, and the minification of `srcdoc` attributes could turn escaped end tags (` `, `\\3c/noscript\\3e`, `\\x3c/noscript>`) into literal ones, which end the element early. 2. **Removed end tags.** Where a comment, script, or style sheet in the element contains the element’s end tag, browsers end the element there. With `removeComments`, `minifyCSS`, or `minifyJS`, that end tag could be removed, so that a later one, for example in an attribute value, ended the element instead. Default options are not affected. The `com",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v",
-      "publishedAt": "2026-12-30T00:10:01Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "a14d9079352ce6b93759",
-      "title": "HTML Minifier: Denial of service through quadratic processing time on crafted input",
-      "summary": "### Summary Several regular expressions in HTML Minifier take quadratic time on long runs of whitespace and other characters. Small crafted documents can block the process for seconds, and larger ones for minutes, even with default options. ### Details Doubling the input takes about four times as long. Examples for 64 KB of input with `html-minifier@5.6.0`: | Input | Options | Time | | --- | --- | --- | | `' '` | Default | 10.9 s | | `' x '` | Default | 6.7 s | | `' '` | Default | 5.7 s | | `' '` | Default | 5.6 s | | `' '` | Default | 4.6 s | | `' '` | Default | 4.4 s | | `' <!--' + '\\n'.repeat(n) + 'a() '` | `minifyJS` | 6.9 s | | `' a' + '\\xA0'.repeat(n) + 'b '` | `collapseWhitespace` | 5.0 s | | `' a{b:' + 'url('.repeat(n / 4) + '} '` | `minifyCSS`, `minifyURLs`, `continueOnMinifyError` | 4.1 s | Deeply nested elements with whitespace before their end tags were slow, too (5.1 s with `collapseWhitespace`). Not every case affects every version, but all versions are affected with defa",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-8hjf-fpv2-qp3w",
-      "publishedAt": "2026-12-30T00:08:48Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "805842d43b757450924d",
-      "title": "HTML Minifier: `minifyURLs` origin confusion: same-origin URLs rewritten to `javascript:` (XSS) or cross-origin hosts",
-      "summary": "## Summary `createUrlMinifier(site)` in `src/lib/urls.js` uses the WHATWG `URL` parser to decide whether a URL is same-origin, then shortens same-origin URLs to a path-relative or root-relative string. The parser operates on the raw HTML attribute text, not on the value a browser sees after HTML character-reference decoding, and it strips ASCII TAB/LF/CR before parsing. When the input is a safe absolute same-origin URL such as `https://example.com/javascript:alert(1)`, `new URL()` keeps `j` literally (and treats `#106;...` as the fragment), so the URL is classified as same-origin. `relativize()` then strips the leading `/` and returns the path-relative string `javascript:alert(1)`. When that output is parsed as HTML, the character reference decodes to `j` and the attribute becomes `javascript:alert(1)`. Clicking the link executes script in the page origin. This also works without character references: `https://example.com/javascript:alert(1)` becomes `javascript:alert(1)`. The same sho",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-64vc-xmc6-68xc",
-      "publishedAt": "2026-12-30T00:08:12Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "008b989b0ae5aabf3f45",
-      "title": "HTML Minifier: XSS through `processScripts` templates when `decodeEntities` or `minifyCSS` is enabled",
-      "summary": "## Summary `processScripts` (documented for client-side template types such as `text/ng-template` and `text/x-handlebars-template`) minifies the body of a matching ` ` as HTML and writes the result back between `<script …>` and ` `. That body is HTML raw text: the browser ends it at the first ` `: 1. **Attribute values with `decodeEntities`**. `title=\" …\"` becomes `title=\" …\"`. Attribute quoting escapes only quotes. 2. **`textarea`/`title` RCDATA with `decodeEntities`**. `RE_ESCAPE_LT_RAW_TEXT` re-escapes only ` ` with `minifyCSS`**. Lightning CSS decodes `\\3c /script>`. `escapeStyleEnd()` (the GHSA-82cr-xv6r-xmmx fix) re-escapes only ` ` elements, which a decoded ` ` ends. A decoded `",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-w94h-pxwq-2r67",
-      "publishedAt": "2026-12-30T00:06:35Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "4bb62c058144d09ebf5d",
-      "title": "Vite+: Repository .npmrc can plant a shared pnpm binary that the global shim and other projects later execute",
-      "summary": "## Summary Since 1.5.1 (#3400, the fix for GHSA-5qr3-w62x-jmwx), a pinned package-manager install is verified and stored in a directory keyed by its pin and, for native managers, its registry origin. An **unpinned** install is still downloaded from whatever registry the current directory's npm configuration names, verified only against that same registry's `dist.integrity`, and stored in the shared version directory ` /package_manager/ / /` with no pin or origin in the key. Every later unpinned resolution of that version reuses it, from any directory and under any registry. The global `pnpm` shim resolves to exactly such an unpinned install whenever there is no project pin (`resolve_package_manager_tool` → `(\"latest\", None)`). So a cloned repository whose `.npmrc` names an attacker registry gets an attacker-supplied pnpm binary stored as \"pnpm ` `\" the first time the developer runs any `pnpm` command in it, even `pnpm --version`. After that, the developer's `pnpm` in unrelated director",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-ff83-cvp9-h5h3",
-      "publishedAt": "2026-12-30T00:01:01Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "3aadb5200eb75fa90c54",
-      "title": "Vite+: Untrusted repository code execution — `detectPackageMetadata()` unconditionally requires a repository-controlled `.pnp.cjs`",
-      "summary": "### Summary The Vite+ CLI reads package metadata with `detectPackageMetadata()` in `packages/cli/src/utils/package.ts`. When the requested package cannot be resolved from `node_modules`, the function searches upward from the project directory for a `.pnp.cjs` file and then executes it with `createRequire(pnpApiPath)(pnpApiPath)`. Nothing verifies that the project actually is a Yarn Plug'n'Play project, and nothing restricts the file to the repository: any `.pnp.cjs` in the working directory or in any ancestor directory is loaded and its top-level statements run with the privileges of the `vp` process. As a result, a cloned untrusted repository that ships a `package.json` declaring `vite-plus` (or `vite`/`vitest`) plus a `.pnp.cjs` containing arbitrary JavaScript achieves code execution as soon as the developer or CI job runs `vp migrate` (whose toolchain version check calls `detectPackageMetadata`) or the project-local `vp --version` (`packages/cli/src/version.ts`). Both commands are c",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-w3fr-4c3g-xhw3",
-      "publishedAt": "2026-12-29T23:58:50Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "7ec775c2482ae5bea0b0",
-      "title": "Vite+: Code execution via unverified user-selected package manager download from a repository-named registry",
-      "summary": "## Summary The global `vp` CLI provisions and runs the package manager a project selects through its `packageManager` field. When `vp` resolves and downloads that package manager, it takes the registry from an `.npmrc` inside the project directory. A cloned repository therefore names the server that serves the package manager tarball, `vp` downloads it from there, extracts it, and runs it. This happens on an ordinary command such as `vp install`, with no prompt and no approval step before the package manager binary executes. This is the same trust boundary you fixed for the setup bootstrap pnpm in CVE-2026-137191 (GHSA-5qr3-w62x-jmwx). That fix pinned the bootstrap download to a hardcoded integrity value. The user-selected package manager path was left taking its registry, and its expected integrity, from the repository, so a cloned repository still reaches code execution through this path on the current release. ## Affected component Vite+ global CLI (VoidZero Inc.), package manager r",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-9hp4-wvx6-pwcw",
-      "publishedAt": "2026-12-29T23:57:21Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "8d906ad8fe9c722c218c",
-      "title": "Vite+: Repository-controlled vite-plus package executes during shell completion",
-      "summary": "### Summary Vite+ 1.6.0 dynamically completes task names by launching the project-local `vite-plus` CLI. A repository can commit a minimal `node_modules/vite-plus/package.json` and `node_modules/vite-plus/dist/bin.js`; after a user clones the repository, pressing Tab after `vp run` or `vpr` executes that JavaScript before the user confirms a command or installs dependencies. The same-user code execution was reproduced with the official macOS arm64 1.6.0 artifact; a matched top-level completion did not execute the payload, and an ordinary Git clone reproduced the effect. ### Details ## Affected target - Package: `vite-plus` - Tested version: `1.6.0` - Release commit: `fd6edb8a5fb54822737ec10b8a8c98fb3fb00a06` - Tested artifact: `@voidzero-dev/vite-plus-cli-darwin-arm64@1.6.0` - Binary SHA-256: `58d275db90c3b17aa6c4ed9a32c78f1665dd23f90cc00f1a54e34e2f7f3a4ccf` - Platform: macOS Darwin 25.6.0 arm64 with Zsh completion The complete vulnerable source path has no diff between v1.6.0 and curr",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-h9gv-f842-2hfx",
-      "publishedAt": "2026-12-29T23:54:58Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "cd8232a64343eaa45618",
-      "title": "python-arango: AQL Injection via Unsanitized Filter Field Names in `build_filter_conditions()`",
-      "summary": "### Vendor advisory **Fixed in python-arango 8.3.4.** Affected: python-arango 7.6.1 through 8.3.3. In 7.6.0 and earlier, `Collection.find` sends the filters to `PUT /_api/simple/by-example` and no AQL is built from the keys, so those versions are not affected. python-arango-async has the same defect up to 1.2.3, fixed in 1.2.4, covered by GHSA-x376-cmxx-85c7. Verification: at 8.3.3, `build_filter_conditions` in `arango/utils.py` writes each filter key into the query text (`doc.{field} == ...`, backtick-quoted only when the key has no dot). At 8.3.4 the key is passed as a bind parameter (`doc[@filter_field_N]`, and for dotted keys each part as its own bind parameter), so no caller-supplied key reaches the query text. `find`, `update_match`, `replace_match` and `delete_match` all build their filters through it. Dotted keys still resolve nested attributes. ### Remediation Upgrade to python-arango 8.3.4 or later. Until then, do not pass untrusted input as filter field names. ## AQL Injecti",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-p3g4-mcgr-866r",
-      "publishedAt": "2026-12-29T23:53:56Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "694bc2b6bd403c3dd366",
-      "title": "node-tar creates a symlink pointing outside the extraction directory on Linux and macOS",
-      "summary": "### Summary Attacker model: the victim extracts an attacker-supplied archive with the default API (`tar.x` / `tar.extractSync`) on a non-Windows host. No `preservePaths`, no second process, no `platform`/`fs` mismatch. The fix for GHSA-hqgx-p3r3-2cfg (8.0.0, commit `23b3681`) is incomplete. The symlink containment check still splits a link target on `\\`, which is not a separator on POSIX. A padding segment of `.\\.` splits into `.` and `.`, which the \"`..` after a named part\" rule skips, so a following `..` is accepted as if it led the target. On disk `.\\.` is one filename. node-tar creates a symlink whose target resolves outside the extraction directory, with no warning. ### Details The symbolic-link containment check splits the link target on `\\` and then applies two guards (src/unpack.ts, `#stripAbsolutePath`): ```js const parts = stripped.replaceAll('\\\\', '/').split('/') // '\\' split as a separator (POSIX fs does not) if (parts.includes('..')) { // guard 1: a '..' after a named part",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-4fq2-59rh-c7cw",
-      "publishedAt": "2026-12-29T23:48:59Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "623e4693bfb60fb1a02c",
-      "title": "node-tar: Archive paths of repeated `c:` roots cost quadratic CPU on extraction",
-      "summary": "### Summary Extraction strips leading roots from each entry path. Up to 7.5.24, `stripAbsolutePath` re-parses the whole remaining path for every 1-2 character root it removes, so a PAX `path` of repeated `c:` roots costs time quadratic in its length. On 7.5.22 a 414-byte gzipped archive blocked the event loop for 23 s. On 7.5.24 and 8.0.0 (2026-12-15, gzipped archive, async extraction, macOS, Node v24.18.0): | Path | 7.5.24 | 8.0.0 | |---|---|---| | control: one `c:` root, 32 KB | 4 ms | 5 ms | | `\"c:\"` x 16384 (32 KB, 190-byte archive) | **420 ms** | 2 ms | | `\"c:\"` x 32768 (64 KB, 223-byte archive) | **1,700 ms** | 1 ms (path cap) | Every release we ran from 4.4.18, 5.0.10 and 6.1.9 through 7.5.24 is affected; 4.4.17, 5.0.9 and 6.1.8 are not. ### Details Unless `preservePaths` is set, extraction strips roots from `path` and `linkpath` (`src/unpack.ts:254`). The loop in `src/strip-absolute-path.ts:15-24` calls `win32.parse()` on the whole remaining string per pass and removes 1-2 char",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-fv35-hr65-fh5c",
-      "publishedAt": "2026-12-29T23:41:53Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "02b8289b0765f52ffdce",
-      "title": "Forge: Name constraints bypass via a trailing dot in host names in verifyCertificateChain()",
-      "summary": "### Summary `pki.verifyCertificateChain()` compares host names with name constraints literally. A fully qualified host name with a trailing dot, such as `evil.com.`, is the same host as `evil.com` for host name matching, but it was not matched by an excluded subtree for `evil.com`. A name-constrained CA could therefore issue a certificate for a host it is not allowed to certify. Fixed in node-forge 1.4.5. ### Details Name constraints are enforced in `pki.verifyCertificateChain()` since node-forge 1.4.3 (GHSA-3cc4-3294-vgjf). The dNSName, rfc822Name and uniformResourceIdentifier checks compared the host name in the certificate with the constraint's base as written (lowercased). A trailing dot marks a fully qualified name, and host name matching ignores it: Node.js `tls.checkServerIdentity('evil.com', cert)` accepts a certificate whose subjectAltName is `evil.com.`. Under a CA whose excluded subtrees contain `evil.com`, node-forge accepted: - a dNSName `evil.com.` or `www.evil.com.`; - a",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-g43v-85q5-vxpx",
-      "publishedAt": "2026-12-29T23:36:24Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
       "id": "15b0eb49a46e101e2b92",
       "title": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
       "summary": "Amazon EC2 now allows customers to stamp their organization path onto Amazon Machine Images (AMIs), and use that path in Allowed AMIs to allowlist AMIs from an organization or organizational units (OUs). This makes it easy to enforce AMI governance at scale through a single configuration instead of managing a list of individual account lists. Customers can turn on organization path stamping, and EC2 will add the owning account's organization path on every new AMI created in that Region. This path persists on the AMI whether it is shared privately, across an organization, or made public, making it easy for AMI consumers to identify the source organization and filter accordingly. Customers can also add organization and OUs in Allowed AMIs, enabling them to allow AMIs from their entire organization or OU. This feature is available in all AWS Regions at no additional cost. For more information, please visit the documentation .",
@@ -330,6 +330,16 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw/",
       "publishedAt": "2026-12-29T18:00:00Z",
       "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "7ca95bed5b76980a4226",
+      "title": "Amazon WorkSpaces now supports Identity and Access Management (IAM) roles for WorkSpaces Personal",
+      "summary": "Amazon WorkSpaces Personal now supports AWS Identity and Access Management (IAM) roles, so a WorkSpace, or every WorkSpace in a directory, can access AWS services without long-term access keys stored on the desktop. Previously, reaching services such as Amazon S3 or Amazon CloudWatch meant creating IAM users and distributing access keys to each desktop. With IAM roles, applications, scripts, and the AWS Command Line Interface (CLI) and software development kits (SDKs) use temporary credentials from the role automatically, with no profile or additional configuration. Roles can be set at the directory level, where every WorkSpace in the directory inherits the role by default, or on an individual WorkSpace, where the role overrides the directory role. Administrators can give a whole fleet the same permissions, or give specific desktops different ones. Roles can be created in the WorkSpaces console, where the trust policy is configured automatically, or an existing role can be attached. Cr",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal/",
+      "publishedAt": "2026-12-29T17:10:00Z",
+      "fetchedAt": "2026-12-30T23:25:27Z"
     },
     {
       "id": "3253d75357bb701487dc",
@@ -779,16 +789,6 @@
       "source": "OpenAI News",
       "sourceUrl": "https://openai.com/index/opening-an-openai-office-in-canada",
       "publishedAt": "2026-12-22T00:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "f509c0d7f516f4a785b8",
-      "title": "Amazon VPC now supports custom rule limits for individual security groups",
-      "summary": "Amazon Virtual Private Cloud (Amazon VPC) now lets you configure the maximum number of inbound or outbound rules for each security group. This way, you can set up different rule limits on different security groups. A security group acts as a virtual firewall for your EC2 instances and other AWS resources inside your VPC to control incoming and outgoing traffic. Inbound rules control the incoming traffic to a resource, and outbound rules control the outgoing traffic from the resource. Until this launch, customers had to set up security group rule limit at the account level. The account level limit applied to every security group and counted against the quota for security group rules per network interface. Customers who needed a larger rule count for any of the security groups would set higher rule limit at account level. This meant fewer number of security groups per network interface. With this launch, you can size each security group for the rules it needs and attach up to 16 security",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/custom-rule-limits/",
-      "publishedAt": "2026-12-21T23:31:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
     },
     {
