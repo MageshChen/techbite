@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29T23:17:16Z",
+  "fetchedAt": "2026-12-30T05:39:57Z",
   "articles": [
     {
       "id": "235c730129a6b9e6da44",
@@ -270,6 +270,16 @@
       "sourceUrl": "https://github.com/advisories/GHSA-3749-gxg9-4qm7",
       "publishedAt": "2026-12-29T18:33:08Z",
       "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "8f95ec3f833552e898df",
+      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+      "summary": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd . Closing this gap exposed a very different bottleneck. With enough disk performance headroom, etcd is able to sustain very large clusters, while kube-apiserver hits a hard Go garbage collection wall. Updating an object in Kubernetes requires decoding, converting, merging, and encoding the whole object, allocating up to 150× more bytes than the original object size. As a result, even a small update to Pod status can require kube-apiserver to allocate megabytes of data. In large clusters, this easily pushes Go's garbage collector against a contention ceiling and overloads the control plane during traffic bursts. Kubernetes v1.38 begins a community-wide push across SIG API Machinery and SIG Scalability to measure and cut allocations on every request path. Since last release, contributors",
+      "category": "DevOps",
+      "source": "Kubernetes Blog",
+      "sourceUrl": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+      "publishedAt": "2026-12-29T18:30:00Z",
+      "fetchedAt": "2026-12-30T05:39:57Z"
     },
     {
       "id": "b480d5077c88c41e0295",
@@ -1579,16 +1589,6 @@
       "source": "Kubernetes Blog",
       "sourceUrl": "https://kubernetes.io/blog/2026/10/29/sig-arch-ai-conformance-2026/",
       "publishedAt": "2026-10-29T05:00:00Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "ab88661a74761e9bfa4f",
-      "title": "Announcing the Workload Conformance Working Group",
-      "summary": "We are excited to announce that the Kubernetes community now has a Workload Conformance Working Group . The working group is writing a shared standard for how workloads behave at runtime on Kubernetes. To get it right, we need input from the people who build those workloads and from the people who run the clusters they're deployed on. Why workloads need a shared standard Certified Kubernetes tests the cluster, and Kubernetes AI Conformance tests whether a cluster can run AI and ML workloads. Nothing comparable exists for the workloads themselves, so cluster operators still check each application by hand before routine maintenance or a Kubernetes upgrade. The problems they find are familiar. A routine node drain is often how you discover that an application can't tolerate disruption. An upgrade can break an application that still depends on a removed API version . Others show up in day-to-day operation: workloads that ask for privileges they don't need, or reserve resources they never u",
-      "category": "DevOps",
-      "source": "Kubernetes Blog",
-      "sourceUrl": "https://kubernetes.io/blog/2026/10/27/announcing-workload-conformance-wg/",
-      "publishedAt": "2026-10-27T04:30:00Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
