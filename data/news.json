@@ -1,6 +1,16 @@
 {
-  "fetchedAt": "2026-12-31T14:07:58Z",
+  "fetchedAt": "2026-12-31T23:18:13Z",
   "articles": [
+    {
+      "id": "41797a876fb34a8c2939",
+      "title": "Amazon Connect Customer now supports proficiency levels from 0 to 10",
+      "summary": "Amazon Connect Customer now supports agent proficiency levels from 0 to 10, up from 1 to 5. With agent proficiency-based routing, contact centers can match each contact to an agent with the right level of expertise in a required skill, helping to reduce transfers and handle times. The expanded levels give managers finer-grained control to differentiate between new hires and experts in the same skill. For example, an insurer can route complex claims to agents at level 8 or higher, and send routine policy questions to newer agents at levels 2 to 4, so experienced agents stay available for the contacts that need them. Existing proficiencies and routing criteria continue to work without changes. Expanded proficiency levels are available in all AWS Regions where Amazon Connect Customer is available. To learn more, see the Amazon Connect Customer Administrator Guide .",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/",
+      "publishedAt": "2026-12-31T19:46:00Z",
+      "fetchedAt": "2026-12-31T23:18:13Z"
+    },
     {
       "id": "8869f02bc26444b98392",
       "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
@@ -70,6 +80,26 @@
       "sourceUrl": "https://github.com/advisories/GHSA-86xc-wrr9-xmmq",
       "publishedAt": "2026-12-31T00:14:48Z",
       "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "66a02987607bb149e09d",
+      "title": "A Bootiful Podcast: JetBrains' Sebastian Aigner on Kotlin Compose Multiplatform",
+      "summary": "Hi, Spring and Kotlin fans! If you’ve been wondering how one codebase can reach Android, iOS, desktop, web, and even more, this is the conversation to listen to. Sebastian Aignar, developer advocate for Kotlin, Kotlin Multiplatform, and Compose Multiplatform at JetBrains, walks through how Kotlin Multiplatform lets you share the business logic you want, keep what should stay native, and even target JavaScript and WebAssembly. You’ll hear how Compose Multiplatform grew from Jetpack Compose, why WebAssembly matters for speed and security, and how teams like Google, Sony, Booking.com, McDonald’s, and others are using it in real products. If you want to understand why this technology is making app development simpler, faster, and more flexible, listen now. Happy new year to you and yours!",
+      "category": "Spring",
+      "source": "Spring Blog",
+      "sourceUrl": "https://spring.io/blog/2026/12/31/a-bootiful-podcast-sebastian-aignar",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "fetchedAt": "2026-12-31T23:18:13Z"
+    },
+    {
+      "id": "c9bd038d74e8c2c53a7f",
+      "title": "CVE-2026-160777: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+      "summary": "Halo Service Solutions HaloPSA contains an authentication bypass using an alternate path or channel vulnerability in the /api/Tickets endpoint that allows an unauthenticated attacker to access trusted ticket-import functionality and execute attacker-controlled SQL operations as the HaloPSA database login. This can be used to create an Administrator API application, reset administrator passwords, and delete tickets.",
+      "category": "Security",
+      "source": "CISA KEV Catalog",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "fetchedAt": "2026-12-31T23:18:13Z"
     },
     {
       "id": "df3ee6e83f078754d2b4",
@@ -212,6 +242,16 @@
       "fetchedAt": "2026-12-30T23:25:27Z"
     },
     {
+      "id": "f4ad02c797228d5cdf6e",
+      "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
+      "summary": "Today, Kimi K3.2 Flash from Moonshot AI is available on Amazon Bedrock, expanding our open weight model portfolio with the security and governance that customers rely on. Customers using Amazon Bedrock can now run high-volume, latency-sensitive use cases such as document processing, information extraction, and parallel agentic coding on Kimi K3.2 Flash, which delivers fast, cost-efficient results. According to Moonshot AI, Kimi K3.2 Flash is its first Flash model, an open-weight, natively multimodal model with a 1-million-token context window and support for image and video inputs. Moonshot AI reports strong performance across coding, reasoning, and agentic tasks. Kimi K3.2 Flash complements Kimi K3.1 Pro, which remains the stronger choice for complex planning and code review, and the two work well together, with K3.1 Pro orchestrating and K3.2 Flash running parallel subagents. On Amazon Bedrock, it supports explicit prompt caching . Kimi K3.2 Flash is available in all commercial AWS R",
+      "category": "Cloud",
+      "source": "AWS What's New",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+      "publishedAt": "2026-12-30T20:33:00Z",
+      "fetchedAt": "2026-12-31T23:18:13Z"
+    },
+    {
       "id": "75d1a49b090840410373",
       "title": "Scala.js: java.util.UUID.randomUUID() uses an insecure PRNG",
       "summary": "### Impact Generation of insufficiently random numbers in `java.util.UUID.randomUUID()` allows attackers to predict future generated UUIDs via observation of previously generated UUIDs (observing a single generated UUID may be sufficient). Depending on whether and how particular applications expose and use the generated UUIDs, the actual vector and impact vary. If an application uses `java.util.UUID.randomUUID()` to generate user-visible UUIDs, and predicting subsequent UUIDs poses a security risk to the application, it is affected. In addition, the underlying PRNG has only 48 bits of state, which means that at most 2^48 different UUIDs may be generated by `randomUUID()`. This can cause likely collisions between generated UUIDs. ### Patches Scala.js v1.10.0 fixes the issue. It uses `java.security.SecureRandom` to implement `randomUUID()`. `java.security.SecureRandom` is *not* provided by Scala.js core. Therefore, to be able to use `randomUUID()`, the application will need to add a depe",
@@ -289,16 +329,6 @@
       "source": "GitHub Security Advisories",
       "sourceUrl": "https://github.com/advisories/GHSA-w9q8-q27m-pgqx",
       "publishedAt": "2026-12-30T00:47:04Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "37ce6be260901bb9b034",
-      "title": "Forge: TLS server certificate verification bypass via sessions of other hosts",
-      "summary": "### Summary A `forge.tls` client with a session cache offered a session of any host to a server. No certificate is verified when a session is resumed, so a host that the client had connected to before could impersonate another one. Fixed in node-forge 1.4.6. ### Details If `handshake()` was called without a session ID, the client used the first session in its cache, whichever host it was established with. The cache didn't store the host. A server that knows the session can resume it. The `verify` callback is then not called, and `peerCertificate` is null. With the fix, a client only resumes a session that was established with the same `virtualHost`, also if a session ID is passed to `handshake()`. Without a `virtualHost`, a session is only resumed if its ID is passed to `handshake()`. Otherwise, a full handshake is done. ### Patches Fixed in node-forge 1.4.6. ### Workarounds Use a separate session cache for each host, or don't set `sessionCache`. ### Proof of concept The PoC in tests/p",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-wh4r-fjr5-fj52",
-      "publishedAt": "2026-12-30T00:46:16Z",
       "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
@@ -760,26 +790,6 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server/",
       "publishedAt": "2026-12-22T08:30:00Z",
       "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "f857c06e2f4898c33838",
-      "title": "AWS Organizations now protects primary email with multi-party approval",
-      "summary": "AWS Organizations now supports Multi-party approval for changes to the primary email address of your organizations’s management account. Until now, only the root user could change this email address, so whoever held the root user credentials could change it alone. With this launch, customers can initiate the change of the primary email address from the root user or IAM role with the appropriate permissions, configure an approval team of AWS IAM Identity Center users, and require multiple approvals before the primary email address is updated. By enabling multi-party approval for primary email protection, the requester initiating the change will verify the email and the Multi-party approval will automatically start an approval session, notifying the approval team. If the approval team approves the request, the change takes effect automatically; if the team doesn't approve within 24 hours, the primary email address stays the same. This native AWS solution provides audit trails of all appr",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/",
-      "publishedAt": "2026-12-22T08:00:00Z",
-      "fetchedAt": "2026-12-23T12:49:51Z"
-    },
-    {
-      "id": "1f40147773cc8ea91210",
-      "title": "Amazon SES now supports hybrid post-quantum TLS key exchange",
-      "summary": "Amazon Simple Email Service (SES) now supports hybrid post-quantum key exchange using ML-KEM for TLS 1.3 connections to SES endpoints. This helps protect your email and API traffic against \"harvest now, decrypt later\" attacks, where encrypted traffic is recorded today and decrypted later, once sufficiently capable quantum computers become available. SES now negotiates hybrid post-quantum key exchange on its SES API endpoints, its SMTP interface for sending email, its email receiving endpoints, its feedback endpoints and Mail Manager ingress endpoints. Clients that support ML-KEM and have it enabled use it automatically, with no code or Amazon SES configuration changes required. Clients that don't offer ML-KEM keep connecting with classical key exchange. To use post-quantum key exchange, use an AWS SDK or SMTP client whose TLS library offers ML-KEM over TLS 1.3. Recent AWS SDKs and OpenSSL 3.5 and later do this by default. Post-quantum key exchange is available in all AWS commercial Reg",
-      "category": "Cloud",
-      "source": "AWS What's New",
-      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/",
-      "publishedAt": "2026-12-22T08:00:00Z",
-      "fetchedAt": "2026-12-23T22:42:55Z"
     },
     {
       "id": "ce4b2d6a105f0710489a",
