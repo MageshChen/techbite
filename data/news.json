@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T05:41:27Z",
+  "fetchedAt": "2026-12-31T14:07:58Z",
   "articles": [
     {
       "id": "8869f02bc26444b98392",
@@ -370,6 +370,16 @@
       "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "publishedAt": "2026-12-29T15:00:00Z",
       "fetchedAt": "2026-12-29T23:17:16Z"
+    },
+    {
+      "id": "a807926df6ffa2ae41f7",
+      "title": "This Year in Spring - December 29th, 2026",
+      "summary": "Hi, Spring fans! Welcome to another installment of This Year in Spring ! Yes, it's that yearly roundup covering some of the highlights and memorable news from the past twelve months. There was quite a bit to keep up with this year! Let's dive right in, and as usual, we'll wrap up with the weekly roundup at the end. The Year That Was 2026 If you'll indulge a little reflection, here are the themes that were most on my mind in 2026. AI This was a major theme this year. If there was a single thread connecting much of what we saw in this roundup, it's that AI tools have become remarkably capable. Exactly how capable—and in which contexts they fit best—is still very much open for debate, though it seems likely to me that AI will remain a part of how many of us develop software going forward. Of course, there are plenty of practical questions to sort out along the way: are you exploring open-weight models through tools like Opencode and Openrouter, or using frontier models like Claude? Are yo",
+      "category": "Spring",
+      "source": "Spring Blog",
+      "sourceUrl": "https://spring.io/blog/2026/12/29/this-year-in-spring-december-29th-2026",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "fetchedAt": "2026-12-31T14:07:58Z"
     },
     {
       "id": "f2c6637ca1c90bd5cd29",
