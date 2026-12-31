@@ -1,6 +1,76 @@
 {
-  "fetchedAt": "2026-12-30T23:25:27Z",
+  "fetchedAt": "2026-12-31T05:41:27Z",
   "articles": [
+    {
+      "id": "8869f02bc26444b98392",
+      "title": "Glob: Bypass of childrenIgnored() in GlobWalker.#step() and Processor.processPatterns() for Literal Path Prefixes",
+      "summary": "### Summary `GlobWalker.#step()` only calls `#childrenIgnored(target)` on the step's input directory and never checks `childrenIgnored()` on intermediate literal path segments, `root`-anchored starts, `**/..` parents, or `processor.subwalks.targets` returned by `Processor.processPatterns()`. When an application configures a custom `IgnoreLike` enforcing subtree exclusions via `childrenIgnored()` (explicitly documented in `README.md:442-445` and `src/glob.ts:111-116`), any pattern containing a literal prefix (`secret/*`, `secret/**/canary.txt`, `a/secret/sub/*`, `secret/canary.txt`, `a/../secret/*`), a `root`-anchored prefix (`/secret/*`), or `**/..` (`**/../secret/*`, `**/../public.txt`) bypasses the exclusion completely and returns files inside the ignored directory; even built-in string `ignore: 'secret/**'` still executes `readdirSync()` on ignored directories (`secret` and `secret/deep`). ### Details - **Tested version & commit**: `v15.0.12` (`main` commit `bbe5fd38059728de7b7b5818",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "publishedAt": "2026-12-31T00:30:44Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "4b6280ecd4563c36ec36",
+      "title": "minimatch: DFA cache eviction bypass causes excessive memory retention in minimatch with fixed patterns",
+      "summary": "### Summary minimatch's matching engine retains attacker-controlled Unicode characters in its DFA transition cache across calls, bypassing the intended eviction budget. The issue is reachable with fixed, trusted patterns and untrusted strings to match. The attacker does not need to control patterns or options. In local testing, four fixed patterns processing 6,400 synthetic filenames retained approximately 90 MB above baseline after garbage collection. A disposable Node process limited to a 64 MiB heap terminated with a fatal allocation error. A local correction to the eviction check prevented that termination. ### Details The root cause is in @isaacs/nonrecursive-glob-match, whose matching engine is also bundled into minimatch. Data flow: Untrusted string → Minimatch.match() → Matcher.testUnchecked() → Dfa.next() → Dfa.#intern() → persistent transition map. DFA_BUDGET is set to 1 < < 18. However, Dfa.#intern() checks this budget only after looking up an existing destination state: con",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-69rp-mmxg-f33g",
+      "publishedAt": "2026-12-31T00:27:09Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "44ebdc2f90edbad1d332",
+      "title": "ws: DoS via unaborted decompression after payload limit exceeded",
+      "summary": "### Impact When `permessage-deflate` is enabled, a peer can send compact frames (under 5% in wire bytes sent of the maximum allowed message size) whose zlib inflation continues after the limit is exceeded, triggering gigabytes of work per frame, holding shared concurrency slots, and starving other connections and the process. ### Proof of concept ```js // server.mjs import assert from 'node:assert'; import http from 'node:http'; import process from 'node:process'; import { WebSocketServer } from 'ws'; const maxPayload = 1024 * 1024; // 1 MiB limit. const wss = new WebSocketServer({ maxPayload, noServer: true, perMessageDeflate: true }); const server = http.createServer(); server.on('upgrade', function (request, socket, head) { wss.handleUpgrade(request, socket, head, function (ws) { const expectedFrameBytes = Number( new URL(`ws://localhost${request.url}`).searchParams.get('length') ); let receivedBytes = 0; let startCpu = null; let startNs = null; socket.prependListener('data', functi",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-8862-65x6-997w",
+      "publishedAt": "2026-12-31T00:23:09Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "c4b03cbb72a9d32fe805",
+      "title": "ws: DoS via event loop blocking when parsing WebSocket frames",
+      "summary": "### Impact The event loop of a receiving peer can be blocked for multiple seconds by another peer by exploiting quadratic time complexity when processing a large number of tiny buffered chunks. The attack is easier to carry out over TLS because TLS records are decrypted and surfaced individually as chunks to the application layer regardless of TCP coalescing, allowing a large volume of tiny chunks (such as single-byte chunks) to be delivered reliably, though it can also be triggered over plain TCP, where it is impractical. Stalling the event loop is a denial of service. ### Proof of concept The following example runs on `localhost`, but moving the server to a public cloud provider to reproduce real-world network conditions produces the same results. ```js // server.mjs import assert from 'node:assert'; import fs from 'node:fs'; import https from 'node:https'; import { WebSocketServer } from 'ws'; const wss = new WebSocketServer({ noServer: true }); const server = https.createServer({ c",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-25qv-j4h4-x525",
+      "publishedAt": "2026-12-31T00:19:33Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "e32e3ad0774fe02a0b9f",
+      "title": "minimatch cache weight ignores optimizationLevel:2 row expansion, retaining about 50 MB per 144-byte pattern and exhausting the Node.js heap",
+      "summary": "## Summary The top-level `minimatch()` function stores every compiled `Minimatch` object in a module-global cache. Release 11.0.8 added `cacheWeight()` to stop the cache retaining large brace expansions (GHSA-hqmv-qgp3-jx75 / CVE-2026-140007). `cacheWeight()` sums the pattern length and the lengths of the rows in `mm.globSet`; it ignores the rows produced later by the `optimizationLevel: 2` preprocessor. `firstPhasePreProcess()` expands each `**/..` pair by duplicating the pattern row, doubling the row count per occurrence. A 144-byte pattern with 14 such pairs has one `globSet` row and a computed weight of 289, below the 4,096-entry limit, so the object is cached; after preprocessing it holds 2^14 = 16,384 rows in `globParts` and `set`. When the same candidate path is matched repeatedly, the module-level `lastChecked` shortcut skips the pre-check for later cached objects and each of their 16,384 rows fills the per-object `#globstarParts` cache. The retained heap measured about 50 MB p",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-x3pc-7mcg-p4r2",
+      "publishedAt": "2026-12-31T00:18:32Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "ddf0597dc5f57f44be5f",
+      "title": "Puma: Memory exhaustion with SSL connections",
+      "summary": "### Impact An unauthenticated client can cause excessive memory use in a Puma process with an SSL binding, with no limit, until `first_data_timeout` closes the connection. When OpenSSL hits a fatal error while reading a TLS record, Puma's `MiniSSL` C extension checks `SSL_want_read()` before `SSL_get_error()`, so it treats the fatal error as \"need more data\". Puma then keeps passing everything the client sends to OpenSSL's input buffer, which is never read again. This is not present on unencrypted (UNIX, TCP) Puma binds. A plaintext listener closes a connection that sends more than 112 KB without a complete request. #### What configurations are affected Deployments on MRI where Puma uses `ssl://` or `ssl_bind`: ```ruby ssl_bind \"0.0.0.0\", \"9292\", cert: \"/path/to/cert.pem\", key: \"/path/to/key.pem\" ``` The default configuration, which binds plain TCP, is not affected. JRuby uses a separate TLS implementation. ### Patches Users should upgrade to versions 7.2.3, 8.0.4 or 8.1.2. ### Workaro",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-4v6q-hvv7-49h9",
+      "publishedAt": "2026-12-31T00:15:16Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
+    {
+      "id": "07541ac68cf04a24d85b",
+      "title": "Puma: pumactl does not verify the TLS identity of SSL control servers",
+      "summary": "### Impact An attacker on the network path between `pumactl` and a Puma control server reached over `ssl://` can steal the control token and use it to stop, restart, or inspect Puma. `pumactl` support for `ssl://` control URLs was added in v4.3.0 ([#2052](https://github.com/puma/puma/pull/2052)). When `pumactl` connects to an `ssl://` control URL, it accepts any TLS certificate. It should check that a trusted authority issued the certificate and that the certificate matches the hostname in the URL. An attacker who can intercept or redirect the connection can present their own certificate, and `pumactl` then sends them the control token. With the token, the attacker can send authenticated commands to the real control server, including `stop`, `restart`, and `stats`. **Only deployments that run `pumactl` against an `ssl://` control URL are affected**, for example: ```sh pumactl --control-url 'ssl://control.example.com:9293' --control-token \"$PUMA_CONTROL_TOKEN\" stats ``` Puma's default c",
+      "category": "Security",
+      "source": "GitHub Security Advisories",
+      "sourceUrl": "https://github.com/advisories/GHSA-86xc-wrr9-xmmq",
+      "publishedAt": "2026-12-31T00:14:48Z",
+      "fetchedAt": "2026-12-31T05:41:27Z"
+    },
     {
       "id": "df3ee6e83f078754d2b4",
       "title": "SGLang: Unauthenticated model weight exfiltration and tampering through distributed weight-transfer endpoints (CVE-2026-15978)",
@@ -229,76 +299,6 @@
       "source": "GitHub Security Advisories",
       "sourceUrl": "https://github.com/advisories/GHSA-wh4r-fjr5-fj52",
       "publishedAt": "2026-12-30T00:46:16Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "080750603d949e94844a",
-      "title": "Forge: TLS certificate verification bypass when replies are processed synchronously",
-      "summary": "### Summary When a `forge.tls` connection refused the certificate of its peer, it sent the fatal alert before it was marked as failed. If the application passes the peer's reply to `process()` before its `tlsDataReady` handler returns, a server with an untrusted certificate can ignore the alert, complete the handshake, and exchange application data. Fixed in node-forge 1.4.6. ### Details On a fatal error, the connection called the `tlsDataReady` handler with the alert, and only then set its `fail` flag, called the `error` handler and closed. If the `tlsDataReady` handler called `process()` with more data from the peer, that data was handled as if no error had occurred. If the connection uses a session cache, and is closed by the application while this happens (for example in the `dataReady` handler), the session with the refused server is cached. A later connection that uses the same cache can resume the session. No certificate is verified for a resumed session, so this also affects co",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-7v6x-962f-pq9p",
-      "publishedAt": "2026-12-30T00:45:55Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "1ca2d0cd1d0625596cae",
-      "title": "Forge: Denial of service via long host names in X.509 name constraint checks",
-      "summary": "### Summary In node-forge 1.4.5, `pki.verifyCertificateChain()` can block for seconds on a certificate chain with a very long host name, if the chain has a CA certificate with name constraints. The chain doesn't need to be trusted, so an unauthenticated TLS peer can send one. Fixed in node-forge 1.4.6. Earlier versions are not affected. ### Details The wildcard checks added in 1.4.5 (GHSA-v534-89xw-5wvm) scanned a host name more often than needed: - To decide whether a commonName looks like a host name, the position of the first \".\" was searched again for each `*`. This is quadratic in the length of a commonName that consists of `*` characters. - For each excluded dNSName subtree, the first label of the host name was found and searched for a wildcard again, and for wildcards a new host name was built. This multiplies the length of the name by the number of subtrees. The limit on the number of name constraint checks counts pairs of names and subtrees, not their length, so it doesn't pre",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-54mv-5qqw-jjmg",
-      "publishedAt": "2026-12-30T00:45:06Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "859e448ddbbb837d67c0",
-      "title": "node-tar: On Windows, extract() writes a file through a symbolic link whose target does not exist",
-      "summary": "### Summary Since 8.2.0, `extract()` and `extractSync()` make each file with an open that has `O_EXCL`, and call `lstat` only when that open fails with `EEXIST`. On Windows this open follows a symbolic link whose target does not exist. The target is created, the content is written there, and the link stays. No warning is given. 8.1.12 removes the link and writes a regular file at the path of the entry. ### Classification - Type: file written through a symbolic link. CWE-59: Improper Link Resolution Before File Access. - Package: `tar` (npm), `extract()` and `extractSync()`, default options. - Boundary crossed: README.md:1616 at v8.2.1, section \"What `extract()` does\": \"No entry is extracted through a symbolic link.\" README.md:289-291, in the notes for an `ExtractFS`, says of the open with `O_EXCL`: \"That `open` must fail with the error code `EEXIST` if an object of any type is at the path, also a symbolic link.\" - Who can do it: the author of an archive. Cases 1 to 3 below need only ar",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-h4px-73qx-fmc4",
-      "publishedAt": "2026-12-30T00:44:21Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "0f41196fdc73e111218c",
-      "title": "HTML Minifier: Default `ignoreCustomFragment`s allows XSS by matching text in separate values as one template block",
-      "summary": "**Fixed in html-minifier 5.6.2.** Users of html-minifier-next should move to html-minifier 5.6.2 or later; users of html-minifier-terser can do so at their discretion, if there is no fix for html-minifier-terser. Beyond what’s reported below: * ` ` comments in untrusted text have the same effect as template delimiters. * A single text can be enough, e.g., in a single-quoted attribute value, or with `decodeEntities` or `quoteCharacter`. * Versions before html-minifier 5.0.0 are affected, too, though not by the exact proof of concept below. **Workaround:** Setting `ignoreCustomFragments: []` covers template delimiters, but not `htmlmin:ignore` comments. Without an update, escape ` < ` as ` < ` in untrusted attribute values, and as `\\u003C` in inline scripts. *** ### Summary `minify(page)` treats every ` < % ... %>` as template code, also when ` < %` comes from one user's text and `%>` from another place in the page. It then drops real markup between the two, and an outsider's text that w",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-xwg2-h89f-j6f4",
-      "publishedAt": "2026-12-30T00:43:42Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "188b4dc03e37fc76c975",
-      "title": "minimatch: Superlinear Compile-Time CPU DoS in mergeRows via Repeated #mergeKeys Recomputation",
-      "summary": "### Summary Under default options (`optimizationLevel: 1`, `noext: false`), `Minimatch.mergeRows()` recomputes the full prefix/suffix key matrix via `this.#mergeKeys()` inside the per-column loop (`for (let k = 0; k < len; k++)`) on every column `k` that merges even a single pair of rows. This is a residual of `GHSA-cf2h-pxjq-68xw`: a single `6.5 KB` pattern (`M=40, d=8`, within default `MAX_PATTERN_LENGTH = 65,536` and `braceExpandMax = 100,000`) synchronously blocks the Node.js event loop for `3,762.8 ms` (`40.7x` slower than `noext: true`), exceeds `cacheMaxEntryWeight` so every repeated `minimatch()` call pays the full stall again, and scales by `~2x` per `+6` bytes (`d`) and superlinearly in `M`. ### Details - **Tested version & commit**: `v11.0.23` (`main` commit `678d0729db75fa603e4b59f804aa92dcc48210b8`) - **Installation method**: Upstream source clone tested with `tsx` on Node.js `v20.16.0` (runtime dependencies installed via `npm install --omit=dev --ignore-scripts`) - **Depl",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-p9q2-3w37-w9wr",
-      "publishedAt": "2026-12-30T00:40:10Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "ec569fec3029d4a391fc",
-      "title": "node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode()",
-      "summary": "### Summary When packing files or directories from disk with `platform: 'win32'` and default `preservePaths: false`, `PackBase.#finish()` in `src/pack.ts` calls `winchars.decode()` after `stripAbsolutePath()`. A source filename or directory starting with a drive letter followed by `U+F03A` (the `winchars` encoding of `:`) passes `stripAbsolutePath()` without stripping or warning and is then decoded into a drive-relative or absolute Windows drive path (`c:sample.txt`, `c:/`, or `c:/inside.txt`) in both async `create()` and sync `createSync()`. ### Details - **Tested version & commit**: `v8.2.0` (`main` commit `b7e0c434597141493aa57eaba10361720e3fb355`, matching latest GitHub release and npm `tar@8.2.0`) - **Installation method**: Unmodified upstream `main` source executed directly with Node.js `v24.22.1` (`--experimental-transform-types` with a `.js`→`.ts` ESM resolve hook; no repository modifications) - **Deployment context**: Archive creation via `create()`, `createSync()`, `replace()",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-q375-c72j-q2hj",
-      "publishedAt": "2026-12-30T00:37:53Z",
-      "fetchedAt": "2026-12-30T13:54:21Z"
-    },
-    {
-      "id": "0b68e13eb1ed5af17900",
-      "title": "Vite+: Code execution via project registry settings forwarded by npm",
-      "summary": "### Summary When npm launches Vite+ inside a project, it can pass the project's registry settings to Vite+ through environment variables. Vite+ trusted these settings when downloading managed package managers. A malicious repository could therefore redirect a package manager download to a registry that it controls. ### Impact If the selected package manager needs to be downloaded, Vite+ could execute arbitrary code from that registry with the permissions of the current user, without an approval prompt. The reporter confirmed this behavior with an already-installed Vite+ 1.11.1 CLI and an uncached version of pnpm without an independent integrity pin. This issue is related to GHSA-9hp4-wvx6-pwcw. Version 1.11.1 stopped reading project `.npmrc` files directly for managed package manager downloads. However, npm could still forward the project's registry settings through the environment. ### Patches Upgrade Vite+ to version 1.12.0 or later. Vite+ now ignores `NPM_CONFIG_REGISTRY` and its lo",
-      "category": "Security",
-      "source": "GitHub Security Advisories",
-      "sourceUrl": "https://github.com/advisories/GHSA-wjh6-3hx9-jchm",
-      "publishedAt": "2026-12-30T00:21:53Z",
       "fetchedAt": "2026-12-30T13:54:21Z"
     },
     {
