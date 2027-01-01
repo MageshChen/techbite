@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31T23:18:13Z",
+  "fetchedAt": "2027-01-01T05:59:44Z",
   "articles": [
     {
       "id": "41797a876fb34a8c2939",
@@ -10,6 +10,16 @@
       "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10/",
       "publishedAt": "2026-12-31T19:46:00Z",
       "fetchedAt": "2026-12-31T23:18:13Z"
+    },
+    {
+      "id": "8a55a550e4cc3be19829",
+      "title": "Kubernetes v1.38: Reporting Node Drain Progress",
+      "summary": "When a Kubernetes administrator runs kubectl drain on a Node, the operation is visible through the command's output. There are also signs that the Node is cordoned and that Pods are being evicted, but there is no clear signal showing when the command completes or whether a drain is in fact ongoing. Other components would benefit from knowing whether a Node is currently being drained and whether its drain criteria have been met. Kubernetes v1.38 adds an alpha capability that lets kubectl drain publish that context through two well-known Node lifecycle conditions : DrainInProgress and Drained . This is the next step in Specialized Lifecycle Management , a broader effort to give cluster administrators and ecosystem components better tools to manage the Node's lifecycle. A shared signal for Node lifecycle Kubernetes already exposes several signals about a Node. The Ready condition reports whether the Node is healthy and ready to accept Pods. The unschedulable field and taints influence sch",
+      "category": "DevOps",
+      "source": "Kubernetes Blog",
+      "sourceUrl": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+      "publishedAt": "2026-12-31T18:30:00Z",
+      "fetchedAt": "2027-01-01T05:59:44Z"
     },
     {
       "id": "8869f02bc26444b98392",
@@ -1599,16 +1609,6 @@
       "source": "Angular Blog",
       "sourceUrl": "https://blog.angular.dev/core-vitals-optimization-ssr-deployments-and-signal-first-architecture-be82fd4a8c87?source=rss----447683c3d9a3---4",
       "publishedAt": "2026-11-06T15:01:04Z",
-      "fetchedAt": "2026-12-23T12:51:23Z"
-    },
-    {
-      "id": "5e60471476735c37ea27",
-      "title": "From Working Group to SIG Architecture: spotlight on AI Conformance",
-      "summary": "In this SIG Architecture spotlight we talked with Janet Kuo (Google) and Yuan Tang (TensorScale AI) about the journey of AI Conformance in Kubernetes, from the initial Working Group to the integration SIG Architecture as a subproject. Introductions Frederico Muñoz and Kirti Goyal (FK): Hi Janet, Yuan, and thank you for the opportunity to learn a bit more about AI Conformance. Can you tell us a bit about yourselves and how you got involved in Kubernetes? Janet Kuo : I'm a Senior Staff Software Engineer at Google and have been a Kubernetes maintainer since 2015, joining the community just as we were racing toward the 1.0 launch. I started my journey writing the core workload controllers that standardized how applications are orchestrated on Kubernetes. Today, I lead SIG Apps as a Co-chair & TL, and also lead the AI Conformance program . My current focus is to ensure Kubernetes remains the best platform for the next generation of workloads, such as AI. Yuan Tang : I'm a co-founder of Tens",
-      "category": "DevOps",
-      "source": "Kubernetes Blog",
-      "sourceUrl": "https://kubernetes.io/blog/2026/10/29/sig-arch-ai-conformance-2026/",
-      "publishedAt": "2026-10-29T05:00:00Z",
       "fetchedAt": "2026-12-23T12:51:23Z"
     },
     {
